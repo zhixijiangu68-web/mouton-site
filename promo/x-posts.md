@@ -5791,3 +5791,184 @@ SPFは肌1cm²に2mg塗って測った数字。海辺で実際に塗ってもら
 ```
 記事はこちら → https://moutonarchive.com/sunscreen-guide.html?utm_source=x&utm_medium=social&utm_campaign=sunscreen-guide&utm_content=reply
 ```
+
+## 2026-12-03 版（再開。1日1本・3つの棚）
+
+決まりは `docs/sns-restart-20261203.md`。下書きは `### XC-<番号>｜<つなぐ先の slug>` の形で足し、`node scripts/x-check.mjs promo/x-posts.md --section "2026-12-03 版" --strict` で問題 0 件にしてから順番表に入れる。投稿の形（`scripts/x-posts-lib.mjs` が読む）：
+
+````
+### XC-<番号>｜<slug>
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/<slug>.html
+```
+本文（140字以内）
+```
+リプライ（自分の投稿に返信）
+```
+<一言> https://moutonarchive.com/<slug>.html?utm_source=x&utm_medium=social&utm_campaign=<slug>&utm_content=reply
+```
+````
+
+投稿は順番表より上に足す。
+
+**XC-1〜14 は予備**（2026-12-03、オーナー「哲学を展開させたい」で X をすべて哲学にしたので、順番表から外した。セキュリティと食・身体の案。使うかはオーナーが決める）。哲学の投稿は XC-15 から。
+
+### XC-1｜routing
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/routing.html
+```
+2017年8月25日の正午すぎ、日本で大規模なインターネットの接続障害が起きた。総務省の検証報告によると、発端は Google が設定の誤りで、配るはずのない経路の情報を配ったことだった。組織のあいだで経路を教え合う BGP は、もともと、届いた申告が正しいかを確かめない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「ルーティングと経路の乗っ取り」→ https://moutonarchive.com/routing.html?utm_source=x&utm_medium=social&utm_campaign=routing&utm_content=reply
+```
+根拠：「乗っ取りと漏えいは、実際に起きてきた」の節（2017年8月25日の接続障害、総務省の検証報告 [12]）と「BGP は、届いた申告を確かめずに使う」の節
+
+### XC-2｜habit-design
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/habit-design.html
+```
+「21日で習慣になる」に、根拠は見つからなかった。96人を追った研究では、自動になる度合いが頭打ちになるまでの中央値は66日。人によって18〜254日まで開いた。3週間で投げ出したことは、まだ途中だっただけかもしれない。あなたが「続かなかった」と決めたのは、何日目だっただろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「続かないのは、意志が弱いからではなかった」→ https://moutonarchive.com/habit-design.html?utm_source=x&utm_medium=social&utm_campaign=habit-design&utm_content=reply
+```
+根拠：「「21日で習慣になる」に根拠はない。中央値は66日だった」の節（96人の研究 [8]、中央値66日・18〜254日）
+
+### XC-3｜kev
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/kev.html
+```
+CVSS の 10.0 は、悪用されやすさの点数ではない。FIRST の手引きには「CVSS が測るのは深刻さで、リスクではない」という節がある。悪用が確かめられた脆弱性は、CISA の KEV に載る。2026年11月10日の版で1,779件。PoC の公開だけでは載らない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「CVSS の 10.0 と KEV の読み方」→ https://moutonarchive.com/kev.html?utm_source=x&utm_medium=social&utm_campaign=kev&utm_content=reply
+```
+根拠：「CVSS のベースの値は、深刻さで、悪用の起こりやすさではない」の節（FIRST v3.1 の手引き [7]）と「KEV は、実際に悪用が確かめられた脆弱性の一覧」の節（載せる条件 [9]、2026年11月10日の版 1,779件 [2]）
+
+### XC-4｜before-sleep-hour
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/before-sleep-hour.html
+```
+寝る前のスマホをやめた試験で、縮んだ寝つきは0〜12分ほどだった。最大の明るさのタブレットを1時間見ても、メラトニンの抑制は7%で、有意な差はなかった。害を大きさの順に並べると、上にくるのは就寝が遅れることと夜中の通知。色を変えるだけの夜間モードは、そのどちらにも触れない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「寝る前のスマホの害は、ブルーライトではなかった」→ https://moutonarchive.com/before-sleep-hour.html?utm_source=x&utm_medium=social&utm_campaign=before-sleep-hour&utm_content=reply
+```
+根拠：冒頭（寝つきは0〜12分、害の大きさの順、夜間モードは上の3つに触れない）と判定表の「光によるメラトニンの抑制」の行（1時間で7%、有意な差なし [11]）
+
+### XC-5｜mfa
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/mfa.html
+```
+確認コードは、偽のサイトにも打ち込める。NIST の SP 800-63B 第4版は、手で打ち込む方式をフィッシングに強いとは見なさない。値がその接続に結びつかず、中継できるからだ。WebAuthn の鍵はサイトの名前に結びつき、ブラウザーは偽のサイトでその鍵を使わせない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「多要素認証の強さは、鍵がどのサイトに結びつくかで決まる」→ https://moutonarchive.com/mfa.html?utm_source=x&utm_medium=social&utm_campaign=mfa&utm_content=reply
+```
+根拠：「ワンタイムパスワードは、共有した鍵と、回数か時刻から作る」の節の末尾（SP 800-63B-4 [1]）と「フィッシングに強い認証は、鍵をサイトの名前に結びつける」の節（WebAuthn [10]）
+
+### XC-6｜patience
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/patience.html
+```
+4歳でマシュマロを我慢できた子が成功する、という話は追試で崩れた。918人の追試では、家庭の背景や早い時期の認知能力などをそろえると、関係はほとんど消えた。一方、約束を破られた子の平均の待ち時間は3分2秒、守られた子は12分2秒。待てないのは、性格だけのせいだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「マシュマロを我慢できた子が成功する、は確かめると崩れた」→ https://moutonarchive.com/patience.html?utm_source=x&utm_medium=social&utm_campaign=patience&utm_content=reply
+```
+根拠：冒頭（918人の追試）と「約束を破られた子の待ち時間は、平均3分2秒だった」の節（12分2秒対3分2秒 [54]）
+
+### XC-7｜nat
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/nat.html
+```
+家のルーターの NAT は、守るために作られた仕組みではない。RFC 4864 は、IPv4 の NAT はセキュリティの仕組みでもないと書いている。外から入れないのは、変換の表に合う行が前もってないから。内側から始まる通信は、行を作ってそのまま通る。
+```
+リプライ（自分の投稿に返信）
+```
+記事「外から入れないのは、NAT が守っているからではない」→ https://moutonarchive.com/nat.html?utm_source=x&utm_medium=social&utm_campaign=nat&utm_content=reply
+```
+根拠：「NAT は、ファイアウォールではない」にあたる節の RFC 4864 の段落（[9]。外から入れないのは表に行がないから、内側から始まる通信はそのまま通る）
+
+### XC-8｜vascular-endothelium
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/vascular-endothelium.html
+```
+歩数を2倍近くに増やしても、血管の内側の働きは上がらなかった。114人の試験で、1日5,136歩が9,596歩になっても FMD は変わらず、改善と結びついたのは、10分以上続く中強度の活動を1日20分以上重ねたときだった。あなたが数えているのは、歩数と時間のどちらだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「血管の内側は、2週間で変わる」→ https://moutonarchive.com/vascular-endothelium.html?utm_source=x&utm_medium=social&utm_campaign=vascular-endothelium&utm_content=reply
+```
+根拠：「歩数より、10分以上続けて歩いた時間」の節（114人の12週間の試験、5,136歩→9,596歩で FMD は上がらず [4]）
+
+### XC-9｜rmm
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/rmm.html
+```
+遠隔操作のソフトは、本物のまま攻撃に使われる。CISA などの勧告は、正規の RMM が使われても、ウイルス対策はふつう反応しないと書く。2021年7月、Kaseya の VSA の脆弱性を使った攻撃は、直接の侵害が60社未満でも、影響は1,500社未満の会社に及んだ。
+```
+リプライ（自分の投稿に返信）
+```
+記事「遠隔操作ツールは、本物のまま攻撃に使われる」→ https://moutonarchive.com/rmm.html?utm_source=x&utm_medium=social&utm_campaign=rmm&utm_content=reply
+```
+根拠：「攻撃者が正規の RMM を選ぶのは、止められにくく、目立ちにくいから」の節（AA23-025A [3]）と「MSP の管理画面を乗っ取られると、顧客へまとめて広がる」の節（Kaseya の発表 [11]：直接60社未満、影響1,500社未満）
+
+### XC-10｜sauna-evidence
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/sauna-evidence.html
+```
+「週4〜7回のサウナで、心臓突然死が63%少ない」。この数字は、フィンランドの男性2,315人を追った一つの研究から来ている。週4〜7回の群は201人で、突然死はその中の10件だった。確かなのは、入っている間と直後の体の反応まで。あなたは、何のためにサウナに入っているだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「サウナで長生き」の数字は、フィンランドの男性201人から生まれていた」→ https://moutonarchive.com/sauna-evidence.html?utm_source=x&utm_medium=social&utm_campaign=sauna-evidence&utm_content=reply
+```
+根拠：冒頭（63%、2,315人、週4〜7回の群201人、突然死10件 [1]）と excerpt（確かなのは入っている間と直後の反応まで）
+
+### XC-11｜dns-security
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/dns-security.html
+```
+DNS は、条件の合う応答のうち最初に届いたものを受け取る。RFC 5452 の計算では、TTL が1時間の名前に毎秒7,000個の偽の応答でも、24時間で成功の見込みは10%。2008年の手法はこの壁を外し、ポートが一つなら7秒以内に50%。ポートを乱数にすると約116時間。
+```
+リプライ（自分の投稿に返信）
+```
+記事「DNS の答えは、先に届いた偽物が勝つ」→ https://moutonarchive.com/dns-security.html?utm_source=x&utm_medium=social&utm_campaign=dns-security&utm_content=reply
+```
+根拠：「DNS は、条件の合う最初の応答を受け取る」「キャッシュポイズニングは、偽の応答を先に届ける」「2008年の対策は、問い合わせを読みにくくすること」の節（RFC 5452 の計算 [2]：24時間で10%、7秒以内に50%、約116時間）
+
+### XC-12｜good-habits
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/good-habits.html
+```
+毎朝の朝食は、良い習慣の上位に残らなかった。アラメダ郡の6,928人の9年の追跡で、朝食は、ほかの条件をそろえると死亡の少なさと結びつかなかった。上位に残ったのは、吸わない・歩く・飲みすぎない・人とのつながりのような、地味なものだった。あなたの習慣は、この中にあるだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「良い習慣」を確かめると、残ったのは地味なものばかりだった」→ https://moutonarchive.com/good-habits.html?utm_source=x&utm_medium=social&utm_campaign=good-habits&utm_content=reply
+```
+根拠：アラメダ郡の6,928人の9年の解析（[2]、朝食と間食は入らなかった）と description（上位に残った行動）
+
+### XC-13｜linux-log
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/linux-log.html
+```
+Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は、侵入の跡を隠すために /var/log の下のログを消す動きを T1070.002 にまとめている。journal には改ざんに気づく封印もあるが、ファイルごと消されれば、機械の中には何も残らない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「Linux のログは、手元にあるかぎり消せる」→ https://moutonarchive.com/linux-log.html?utm_source=x&utm_medium=social&utm_campaign=linux-log&utm_content=reply
+```
+根拠：冒頭（管理者の権限があれば消せる）と回転の節の末尾（ATT&CK T1070.002 [10]、journal の封印 Seal= [6][9]、ファイルごと消されれば残らない）
+
+### XC-14｜subconscious-evidence
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/subconscious-evidence.html
+```
+「行動の95%は潜在意識が決めている」。僕が調べても、この数字を測った研究は見つからなかった。「教授」を思い浮かべると成績が上がる実験も、23の研究室・4,493人の追試で差は0.14%。意識の外の処理は実在するが、効果は地味だった。書き換えたいのは、本当に潜在意識だろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「潜在意識を書き換える」方法を調べると」→ https://moutonarchive.com/subconscious-evidence.html?utm_source=x&utm_medium=social&utm_campaign=subconscious-evidence&utm_content=reply
+```
+根拠：冒頭（「95%」は測られたことがなかった）と判定の表（教授プライミング：23の研究室・4,493人の追試で差0.14% [9]）
+
+### 順番表（2026-12-03〜）
+
+行の形（`scripts/x-posts-lib.mjs` の `scheduled()` が読む）：`| 12/4（木） | 朝 | XC-1 | セキュリティ | <slug> |  | メモ |`。1日1本なので枠は「朝」で固定（投稿の時間はオーナーの都合でよい）。投稿したら「投稿」の欄に ✓。
+
+| 日付 | 枠 | ID | 棚 | つなぐ先 | 投稿 | メモ |
+| --- | --- | --- | --- | --- | --- | --- |
