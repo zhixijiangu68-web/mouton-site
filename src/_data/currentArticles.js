@@ -51,4 +51,7 @@ export default [
   'sauna-evidence',
   'd2-receptor-evidence',
   'subconscious-evidence',
+  // 2026-12-03 オーナー「哲学が好きだから、哲学を展開させたい」「アーカイブの哲学を戻す」。連載「哲学者に聞く」の6本と、3つの姿勢の2本を戻した（docs/sns-restart-20261203.md）
+  'stoicism', 'kierkegaard', 'nietzsche', 'spinoza', 'camus-sisyphus', 'sartre',
+  'absorption-freedom-action', 'action-bias',
 ];
