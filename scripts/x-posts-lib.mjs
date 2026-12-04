@@ -12,9 +12,9 @@ export function scheduled(md, year = 2026) {
   return rows.sort((a, b) => a.date.localeCompare(b.date) || order[a.slot] - order[b.slot]);
 }
 
-// The first ``` block after the post's heading (### ID ...).
+// The first ``` block after the post's heading (### ID ... / ### ID｜slug の 2026-12-03 版の形も).
 const section = (md, id) => {
-  const re = new RegExp(`^###+ ${id.replace(/[-]/g, '\\-')}(?:[ \\n（]|$)[\\s\\S]*?(?=^###? |^## )`, 'm');
+  const re = new RegExp(`^###+ ${id.replace(/[-]/g, '\\-')}(?:[ \\n（｜]|$)[\\s\\S]*?(?=^###? |^## )`, 'm');
   return md.match(re)?.[0] || '';
 };
 export function postBody(md, id) {

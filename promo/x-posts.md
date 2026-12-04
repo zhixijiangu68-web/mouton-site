@@ -5791,3 +5791,408 @@ SPFは肌1cm²に2mg塗って測った数字。海辺で実際に塗ってもら
 ```
 記事はこちら → https://moutonarchive.com/sunscreen-guide.html?utm_source=x&utm_medium=social&utm_campaign=sunscreen-guide&utm_content=reply
 ```
+
+## 2026-12-03 版（再開。1日1本・3つの棚）
+
+決まりは `docs/sns-restart-20261203.md`。下書きは `### XC-<番号>｜<つなぐ先の slug>` の形で足し、`node scripts/x-check.mjs promo/x-posts.md --section "2026-12-03 版" --strict` で問題 0 件にしてから順番表に入れる。投稿の形（`scripts/x-posts-lib.mjs` が読む）：
+
+````
+### XC-<番号>｜<slug>
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/<slug>.html
+```
+本文（140字以内）
+```
+リプライ（自分の投稿に返信）
+```
+<一言> https://moutonarchive.com/<slug>.html?utm_source=x&utm_medium=social&utm_campaign=<slug>&utm_content=reply
+```
+````
+
+投稿は順番表より上に足す。
+
+**XC-1〜14 は予備**（2026-12-03、オーナー「哲学を展開させたい」で X をすべて哲学にしたので、順番表から外した。セキュリティと食・身体の案。使うかはオーナーが決める）。哲学の投稿は XC-15 から。
+
+### XC-1｜routing
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/routing.html
+```
+2017年8月25日の正午すぎ、日本で大規模なインターネットの接続障害が起きた。総務省の検証報告によると、発端は Google が設定の誤りで、配るはずのない経路の情報を配ったことだった。組織のあいだで経路を教え合う BGP は、もともと、届いた申告が正しいかを確かめない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「ルーティングと経路の乗っ取り」→ https://moutonarchive.com/routing.html?utm_source=x&utm_medium=social&utm_campaign=routing&utm_content=reply
+```
+根拠：「乗っ取りと漏えいは、実際に起きてきた」の節（2017年8月25日の接続障害、総務省の検証報告 [12]）と「BGP は、届いた申告を確かめずに使う」の節
+
+### XC-2｜habit-design
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/habit-design.html
+```
+「21日で習慣になる」に、根拠は見つからなかった。96人を追った研究では、自動になる度合いが頭打ちになるまでの中央値は66日。人によって18〜254日まで開いた。3週間で投げ出したことは、まだ途中だっただけかもしれない。あなたが「続かなかった」と決めたのは、何日目だっただろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「続かないのは、意志が弱いからではなかった」→ https://moutonarchive.com/habit-design.html?utm_source=x&utm_medium=social&utm_campaign=habit-design&utm_content=reply
+```
+根拠：「「21日で習慣になる」に根拠はない。中央値は66日だった」の節（96人の研究 [8]、中央値66日・18〜254日）
+
+### XC-3｜kev
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/kev.html
+```
+CVSS の 10.0 は、悪用されやすさの点数ではない。FIRST の手引きには「CVSS が測るのは深刻さで、リスクではない」という節がある。悪用が確かめられた脆弱性は、CISA の KEV に載る。2026年11月10日の版で1,779件。PoC の公開だけでは載らない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「CVSS の 10.0 と KEV の読み方」→ https://moutonarchive.com/kev.html?utm_source=x&utm_medium=social&utm_campaign=kev&utm_content=reply
+```
+根拠：「CVSS のベースの値は、深刻さで、悪用の起こりやすさではない」の節（FIRST v3.1 の手引き [7]）と「KEV は、実際に悪用が確かめられた脆弱性の一覧」の節（載せる条件 [9]、2026年11月10日の版 1,779件 [2]）
+
+### XC-4｜before-sleep-hour
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/before-sleep-hour.html
+```
+寝る前のスマホをやめた試験で、縮んだ寝つきは0〜12分ほどだった。最大の明るさのタブレットを1時間見ても、メラトニンの抑制は7%で、有意な差はなかった。害を大きさの順に並べると、上にくるのは就寝が遅れることと夜中の通知。色を変えるだけの夜間モードは、そのどちらにも触れない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「寝る前のスマホの害は、ブルーライトではなかった」→ https://moutonarchive.com/before-sleep-hour.html?utm_source=x&utm_medium=social&utm_campaign=before-sleep-hour&utm_content=reply
+```
+根拠：冒頭（寝つきは0〜12分、害の大きさの順、夜間モードは上の3つに触れない）と判定表の「光によるメラトニンの抑制」の行（1時間で7%、有意な差なし [11]）
+
+### XC-5｜mfa
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/mfa.html
+```
+確認コードは、偽のサイトにも打ち込める。NIST の SP 800-63B 第4版は、手で打ち込む方式をフィッシングに強いとは見なさない。値がその接続に結びつかず、中継できるからだ。WebAuthn の鍵はサイトの名前に結びつき、ブラウザーは偽のサイトでその鍵を使わせない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「多要素認証の強さは、鍵がどのサイトに結びつくかで決まる」→ https://moutonarchive.com/mfa.html?utm_source=x&utm_medium=social&utm_campaign=mfa&utm_content=reply
+```
+根拠：「ワンタイムパスワードは、共有した鍵と、回数か時刻から作る」の節の末尾（SP 800-63B-4 [1]）と「フィッシングに強い認証は、鍵をサイトの名前に結びつける」の節（WebAuthn [10]）
+
+### XC-6｜patience
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/patience.html
+```
+4歳でマシュマロを我慢できた子が成功する、という話は追試で崩れた。918人の追試では、家庭の背景や早い時期の認知能力などをそろえると、関係はほとんど消えた。一方、約束を破られた子の平均の待ち時間は3分2秒、守られた子は12分2秒。待てないのは、性格だけのせいだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「マシュマロを我慢できた子が成功する、は確かめると崩れた」→ https://moutonarchive.com/patience.html?utm_source=x&utm_medium=social&utm_campaign=patience&utm_content=reply
+```
+根拠：冒頭（918人の追試）と「約束を破られた子の待ち時間は、平均3分2秒だった」の節（12分2秒対3分2秒 [54]）
+
+### XC-7｜nat
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/nat.html
+```
+家のルーターの NAT は、守るために作られた仕組みではない。RFC 4864 は、IPv4 の NAT はセキュリティの仕組みでもないと書いている。外から入れないのは、変換の表に合う行が前もってないから。内側から始まる通信は、行を作ってそのまま通る。
+```
+リプライ（自分の投稿に返信）
+```
+記事「外から入れないのは、NAT が守っているからではない」→ https://moutonarchive.com/nat.html?utm_source=x&utm_medium=social&utm_campaign=nat&utm_content=reply
+```
+根拠：「NAT は、ファイアウォールではない」にあたる節の RFC 4864 の段落（[9]。外から入れないのは表に行がないから、内側から始まる通信はそのまま通る）
+
+### XC-8｜vascular-endothelium
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/vascular-endothelium.html
+```
+歩数を2倍近くに増やしても、血管の内側の働きは上がらなかった。114人の試験で、1日5,136歩が9,596歩になっても FMD は変わらず、改善と結びついたのは、10分以上続く中強度の活動を1日20分以上重ねたときだった。あなたが数えているのは、歩数と時間のどちらだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「血管の内側は、2週間で変わる」→ https://moutonarchive.com/vascular-endothelium.html?utm_source=x&utm_medium=social&utm_campaign=vascular-endothelium&utm_content=reply
+```
+根拠：「歩数より、10分以上続けて歩いた時間」の節（114人の12週間の試験、5,136歩→9,596歩で FMD は上がらず [4]）
+
+### XC-9｜rmm
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/rmm.html
+```
+遠隔操作のソフトは、本物のまま攻撃に使われる。CISA などの勧告は、正規の RMM が使われても、ウイルス対策はふつう反応しないと書く。2021年7月、Kaseya の VSA の脆弱性を使った攻撃は、直接の侵害が60社未満でも、影響は1,500社未満の会社に及んだ。
+```
+リプライ（自分の投稿に返信）
+```
+記事「遠隔操作ツールは、本物のまま攻撃に使われる」→ https://moutonarchive.com/rmm.html?utm_source=x&utm_medium=social&utm_campaign=rmm&utm_content=reply
+```
+根拠：「攻撃者が正規の RMM を選ぶのは、止められにくく、目立ちにくいから」の節（AA23-025A [3]）と「MSP の管理画面を乗っ取られると、顧客へまとめて広がる」の節（Kaseya の発表 [11]：直接60社未満、影響1,500社未満）
+
+### XC-10｜sauna-evidence
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/sauna-evidence.html
+```
+「週4〜7回のサウナで、心臓突然死が63%少ない」。この数字は、フィンランドの男性2,315人を追った一つの研究から来ている。週4〜7回の群は201人で、突然死はその中の10件だった。確かなのは、入っている間と直後の体の反応まで。あなたは、何のためにサウナに入っているだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「サウナで長生き」の数字は、フィンランドの男性201人から生まれていた」→ https://moutonarchive.com/sauna-evidence.html?utm_source=x&utm_medium=social&utm_campaign=sauna-evidence&utm_content=reply
+```
+根拠：冒頭（63%、2,315人、週4〜7回の群201人、突然死10件 [1]）と excerpt（確かなのは入っている間と直後の反応まで）
+
+### XC-11｜dns-security
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/dns-security.html
+```
+DNS は、条件の合う応答のうち最初に届いたものを受け取る。RFC 5452 の計算では、TTL が1時間の名前に毎秒7,000個の偽の応答でも、24時間で成功の見込みは10%。2008年の手法はこの壁を外し、ポートが一つなら7秒以内に50%。ポートを乱数にすると約116時間。
+```
+リプライ（自分の投稿に返信）
+```
+記事「DNS の答えは、先に届いた偽物が勝つ」→ https://moutonarchive.com/dns-security.html?utm_source=x&utm_medium=social&utm_campaign=dns-security&utm_content=reply
+```
+根拠：「DNS は、条件の合う最初の応答を受け取る」「キャッシュポイズニングは、偽の応答を先に届ける」「2008年の対策は、問い合わせを読みにくくすること」の節（RFC 5452 の計算 [2]：24時間で10%、7秒以内に50%、約116時間）
+
+### XC-12｜good-habits
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/good-habits.html
+```
+毎朝の朝食は、良い習慣の上位に残らなかった。アラメダ郡の6,928人の9年の追跡で、朝食は、ほかの条件をそろえると死亡の少なさと結びつかなかった。上位に残ったのは、吸わない・歩く・飲みすぎない・人とのつながりのような、地味なものだった。あなたの習慣は、この中にあるだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「良い習慣」を確かめると、残ったのは地味なものばかりだった」→ https://moutonarchive.com/good-habits.html?utm_source=x&utm_medium=social&utm_campaign=good-habits&utm_content=reply
+```
+根拠：アラメダ郡の6,928人の9年の解析（[2]、朝食と間食は入らなかった）と description（上位に残った行動）
+
+### XC-13｜linux-log
+棚：セキュリティ　つなぐ先：https://moutonarchive.com/linux-log.html
+```
+Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は、侵入の跡を隠すために /var/log の下のログを消す動きを T1070.002 にまとめている。journal には改ざんに気づく封印もあるが、ファイルごと消されれば、機械の中には何も残らない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「Linux のログは、手元にあるかぎり消せる」→ https://moutonarchive.com/linux-log.html?utm_source=x&utm_medium=social&utm_campaign=linux-log&utm_content=reply
+```
+根拠：冒頭（管理者の権限があれば消せる）と回転の節の末尾（ATT&CK T1070.002 [10]、journal の封印 Seal= [6][9]、ファイルごと消されれば残らない）
+
+### XC-14｜subconscious-evidence
+棚：食・身体・生き方　つなぐ先：https://moutonarchive.com/subconscious-evidence.html
+```
+「行動の95%は潜在意識が決めている」。僕が調べても、この数字を測った研究は見つからなかった。「教授」を思い浮かべると成績が上がる実験も、23の研究室・4,493人の追試で差は0.14%。意識の外の処理は実在するが、効果は地味だった。書き換えたいのは、本当に潜在意識だろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「「潜在意識を書き換える」方法を調べると」→ https://moutonarchive.com/subconscious-evidence.html?utm_source=x&utm_medium=social&utm_campaign=subconscious-evidence&utm_content=reply
+```
+根拠：冒頭（「95%」は測られたことがなかった）と判定の表（教授プライミング：23の研究室・4,493人の追試で差0.14% [9]）
+
+### XC-15｜kierkegaard
+棚：哲学　つなぐ先：https://moutonarchive.com/kierkegaard.html
+```
+「不安が消えたら動こう」。そう決めてから、もう何か月たっただろう。
+
+キルケゴールは『不安の概念』で、不安を「自由のめまい」と呼んだ。僕はそれを弱さではなく、どちらにも進める場所に立っているしるしだと読んでいる。そのめまいは、待っていれば消えるものだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「決められないのは、弱いからだろうか。キルケゴールの『自由のめまい』」→ https://moutonarchive.com/kierkegaard.html?utm_source=x&utm_medium=social&utm_campaign=kierkegaard&utm_content=reply
+```
+根拠：場面から：冒頭（「不安が消えたら動こう」と待つ夜）と「不安を「めまい」と呼んだ人」の節（『不安の概念』第2章「自由のめまい」[1]）、「のぞき込んでいるのは、自分の可能性」の節（弱さのしるしではなく、選べる場所に立っている）
+
+### XC-16｜nietzsche
+棚：哲学　つなぐ先：https://moutonarchive.com/nietzsche.html
+```
+「30歳までに」を最初に言ったのは、誰だったのだろう。
+
+親の口ぐせ、上司の言葉、タイムラインの一文。ニーチェは『ツァラトゥストラはこう語った』で、鱗の一枚一枚に「汝なすべし！」が光る竜を描いた。頭の中の「すべき」は、誰かの物差しが鱗になって張りついたものかもしれない。
+```
+リプライ（自分の投稿に返信）
+```
+記事「その『すべき』は、誰の声なのか。」→ https://moutonarchive.com/nietzsche.html?utm_source=x&utm_medium=social&utm_campaign=nietzsche&utm_content=reply
+```
+根拠：場面から：「鱗の一枚一枚に光る言葉」の節（『ツァラトゥストラはこう語った』第1部「三つの変化」の竜「汝なすべし」[2]、親の口ぐせ・前の上司の口ぐせ・タイムラインの「30歳までに」、誰かの物差しが鱗になって張りついた）
+
+### XC-17｜stoicism
+棚：哲学　つなぐ先：https://moutonarchive.com/stoicism.html
+```
+同僚のLINEの「了解です」が短すぎる気がして、また読み返している。
+
+どんなつもりで打ったかは、相手が決める。エピクテトスは『提要』第1章で、物事を自分次第のものとそうでないものに分けた。読み返していたのは、線の向こう側だった。その一言をどう受け止めるかは、どちら側にあるだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「あの一言が、一日じゅう頭から離れない。エピクテトスが引いた一本の線」→ https://moutonarchive.com/stoicism.html?utm_source=x&utm_medium=social&utm_campaign=stoicism&utm_content=reply
+```
+根拠：場面から：冒頭（同僚の LINE の「了解です」を何度も読み返す）と「あの一言は、線のどちら側にあるか」の節（『提要』第1章 [1]、最後は相手が決める、線のこちら側に残るのは受け止め方）
+
+### XC-18｜spinoza
+棚：哲学　つなぐ先：https://moutonarchive.com/spinoza.html
+```
+できなかったことを数え終わるころ、「やっぱりダメだ」にたどり着いている。
+
+スピノザは『エチカ』で、心がより小さな完全性へ移るときの感情を「悲しみ」と呼んだ（第3部定理11の備考、要約）。僕はこれを、動ける力が減る感じだと読んでいる。夜の反省で、あなたは何を減らしているのだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「反省するほど、動けなくなるのはなぜだろう。スピノザ『謙遜は徳ではない』」→ https://moutonarchive.com/spinoza.html?utm_source=x&utm_medium=social&utm_campaign=spinoza&utm_content=reply
+```
+根拠：場面から：冒頭（できなかったことを数え、「自分はやっぱりダメだ」にたどり着く）と「「悲しみ」は、力が小さくなること」の節（『エチカ』第3部定理11の備考、要約 [1]。完全性＝動ける力という読みは記事の「僕は〜読んでいる」）
+
+### XC-19｜camus-sisyphus
+棚：哲学　つなぐ先：https://moutonarchive.com/camus-sisyphus.html
+```
+80年以上前の本に、僕の平日がそのまま書いてあった。
+
+起きて、電車、4時間の仕事、食事、電車、4時間の仕事、食事、眠り。カミュは1942年の『シーシュポスの神話』にこの毎日を書き、その途中で立ち上がる「なぜ」から、すべてが始まると考えた。あなたの「なぜ」は、いつ立ち上がっただろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「同じ毎日の繰り返しに『何のために』と思ったら。カミュの『シーシュポスの神話』」→ https://moutonarchive.com/camus-sisyphus.html?utm_source=x&utm_medium=social&utm_campaign=camus-sisyphus&utm_content=reply
+```
+根拠：場面から：「岩を押し続ける男」の節（1942年『シーシュポスの神話』、起きて・電車・4時間働き・食事…の毎日 [1]）と「「なぜ」から、すべてが始まる」の節（[1]）。「80年以上前」は記事の冒頭の言い方
+
+### XC-20｜sartre
+棚：哲学　つなぐ先：https://moutonarchive.com/sartre.html
+```
+「間違えたらおしまい」と思うと、どの道も選べない。
+
+サルトルの1945年の講演（『実存主義とは何か』）から、人間には選ぶ前から決まった答えがないと僕は受け取った。だとすれば、決まった「間違い」もない。正解だったかは、選んだあとに決まっていくのではないだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「自由すぎて、何を選べばいいか分からない。サルトルの『自由の刑』」→ https://moutonarchive.com/sartre.html?utm_source=x&utm_medium=social&utm_campaign=sartre&utm_content=reply
+```
+根拠：場面から：「人間には、決まった答えがない」の節（1945年の講演『実存主義とは何か』[1]、選ぶ前から決まっている答えがない）と「前もって決まった正解がないなら、前もって決まった「間違い」もない。選んだ道が正解だったかどうかは、選んだあとに…決まっていく」の段落
+
+### XC-21｜action-bias
+棚：哲学　つなぐ先：https://moutonarchive.com/action-bias.html
+```
+卒論にかかる日数の予想は平均33.9日。実際は55.5日かかった。
+
+37人の学生の研究で、予想の日までに終えたのは3割ほど。実際の日数は、本人の「最悪の場合」の見積もりより長かった。机で磨いた計画も、たぶん楽観に寄っている。いま練っている計画は、動かずに確かめられるものだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「完璧な計画を待たないほうがいい理由」→ https://moutonarchive.com/action-bias.html?utm_source=x&utm_medium=social&utm_campaign=action-bias&utm_content=reply
+```
+根拠：「3. 計画は、どうせ楽観的にずれる」の節（ビューラーたち、卒業論文の学生37人、予想33.9日・実際55.5日、予想の日までに終えたのは3割ほど、「最悪の場合」より長い [5]）
+
+### XC-22｜kierkegaard
+棚：哲学　つなぐ先：https://moutonarchive.com/kierkegaard.html
+```
+自由が自分の可能性をのぞき込むとき、めまいが起きる。
+
+キルケゴールは1844年の『不安の概念』で、不安をそう書いた（要約・僕の訳）。夜中に求人を眺めて胸がざわつくのは、画面の向こうに、今とは違う自分が見えているからかもしれない。あなたがいま、縁に立ってのぞき込んでいる崖は何だろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「決められないのは、弱いからだろうか。キルケゴールの『自由のめまい』」→ https://moutonarchive.com/kierkegaard.html?utm_source=x&utm_medium=social&utm_campaign=kierkegaard&utm_content=reply
+```
+根拠：一言から：「のぞき込んでいるのは、自分の可能性」の節（自由が自分自身の可能性をのぞき込むときにめまいが起きる『不安の概念』[1]、1844年刊）と、夜中に求人を眺めて胸がざわつく段落、記事の問い（のぞき込んでいる崖）
+
+### XC-23｜nietzsche
+棚：哲学　つなぐ先：https://moutonarchive.com/nietzsche.html
+```
+「価値は、もう全部つくられた」。ニーチェの描いた竜は、そう語る。
+
+『ツァラトゥストラはこう語った』第1部の竜「汝なすべし」だ（要約・僕の訳）。神を信じられなくなっても「すべし」の声は残った、と僕は受けとっている。いま頭の中で鳴っている「すべき」に、自分で選んだものはあるだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「その『すべき』は、誰の声なのか。」→ https://moutonarchive.com/nietzsche.html?utm_source=x&utm_medium=social&utm_campaign=nietzsche&utm_content=reply
+```
+根拠：一言から：「鱗の一枚一枚に光る言葉」の節（竜は「価値はもう全部つくられた」と語る、『ツァラトゥストラはこう語った』第1部「三つの変化」要約 [2]、神を信じられなくなっても「すべし」の声だけは残った、という僕の受けとり方）
+
+### XC-24｜stoicism
+棚：哲学　つなぐ先：https://moutonarchive.com/stoicism.html
+```
+自分次第でないものを自分のものと思うと、嘆き、心を乱し、人を責める。
+
+エピクテトス『提要』第1章（要約・僕の訳）。それでも翌日、別の一言でざわつく。スピノザは『エチカ』第5部の序文で、ストア派も感情には多くの練習が要ると認めたと書いた。分かっていても引きずられるのは、なぜだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「あの一言が、一日じゅう頭から離れない。エピクテトスが引いた一本の線」→ https://moutonarchive.com/stoicism.html?utm_source=x&utm_medium=social&utm_campaign=stoicism&utm_content=reply
+```
+根拠：一言から：「あの一言は、線のどちら側にあるか」の節（『提要』第1章、自分次第でないものを自分のもののように思うと嘆き・心を乱し・人を責める [1]）と「分かっていても、引きずられる」の節（スピノザ『エチカ』第5部序文、ストア派は多くの練習が要ると認めた [2]）
+
+### XC-25｜absorption-freedom-action
+棚：哲学　つなぐ先：https://moutonarchive.com/absorption-freedom-action.html
+```
+「好きなことは見つけるもの」と考える人ほど、難しくなると興味を失いやすかった。
+
+スタンフォード大学のオキーフたちが、「育てるもの」と考える人と比べた研究だ。夢中になる力は、生まれつきで決まるものではないのかもしれない。いま少しだけ気になっていることは、何だろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「『このままで終わりたくない』と思ったら」→ https://moutonarchive.com/absorption-freedom-action.html?utm_source=x&utm_medium=social&utm_campaign=absorption-freedom-action&utm_content=reply
+```
+根拠：「没頭——知りたくて仕方がないことを持つ」の節（オキーフたち、「見つけるもの」と考える人ほど関心の外への興味が薄く、難しくなると興味を失いやすかった [5]、夢中になる力は育てられる）
+
+### XC-26｜spinoza
+棚：哲学　つなぐ先：https://moutonarchive.com/spinoza.html
+```
+心は、自分の動ける力を思い浮かべるとき、喜ぶ。
+
+スピノザ『エチカ』第3部定理53（要約）。心はもともと、それを思い浮かべようとする（定理54）。できなかったことばかり数える夜は、その向きに逆らっているのかもしれない。あなたが夜に数えるのは、どちらだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「反省するほど、動けなくなるのはなぜだろう。スピノザ『謙遜は徳ではない』」→ https://moutonarchive.com/spinoza.html?utm_source=x&utm_medium=social&utm_campaign=spinoza&utm_content=reply
+```
+根拠：一言から：「数えるなら、できたことも」の節（『エチカ』第3部定理53・54、要約 [1]、夜にできなかったことばかり数えるのは、心の自然な向きに逆らっているのかもしれない）
+
+### XC-27｜camus-sisyphus
+棚：哲学　つなぐ先：https://moutonarchive.com/camus-sisyphus.html
+```
+「頂上へ向かう闘いそのものが、人の心を満たすのに十分なのだ」。
+
+カミュ『シーシュポスの神話』の終わりの言葉だ（僕の訳）。毎日に意味が用意されていないことと、その毎日を自分のものとして生きられないことは同じではない、と僕は受け取った。あなたの岩は、押し続けたいものだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「同じ毎日の繰り返しに『何のために』と思ったら。カミュの『シーシュポスの神話』」→ https://moutonarchive.com/camus-sisyphus.html?utm_source=x&utm_medium=social&utm_campaign=camus-sisyphus&utm_content=reply
+```
+根拠：一言から：「「なぜ」から、すべてが始まる」の節の引用（最終章、頂上へ向かう闘いそのものが人の心を満たすのに十分 [1]、僕の訳）と、意味が用意されていないことと自分のものとして生きられないことは同じではない、の段落と問い
+
+### XC-28｜sartre
+棚：哲学　つなぐ先：https://moutonarchive.com/sartre.html
+```
+「実存は本質に先立つ」。
+
+サルトルが1945年、パリの講演で語った考えだ（『実存主義とは何か』）。人間には、前もって設計図を描いた者がいない。先に生まれ、世界に投げ出され、自分が何者かは、あとから自分の選択で決まっていく。まだ何者でもないことは、重さだろうか、余白だろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「自由すぎて、何を選べばいいか分からない。サルトルの『自由の刑』」→ https://moutonarchive.com/sartre.html?utm_source=x&utm_medium=social&utm_campaign=sartre&utm_content=reply
+```
+根拠：一言から：「人間には、決まった答えがない」の節（「実存は本質に先立つ」、前もって設計図を描いた者がいない、まず存在し世界に投げ出され選択でつくっていく [1]）と「1945年、パリの講演」の節（1945年10月29日、『実存主義とは何か』）
+
+### XC-29｜action-bias
+棚：哲学　つなぐ先：https://moutonarchive.com/action-bias.html
+```
+コインに「変える」と言われた人のほうが、半年後の幸福感が高かった。
+
+経済学者レヴィットが、仕事を辞めるか、関係を終えるかといった重い決断に迷う人にコインを投げてもらった研究だ。差は10点満点で約0.5点。応募してきた人たちの結果ではある。五分五分のまま止めている決断は、何だろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「完璧な計画を待たないほうがいい理由」→ https://moutonarchive.com/action-bias.html?utm_source=x&utm_medium=social&utm_campaign=action-bias&utm_content=reply
+```
+根拠：「4. 長い目で見ると、しなかったことのほうが残る」の節（レヴィット、重い決断に迷う人にコインを投げてもらい、「変える」ほうを示された人は実際に変化を起こしやすく、半年後の幸福感も高かった、差は10点満点でおよそ0.5点、参加者は自分から応募してきた人たち [9]）と「本当に五分五分で迷っているなら」の段落
+
+### XC-30｜kierkegaard
+棚：哲学　つなぐ先：https://moutonarchive.com/kierkegaard.html
+```
+求人の画面を閉じると、少しほっとする。
+
+キルケゴールは『不安の概念』で、めまいの原因は淵にもあるが、のぞき込んだ自分の目にもあると書いた（要約・僕の訳）。閉じるのは、崖の縁から一歩下がることに近いと僕は思う。楽にはなる。でも次の夜、また縁まで戻ってきていないだろうか。
+```
+リプライ（自分の投稿に返信）
+```
+記事「決められないのは、弱いからだろうか。キルケゴールの『自由のめまい』」→ https://moutonarchive.com/kierkegaard.html?utm_source=x&utm_medium=social&utm_campaign=kierkegaard&utm_content=reply
+```
+根拠：場面から：「めまいが消える日を、待つよりも」の節（求人の画面を閉じると少しほっとする、崖の縁から一歩下がったときの安心に似ている、次の夜にはまた縁まで戻ってきてしまう）と、「不安を「めまい」と呼んだ人」の節の引用のうち「その原因は淵にもあるが、のぞき込んだ自分の目にもある」（『不安の概念』第2章、要約・僕の訳 [1]）
+
+### 順番表（2026-12-03〜）
+
+行の形（`scripts/x-posts-lib.mjs` の `scheduled()` が読む）：`| 12/4（金） | 朝 | XC-1 | セキュリティ | <slug> |  | メモ |`。1日1本なので枠は「朝」で固定（投稿の時間はオーナーの都合でよい）。投稿したら「投稿」の欄に ✓。
+
+| 日付 | 枠 | ID | 棚 | つなぐ先 | 投稿 | メモ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 12/4（金） | 朝 | XC-15 | 哲学 | kierkegaard |  |  |
+| 12/5（土） | 朝 | XC-16 | 哲学 | nietzsche |  |  |
+| 12/6（日） | 朝 | XC-17 | 哲学 | stoicism |  |  |
+| 12/7（月） | 朝 | XC-18 | 哲学 | spinoza |  |  |
+| 12/8（火） | 朝 | XC-19 | 哲学 | camus-sisyphus |  |  |
+| 12/9（水） | 朝 | XC-20 | 哲学 | sartre |  |  |
+| 12/10（木） | 朝 | XC-21 | 哲学 | action-bias |  |  |
+| 12/11（金） | 朝 | XC-22 | 哲学 | kierkegaard |  |  |
+| 12/12（土） | 朝 | XC-23 | 哲学 | nietzsche |  |  |
+| 12/13（日） | 朝 | XC-24 | 哲学 | stoicism |  |  |
+| 12/14（月） | 朝 | XC-25 | 哲学 | absorption-freedom-action |  |  |
+| 12/15（火） | 朝 | XC-26 | 哲学 | spinoza |  |  |
+| 12/16（水） | 朝 | XC-27 | 哲学 | camus-sisyphus |  |  |
+| 12/17（木） | 朝 | XC-28 | 哲学 | sartre |  |  |
+| 12/18（金） | 朝 | XC-29 | 哲学 | action-bias |  |  |
+| 12/19（土） | 朝 | XC-30 | 哲学 | kierkegaard |  |  |
