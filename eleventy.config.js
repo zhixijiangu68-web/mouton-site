@@ -126,11 +126,12 @@ export default function (eleventyConfig) {
   // 2026-10-28 目次（オーナー「1だけ」：判定表の下に、見出しの一覧を折りたたんで置く）。sectionIds のあとに使う（h2 の id へ飛ぶ）。
   // 判定表がない記事では、最初の h2 の前に置く。見出しが3つ未満なら出さない。動きは足さない（<details> だけ）。
   const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  eleventyConfig.addFilter('withToc', html => {
+  // 2026-12-06 オーナー「サイトに載せるときは、目次を一番上に載せたい」（棚「考え」）：top のときは本文のいちばん上に、開いた状態で置く。
+  eleventyConfig.addFilter('withToc', (html, top = false) => {
     html = String(html);
     // 置く場所：判定表のすぐ下。判定表がなければ最初の h2 の前。目次には、その場所より下の h2 だけを並べる
     const table = html.indexOf('<div class="rn-table-wrap"><table class="rn-verdicts">');
-    const at = table >= 0 ? html.indexOf('</table></div>', table) + '</table></div>'.length : html.search(/<h2\b/);
+    const at = top ? 0 : table >= 0 ? html.indexOf('</table></div>', table) + '</table></div>'.length : html.search(/<h2\b/);
     if (at < 0) return html;
     const items = [];
     html.slice(at).replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, inner) => {
@@ -139,7 +140,7 @@ export default function (eleventyConfig) {
       return m;
     });
     if (items.length < 3) return html;
-    return `${html.slice(0, at)}<details class="rn-toc"><summary>目次（${items.length}）</summary><ol>${items.join('')}</ol></details>${html.slice(at)}`;
+    return `${html.slice(0, at)}<details class="rn-toc"${top ? ' open' : ''}><summary>目次（${items.length}）</summary><ol>${items.join('')}</ol></details>${html.slice(at)}`;
   });
   // 問題のある今の記事（src/_data/understanding/<ファイル名>.json）を、collections.current の順に。
   // 各問の section（記事の h2 と同じ文字）を、記事の節へのリンク（<ファイル名>.html#s-N）にする。見出しは記事の本文（layout の前）から sectionIds と同じ数え方で探す。

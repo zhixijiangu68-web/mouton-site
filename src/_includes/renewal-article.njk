@@ -24,7 +24,7 @@ layout: renewal.njk
   <div class="rn-body">
 {%- set nexts = collections.current | nextReads(page.fileSlug, related, pillar) %}
 {%- set nextHtml %}{% if nexts.length %}<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list">{% for a in nexts %}<li class="rn-item"><a class="rn-list-title" href="{{ a.page.fileSlug }}.html">{{ a.data.headline }}</a>{% if a.data.excerpt %}<p class="rn-list-summary">{{ a.data.excerpt }}</p>{% endif %}</li>{% endfor %}</ul></nav>{% endif %}{% endset %}
-{{ content | sectionIds | withToc | beforeRefs(nextHtml) | withHealthNote(health) | foldRefs | safe }}
+{{ content | sectionIds | withToc(pillar == 'thought') | beforeRefs(nextHtml) | withHealthNote(health) | foldRefs | safe }}
   </div>
   <p class="rn-back"><a href="journal.html">記事の一覧へ</a></p>
 </article>
