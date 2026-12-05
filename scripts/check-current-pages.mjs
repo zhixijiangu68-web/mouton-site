@@ -157,7 +157,8 @@ else if (/localStorage|sessionStorage|indexedDB|document\.cookie|setTimeout|setI
 if (/@keyframes|\banimation\s*:|\btransition\s*:/.test(read('renewal.css'))) report('renewal.css', '動きの演出（animation / transition）がある。演出は足さない');
 if (testPage && (!/<h1\b[^>]*>理解度テスト<\/h1>/.test(testPage) || !testPage.includes('src="test.js"'))) report('test.html', '見出し「理解度テスト」か test.js がない');
 // 2026-11-04：メニューは「ムートンについて」と「アーカイブ」の2つ（理解度テストは外した。test.html は残す）
-if (!/<nav class="rn-nav"[^>]*>\s*<a href="start.html">ムートンについて<\/a>\s*<a href="archive.html">アーカイブ<\/a>\s*<\/nav>/.test(index)) report('index.html', 'メニューが「ムートンについて」「アーカイブ」の2つになっていない');
+// 2026-12-05 オーナー「サイトに今日の哲学というコーナーを作成して」：先頭に「今日の哲学」を足して3つ
+if (!/<nav class="rn-nav"[^>]*>\s*<a href="daily-philosophy.html">今日の哲学<\/a>\s*<a href="start.html">ムートンについて<\/a>\s*<a href="archive.html">アーカイブ<\/a>\s*<\/nav>/.test(index)) report('index.html', 'メニューが「今日の哲学」「ムートンについて」「アーカイブ」の3つになっていない');
 const unescape = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 for (const s of tested) {
   const file = `${udir}/${s}.json`;
