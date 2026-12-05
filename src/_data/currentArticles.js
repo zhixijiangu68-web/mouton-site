@@ -51,4 +51,7 @@ export default [
   'sauna-evidence',
   'd2-receptor-evidence',
   'subconscious-evidence',
+  // 2026-12-05 オーナー「短絡的にお金に走らずに、自身の伝えたいことを一つずつ記事にしていきたい」「サイトの正式な記事で5000文字程度」：
+  // 新しい棚「考え」（pillar: thought）。2026-12-05「少しずつ開示したい」「1000〜2000文字」：1本ずつ出す。どの記事から読んでもよい（回の番号を付けない）。
+  'iroke-pressure',
 ];
