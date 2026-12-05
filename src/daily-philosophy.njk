@@ -1,0 +1,31 @@
+---
+layout: renewal.njk
+permalink: daily-philosophy.html
+title: "今日の哲学 — ムートン"
+description: "ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。新しいものが上にくる。"
+styles: |
+  .dp-list { margin: 40px 0 0; padding: 0; list-style: none; }
+  .dp-entry { padding: 32px 0; border-top: 1px solid var(--line); }
+  .dp-entry:last-child { border-bottom: 1px solid var(--line); }
+  .dp-date { display: block; font-size: 14px; color: var(--text3); }
+  .rn .dp-entry h2 { margin: 8px 0 16px; font-size: clamp(21px, 3.4vw, 25px); line-height: 1.5; font-weight: 900; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  .dp-entry p { margin: 0 0 1.2em; }
+  .dp-entry p:last-child { margin-bottom: 0; }
+---
+{#- 2026-12-05 オーナー「サイトに今日の哲学というコーナーを作成して」「短絡的にお金に走らずに、自身の伝えたいことを一つずつ記事にしていきたい」。
+    中身は src/_data/dailyPhilosophy.json（1件 = 1つの命題）。新しいものを配列の先頭に足す。販売・有料記事への誘導は置かない。 #}
+<article class="rn-wrap rn-article">
+  <h1 class="rn-title">今日の哲学</h1>
+  <p class="rn-lead">考えたことを、一つずつ置いていく。</p>
+  <ol class="dp-list rn-body" reversed>
+    {%- for e in dailyPhilosophy %}
+    <li class="dp-entry" id="{{ e.id }}">
+      <time class="dp-date" datetime="{{ e.date }}">{{ e.date | replace("-", ".") }}</time>
+      <h2>{{ e.title }}</h2>
+      {%- for p in e.body %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </li>
+    {%- endfor %}
+  </ol>
+</article>

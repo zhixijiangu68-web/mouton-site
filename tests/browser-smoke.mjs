@@ -123,7 +123,7 @@ test('MOUTON browser smoke', async t => {
         await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
         assert.equal(await page.locator('.menu-toggle').count(), 0, 'no hidden menu on the new pages');
         const links = page.locator('.rn-nav a');
-        assert.deepEqual(await links.allInnerTexts(), ['ムートンについて', 'アーカイブ']);
+        assert.deepEqual(await links.allInnerTexts(), ['今日の哲学', 'ムートンについて', 'アーカイブ']);
         for (const box of await links.evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()))) {
           assert.ok(box.height >= 44, 'menu link must be at least 44px tall: ' + JSON.stringify(box));
           assert.ok(box.right <= 390 + 1, 'menu link must stay on screen: ' + JSON.stringify(box));
