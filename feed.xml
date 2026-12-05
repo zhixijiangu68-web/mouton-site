@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>色気は「量」ではなく「圧」</title>
+    <link>https://moutonarchive.com/iroke-pressure.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/iroke-pressure.html</guid>
+    <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+    <description>人を惹きつける色気は、中身の多さではなく、内側から押してくる圧から生まれる。全部を話す人と少しだけ話す人、怒鳴る人と声を落とす人。その違いから、色気の正体を考える。</description>
+  </item>
+  <item>
     <title>遠隔操作ツールは、本物のまま攻撃に使われる。だからウイルス対策は、ふつう鳴らない</title>
     <link>https://moutonarchive.com/rmm.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/rmm.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/siem-detection.html</guid>
     <pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
     <description>SIEM の検知ルールは、有効にしただけでは環境に合わない。「ログイン失敗が続いたあとの成功」を三つのルールで比べ、調整と例外の足し方、SOC アナリストのトリアージ、誤検知と呼ばれるものの中身を一次資料で確かめた。</description>
-  </item>
-  <item>
-    <title>SIEM と XDR は、置き換わる関係ではない。まわりの道具と、ラボでの学び方</title>
-    <link>https://moutonarchive.com/siem-ecosystem.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/siem-ecosystem.html</guid>
-    <pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
-    <description>SIEM が XDR に置き換わったと示す公的な調査は見つからなかった。SOAR・EDR・XDR・ログ管理との違い、主な製品、入れたあとのお金・データ・人、ATT&amp;CK の使い方、自分のラボでの触れ方を公式の資料で確かめた。</description>
   </item>
 </channel>
 </rss>
