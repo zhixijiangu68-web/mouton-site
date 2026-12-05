@@ -13,7 +13,7 @@
 // - 新しい型の今の記事の本文の長さは、棚（pillar）で変える（2026-11-13、オーナー「テーマごとに変える」）：
 //   セキュリティ（ctf・vuln・defense）5,000〜6,000字／食・身体・お金・生き方・哲学（food・body・money・life・philosophy）10,000〜20,000字／
 //   暮らし・趣味（fashion・interior・scent・music・gourmet・outing）2,000〜3,000字／
-//   考え（thought。2026-12-05 オーナー「自身の伝えたいことを一つずつ記事にしていきたい」「少しずつ開示したい」）1回1,000〜2,000字の連載
+//   考え（thought。2026-12-05 オーナー「自身の伝えたいことを一つずつ記事にしていきたい」「少しずつ開示したい」）1本1,000〜2,000字
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import currentArticles from '../src/_data/currentArticles.js';
 
@@ -41,7 +41,7 @@ const BODY_RANGES = {
   security: { min: 5000, max: 6000, why: 'セキュリティの記事は5,000〜6,000字（オーナー、2026-11-04「記事が長い。分割を求める」。長いテーマは分けて書く）' },
   evidence: { min: 10000, max: 20000, why: '食・身体・お金・生き方・哲学の記事は1万〜2万字（オーナー、2026-10-22「サイトは決定版だから重厚にして欲しい」。2026-11-13「テーマごとに変える」）' },
   hobby: { min: 2000, max: 3000, why: '暮らし・趣味の記事は2,000〜3,000字（オーナー、2026-11-13「テーマごとに変える」）' },
-  thought: { min: 1000, max: 2000, why: '考えの記事は1回1,000〜2,000字の連載（オーナー、2026-12-05「記事の内容も少しずつ開示したい」「未完成で、続きを知りたくなるような構成にしたい。1000〜2000文字でいい」）' },
+  thought: { min: 1000, max: 2000, why: '考えの記事は1本1,000〜2,000字（オーナー、2026-12-05「記事の内容も少しずつ開示したい」「未完成で、続きを知りたくなるような構成にしたい。1000〜2000文字でいい」）' },
 };
 const PILLAR_GROUP = { ctf: 'security', vuln: 'security', defense: 'security', food: 'evidence', body: 'evidence', money: 'evidence', life: 'evidence', philosophy: 'evidence', fashion: 'hobby', interior: 'hobby', scent: 'hobby', music: 'hobby', gourmet: 'hobby', outing: 'hobby', thought: 'thought' };
 const bodyLength = src => {
