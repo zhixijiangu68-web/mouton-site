@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add('js')</script>
 <title>今日の哲学 — ムートン</title>
-<meta name="description" content="ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。新しいものが上にくる。">
+<meta name="description" content="ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。日替わりで一つを載せる。">
 <link rel="canonical" href="https://moutonarchive.com/daily-philosophy.html">
 <meta property="og:title" content="今日の哲学 — ムートン">
-<meta property="og:description" content="ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。新しいものが上にくる。">
+<meta property="og:description" content="ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。日替わりで一つを載せる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ムートン">
 <meta property="og:locale" content="ja_JP">
@@ -29,9 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-.dp-list { margin: 40px 0 0; padding: 0; list-style: none; }
+.dp-list { margin: 40px 0 0; }
+.dp-entry[hidden] { display: none; }
 .dp-entry { padding: 32px 0; border-top: 1px solid var(--line); }
-.dp-entry:last-child { border-bottom: 1px solid var(--line); }
+.dp-entry { border-bottom: 1px solid var(--line); }
 .dp-date { display: block; font-size: 14px; color: var(--text3); }
 .rn .dp-entry h2 { margin: 8px 0 16px; font-size: clamp(21px, 3.4vw, 25px); line-height: 1.5; font-weight: 900; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .dp-entry p { margin: 0 0 1.2em; }
@@ -63,15 +64,48 @@
 
 <article class="rn-wrap rn-article">
   <h1 class="rn-title">今日の<wbr>哲学</h1>
-  <p class="rn-lead">考えたことを、一つずつ置いていく。</p>
-  <ol class="dp-list rn-body" reversed>
-    <li class="dp-entry" id="pressure-not-volume">
-      <time class="dp-date" datetime="2026-12-05">2026.12.05</time>
+  <p class="rn-lead">考えたことを、一つずつ置いていく。日替わりで一つ。</p>
+  <div class="dp-list rn-body" data-dp-list>
+    <section class="dp-entry" id="pressure-not-volume" data-dp-entry>
+      <time class="dp-date" data-dp-today datetime="2026-12-05">2026.12.05</time>
       <h2>色気は<wbr>「量」ではなく<wbr>「圧」</h2>
       <p>人を惹きつけるのは、中身がどれだけ多いかではありません。中身が内側から押してくる気配です。水位がどれだけ高いかより、堤防がきしむ音のほうが人を引き寄せます。見えているのは中身ではなく、抑えているという事実のほうです。</p>
-    </li>
-  </ol>
+    </section>
+    <section class="dp-entry" id="stop-at-the-edge" data-dp-entry hidden>
+      <time class="dp-date" data-dp-today datetime="2026-12-05">2026.12.05</time>
+      <h2>溢れさせない<wbr>ことは、<wbr>閉じる<wbr>ことではない</h2>
+      <p>全部を出せば、消費されて終わります。全部を閉じれば、そもそも何も伝わりません。言いかけて止める。声を落とす。余白を残す。色気が生まれるのは、出すと閉じるの境界が揺れている、その際（きわ）だけです。</p>
+    </section>
+    <section class="dp-entry" id="the-reader-fills-in" data-dp-entry hidden>
+      <time class="dp-date" data-dp-today datetime="2026-12-05">2026.12.05</time>
+      <h2>足りない<wbr>部分は、<wbr>受け手が<wbr>埋める</h2>
+      <p>人が惹かれるのは、足りない部分を自分で埋めはじめたときです。想像した時点で、その人はもう見る側ではなく、関わる側になっています。満たされればそこで終わります。満たされる手前は、ずっと続きます。</p>
+    </section>
+    <section class="dp-entry" id="the-paradox-of-technique" data-dp-entry hidden>
+      <time class="dp-date" data-dp-today datetime="2026-12-05">2026.12.05</time>
+      <h2>見抜かれた<wbr>技術は、<wbr>あざとさに<wbr>なる</h2>
+      <p>相手に見せるための我慢は、見抜かれた瞬間に「あざとさ」へ変わります。本当の技術は、相手を操ることではありません。自分の熱を、こぼさずに自分で持っていられることです。色気は相手に仕掛ける技ではなく、自分の熱との付き合い方から、自然ににじみ出るものです。</p>
+    </section>
+  </div>
 </article>
+<script>
+'use strict';
+(() => {
+  const entries = [...document.querySelectorAll('[data-dp-entry]')];
+  if (!entries.length) return;
+  // 日本時間の「何日目か」で選ぶ。#id 付きで開かれたら、その一つを見せる。
+  const jst = new Date(Date.now() + 9 * 3600 * 1000);
+  const day = Math.floor(jst.getTime() / 86400000);
+  const byHash = entries.findIndex(e => '#' + e.id === location.hash);
+  const pick = byHash >= 0 ? byHash : day % entries.length;
+  const today = jst.toISOString().slice(0, 10);
+  entries.forEach((e, i) => {
+    e.hidden = i !== pick;
+    const t = e.querySelector('[data-dp-today]');
+    if (i === pick && byHash < 0 && t) { t.dateTime = today; t.textContent = today.replace(/-/g, '.'); }
+  });
+})();
+</script>
 
 </main>
 <footer class="rn-footer">
