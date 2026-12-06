@@ -229,3 +229,30 @@ body.rn { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .rn-article .archive-note p { margin: 0; }
 .rn-article .archive-note .archive-note-title { font-weight: 700; color: var(--text2); }
 .rn-article .archive-note a { color: var(--ai); }
+
+/* ===== 大人版（2026-12-06 オーナー「ムートンを大人なサイトにしたい」「大人版に変更してください」） =====
+   見出し・ロゴ・目次は明朝体、藍は使わず墨に寄せる、余白を広げる。本文はゴシックのまま（読みやすさ）。小さな文字も 13px（0.8rem）未満にしない。 */
+:root { --mincho: "Noto Serif JP", "Noto Serif CJK JP", "Shippori Mincho", "Hiragino Mincho ProN", serif; }
+.rn-header { border-bottom-color: transparent; }
+.rn .rn-brand { font-family: var(--mincho); font-weight: 400; font-size: 17px; letter-spacing: .4em; }
+.rn .rn-nav a { font-size: 13px; letter-spacing: .1em; color: var(--text3); }
+.rn-pillar { font-size: 13px; font-weight: 400; letter-spacing: .3em; color: var(--text3); }
+.rn-title { font-family: var(--mincho); font-weight: 500; font-size: clamp(25px, 5vw, 36px); line-height: 1.7; letter-spacing: .05em; }
+.rn-subtitle { font-family: var(--mincho); font-weight: 400; font-size: 15px; letter-spacing: .05em; color: var(--text3); }
+.rn-meta { font-size: 13px; letter-spacing: .08em; }
+.rn-body { line-height: 2.15; letter-spacing: .03em; }
+.rn-body p { margin: 0 0 1.7em; }
+.rn-body h2 { font-family: var(--mincho); font-weight: 500; letter-spacing: .05em; margin: 3.4em 0 1.1em; }
+.rn-body a { color: var(--ink); text-decoration-color: var(--line); }
+.rn-toc { background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; margin: 2.4em 0 3em; }
+.rn-toc summary { font-size: 13px; font-weight: 400; letter-spacing: .3em; color: var(--text3); padding-left: 0; }
+.rn-toc ol { font-family: var(--mincho); font-size: 15px; padding-left: 1.6em; }
+.rn .rn-toc a { color: var(--ink); text-decoration: none; }
+.iroke-fig { margin: 3em 0 3.4em; }
+.iroke-fig figcaption { font-family: var(--mincho); font-size: 13px; letter-spacing: .1em; }
+.rn-hero { font-family: var(--mincho); font-weight: 500; line-height: 1.6; letter-spacing: .05em; }
+.rn-hero-2 { color: var(--ink); }
+.rn .rn-list-title { font-family: var(--mincho); font-weight: 500; letter-spacing: .03em; text-decoration: none; }
+.rn-tabs button { font-size: 14px; letter-spacing: .08em; }
+.rn-tabs button[aria-selected="true"] { font-weight: 400; border-bottom-width: 1px; border-bottom-color: var(--ink); }
+.rn .rn-footer-links a { font-size: 13px; letter-spacing: .06em; text-decoration-color: var(--line); }
