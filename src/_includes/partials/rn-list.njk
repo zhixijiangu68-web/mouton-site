@@ -5,7 +5,8 @@
     - 検索：今の記事は題・要約・副題・見出し・柱から、アーカイブは題から。外のサービスは使わない（renewal.js）
     検索と並び替えは JS があるときだけ出す（html.js）。
     listPillars（例 ['thought']）を先に set すると、その棚の記事だけを並べる（2026-12-08 オーナー「トップを一つに絞る」B）。
-    2026-12-08 オーナー「見せる量を減らしたい」：検索・並び替え・読了時間を外し、新しい順の一覧だけにした（renewal.js は一覧に検索欄がなければ何もしない）。 #}
+    2026-12-08 オーナー「見せる量を減らしたい」：検索・並び替え・読了時間を外し、新しい順の一覧だけにした（renewal.js は一覧に検索欄がなければ何もしない）。
+    2026-12-09 オーナー「Craig Mod の一覧」（craigmod.com を見比べて）：題と日付だけの静かな一覧。要約と棚の名前は出さない。 #}
 {%- set pillarLabels = { ctf: '演習・CTF', vuln: '脆弱性・事件', defense: '守る', food: '食', body: '身体', money: 'お金', life: '生き方', philosophy: '哲学', fashion: '装い', interior: '部屋', scent: '香り', music: '音楽', gourmet: '食べ歩き', outing: 'おでかけ', thought: '考え' } %}
 {%- if not collections.current.length %}
 <p class="rn-none">最初の記事を準備している。これまでの記事は、<a href="archive.html">アーカイブ</a>で読める。</p>
@@ -15,10 +16,7 @@
   {%- set pillar = pillarLabels[a.data.pillar] or '記事' %}
   <li class="rn-item" data-new="{{ loop.index0 }}" data-pick="{{ a.data.pick or 999 }}" data-views="{{ popular.views[a.page.fileSlug] or 0 }}" data-text="{{ [a.data.headline, a.data.excerpt, a.data.subtitle, a.data.headings | join(' '), pillar] | join(' ') }}">
     <a class="rn-list-title" href="{{ a.page.fileSlug }}.html">{{ a.data.headline }}</a>
-    {%- if a.data.excerpt %}
-    <p class="rn-list-summary">{{ a.data.excerpt }}</p>
-    {%- endif %}
-    <p class="rn-list-meta">{{ pillar }}・{{ a.date | jaDate }}</p>
+    <time class="rn-list-meta" datetime="{{ a.date | isoDate }}">{{ a.date | dotDate }}</time>
   </li>
   {%- endif %}{% endfor %}
 </ul>
