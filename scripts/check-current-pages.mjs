@@ -115,10 +115,17 @@ if (!h1 || !text(h1[1]).includes('調べて、試して、書き残す。')) {
 if (!currentArticles.length && !/<p class="rn-none">[^<]*最初の記事を準備している/.test(index)) report('index.html', '今の記事がないのに「最初の記事を準備している」の一文がない');
 if (index.includes('intro-veil') || index.includes("classList.add('intro'")) report('index.html', 'オープニングの演出（intro-veil）が戻っている。見出しが最初に見えること');
 const items = html => (html.match(/class="rn-item"/g) || []).length;
-for (const p of ['index.html', 'journal.html']) {
-  const html = read(p);
-  if (items(html) !== currentArticles.length) report(p, `記事一覧が ${items(html)} 本（今の記事は ${currentArticles.length} 本）`);
-  for (const s of currentArticles) if (!html.includes(`href="${s}.html"`)) report(p, `今の記事 "${s}" が一覧にない`);
+// 2026-12-08 オーナー案 B「トップを一つに絞る」：すべての記事は journal.html。トップは棚「考え」だけ、ほかの棚は shelf-*.html
+{
+  const html = read('journal.html');
+  if (items(html) !== currentArticles.length) report('journal.html', `記事一覧が ${items(html)} 本（今の記事は ${currentArticles.length} 本）`);
+  for (const s of currentArticles) if (!html.includes(`href="${s}.html"`)) report('journal.html', `今の記事 "${s}" が一覧にない`);
+  for (const p of ['shelf-life.html', 'shelf-security.html']) if (!existsSync(p)) report(p, '棚のページがない');
+  for (const href of ['daily-philosophy.html', 'shelf-life.html', 'shelf-security.html', 'journal.html', 'archive.html']) if (!index.includes(`href="${href}"`)) report('index.html', `トップから ${href} へのリンクがない`);
+  if (!index.includes('data-dp-entry')) report('index.html', 'トップに今日の哲学がない');
+  const inTop = new Set((index.match(/class="rn-list-title" href="([a-z0-9-]+)\.html"/g) || []).map(m => m.match(/href="([a-z0-9-]+)/)[1]));
+  const sum = ['shelf-life.html', 'shelf-security.html'].reduce((n, p) => n + (existsSync(p) ? items(read(p)) : 0), 0);
+  if (inTop.size + sum !== currentArticles.length) report('index.html', `トップ（考え ${inTop.size} 本）と棚のページ（${sum} 本）の合計が、今の記事 ${currentArticles.length} 本と合わない`);
 }
 // 2026-12-08（オーナー「見せる量を減らしたい」）：一覧は新しい順だけ。検索・並び替え・読了時間は出さない（2026-10-21 の検索と3つの並び順を置き換える）
 for (const p of ['index.html', 'journal.html']) {

@@ -257,3 +257,25 @@ body.rn { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .rn-tabs button[aria-selected="true"] { font-weight: 400; border-bottom-width: 1px; border-bottom-color: var(--ink); }
 .rn .rn-footer-links a { font-size: 13px; letter-spacing: .06em; text-decoration-color: var(--line); }
 .rn-current { margin-top: 3em; }
+
+/* 今日の哲学の一件（daily-philosophy.html とトップ。2026-12-08 にページから移した） */
+.dp-list { margin: 40px 0 0; }
+.dp-entry[hidden] { display: none; }
+.dp-entry { padding: 32px 0; border-top: 1px solid var(--line); }
+.dp-entry { border-bottom: 1px solid var(--line); }
+.dp-date { display: block; font-size: 14px; color: var(--text3); }
+.rn .dp-entry h2 { margin: 8px 0 16px; font-family: var(--mincho); font-size: clamp(21px, 3.4vw, 25px); line-height: 1.7; font-weight: 500; letter-spacing: .05em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.dp-entry p { margin: 0 0 1.2em; }
+.dp-entry p:last-child { margin-bottom: 0; }
+
+/* トップの棚（2026-12-08 案 B） */
+.rn-home-sec { margin-top: 4em; }
+.rn-home-label { margin: 0 0 .4em; font-family: var(--mincho); font-size: 13px; letter-spacing: .3em; color: var(--text3); }
+.rn .rn-home-label a { color: inherit; text-decoration: none; }
+.rn-home-sec .rn-current { margin-top: 1em; }
+.rn-home-sec .dp-list { margin-top: 0; }
+.rn-shelves ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rn-shelves li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); }
+.rn .rn-shelves a { display: block; padding: 16px 0; min-height: 44px; font-family: var(--mincho); font-size: 17px; letter-spacing: .05em; color: var(--ink); text-decoration: none; }
+.rn-shelves span { font-size: 13px; color: var(--text3); }
+.rn-page-title { font-family: var(--mincho); font-weight: 500; letter-spacing: .05em; }
