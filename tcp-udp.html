@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">開いている<wbr>ポートの<wbr>数だけ、<wbr>外からの<wbr>入口が<wbr>ある。<wbr>TCP と<wbr> UDP と<wbr>ポートの<wbr>読み方</h1>
   <p class="rn-subtitle">ポート番号の区分、TCP の3ウェイハンドシェイクと終わり方、UDP の軽さ、ポートスキャンと SYN フラッドの見え方を、RFC と Linux の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>IP アドレスはパケットを機器まで届け、ポート番号はその機器の中のどのプログラムに渡すかを決める。TCP は3回のやり取りで接続を作ってから、順番をそろえ、届かなかった分を送り直す。UDP は接続を作らずに送る。この記事は、<a href="ip-address.html">IP アドレスの記事</a>と<a href="routing.html">ルーティングの記事</a>で見たアドレスと経路の先にある、TCP・UDP・ポートの仕組みと、守る側から見た注意を、RFC と Linux の文書で確かめたものだ。試すのは自分の機器と、許可された演習の環境だけにする。</p>
 
@@ -141,7 +141,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="ip-address.html">/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</a><p class="rn-list-summary">/24 は先頭24ビットが同じ256個の範囲。1ビット短くなるごとに範囲は倍になる。プライベートアドレスなどの特別な範囲と、許可リストやログでの読み違いを、ルーティングの記事の続きとしてまとめた。</p></li><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（16）</h2></summary>
 <ol>
 <li id="ref-1">Eddy（編、2022）RFC 9293 Transmission Control Protocol (TCP)（2.2 節の要点、3.1 節のヘッダー、3.3.2 節の状態、3.4〜3.5 節の番号と接続の始まり、3.6 節の終わり方、3.10.7.1 節の CLOSED での処理）。<a href="https://www.rfc-editor.org/rfc/rfc9293">RFC Editor</a></li>

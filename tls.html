@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">経路を<wbr>乗っ取っても、<wbr>本物の<wbr>鍵が<wbr>なければ<wbr>本物には<wbr>なれない。<wbr>TLS が<wbr>守る<wbr>三つの<wbr>こと</h1>
   <p class="rn-subtitle">暗号化・完全性・相手の確認、TLS 1.3 のハンドシェイク、証明書と認証局、名前の確認、Certificate Transparency、守る側の設定を、RFC と公式の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>TLS は、通信の中身を暗号にし（暗号化）、途中での書き換えに気づき（完全性）、つないだ相手が名乗ったとおりの相手かを証明書で確かめる（相手の確認）。<a href="routing.html">ルーティングの記事</a>に書いた経路の乗っ取りで通信が別の場所へ流れても、この三つが働いていれば、流れた先で中身は読まれず、偽のサーバーを本物と取り違えない。この記事は、TLS 1.3 の流れ、証明書と認証局、名前の確認、Certificate Transparency、守る側の設定を、RFC と公式の文書で確かめたものだ。例の名前は、文書のために取ってある example.com と example.net だけを使う<a href="#ref-1">[1]</a>。</p>
 
@@ -136,7 +136,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li><li class="rn-item"><a class="rn-list-title" href="http.html">HTTP は、前の要求を覚えていない。だから、Cookie を見せた相手を本人として扱う</a><p class="rn-list-summary">HTTP は一つの要求に一つの応答を返し、要求どうしを覚えていない。前の要求とのつながりは Cookie が運ぶので、Cookie の属性と HTTPS が守りの土台になる。アクセスログの一行から読めることと、SIEM で見る観点もまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（17）</h2></summary>
 <ol>
 <li id="ref-1">Eastlake・Panitz（1999）RFC 2606 Reserved Top Level DNS Names（example.com・example.net）。<a href="https://www.rfc-editor.org/rfc/rfc2606">RFC Editor</a></li>

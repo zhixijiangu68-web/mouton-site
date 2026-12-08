@@ -256,3 +256,4 @@ body.rn { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .rn-tabs button { font-size: 14px; letter-spacing: .08em; }
 .rn-tabs button[aria-selected="true"] { font-weight: 400; border-bottom-width: 1px; border-bottom-color: var(--ink); }
 .rn .rn-footer-links a { font-size: 13px; letter-spacing: .06em; text-decoration-color: var(--line); }
+.rn-current { margin-top: 3em; }

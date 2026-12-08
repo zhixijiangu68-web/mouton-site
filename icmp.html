@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">ICMP を<wbr>全部<wbr>止めると、<wbr>大きな<wbr>通信だけが<wbr>止まる。<wbr>エラーと<wbr>診断の<wbr>知らせの<wbr>読み方</h1>
   <p class="rn-subtitle">ping と tracepath が使う知らせ、経路の途中の MTU を知る仕組み、止めてよい ICMP と止めてはいけない ICMP を、RFC と説明書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>ICMP は、IP のパケットが届かなかったことや途中で捨てられたことを、送り元に知らせる仕組みだ。ping と tracepath はこの知らせで届くかどうかと道筋を調べ、OS は同じ知らせで経路の途中の MTU（一度に運べる大きさ）を知る。だから ICMP を全部止めると、小さな通信は通るのに大きな通信だけが止まることがある。<a href="routing.html">ルーティングの記事</a>に出てきた「時間切れ（Time Exceeded）」と tracepath の続きとして、RFC と説明書で確かめた。例のアドレスは文書用の範囲とプライベートアドレスだけを使う<a href="#ref-1">[1]</a>。</p>
 
@@ -136,7 +136,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li><li class="rn-item"><a class="rn-list-title" href="tcp-udp.html">開いているポートの数だけ、外からの入口がある。TCP と UDP とポートの読み方</a><p class="rn-list-summary">IP アドレスが機器を、ポート番号がその中のプログラムを指す。TCP は SYN・SYN-ACK・ACK で接続を作って順番と再送を受け持ち、UDP は接続を作らずに送る。開いているポートは入口になるので、不要なものは閉じ、スキャンと SYN フラッドの見え方を知っておく。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（19）</h2></summary>
 <ol>
 <li id="ref-1">Arkko・Cotton・Vegoda（2010）RFC 5737 IPv4 Address Blocks Reserved for Documentation。<a href="https://www.rfc-editor.org/rfc/rfc5737">RFC Editor</a></li>

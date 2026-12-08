@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">ARP は、<wbr>答えた<wbr>相手を<wbr>確かめない。<wbr>同じ<wbr>ネットワークの<wbr>中で、<wbr>通信が<wbr>横取りされる<wbr>仕組み</h1>
   <p class="rn-subtitle">MAC アドレス、ARP、デフォルトゲートウェイ、ARP の表、IPv6 の近隣探索と、ARP スプーフィングの見つけ方・防ぎ方を、RFC と公式の説明書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>同じネットワークの中では、パケットは IP アドレスではなく MAC アドレスを宛先にして届けられる。送る側は、宛先が自分と同じ範囲の中ならその相手の、外ならデフォルトゲートウェイの MAC アドレスへ送り、IPv4 ではその MAC アドレスを ARP で調べる。ARP は返ってきた答えが本物かを確かめないので、同じネットワークにいる者が偽の答えを返すと、通信を横取りできる。<a href="routing.html">ルーティングの記事</a>のネクストホップと、<a href="ip-address.html">IP アドレスの記事</a>の「同じ範囲（/24）」から広げ、RFC と公式の説明書で確かめた。例のアドレスは文書用のものだけを使う<a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a>。</p>
 
@@ -141,7 +141,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li><li class="rn-item"><a class="rn-list-title" href="ip-address.html">/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</a><p class="rn-list-summary">/24 は先頭24ビットが同じ256個の範囲。1ビット短くなるごとに範囲は倍になる。プライベートアドレスなどの特別な範囲と、許可リストやログでの読み違いを、ルーティングの記事の続きとしてまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（19）</h2></summary>
 <ol>
 <li id="ref-1">Arkko・Cotton・Vegoda（2010）RFC 5737 IPv4 Address Blocks Reserved for Documentation。<a href="https://www.rfc-editor.org/rfc/rfc5737">RFC Editor</a></li>

@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">確認コードは、<wbr>偽の<wbr>サイトにも<wbr>打ち込める。<wbr>多要素認証の<wbr>強さは、<wbr>鍵が<wbr>どの<wbr>サイトに<wbr>結びつくかで<wbr>決まる</h1>
   <p class="rn-subtitle">知識・所持・生体の三つの要素、NIST のパスワードの決まり、ソルトと遅いハッシュ、HOTP と TOTP、SMS とプッシュ通知の弱さ、WebAuthn とパスキー、ログで見ることを、NIST・RFC・W3C の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
   <div class="rn-body">
 <p>認証は、ログインしようとしている相手が、登録した本人と同じ秘密や機器を持っているかを確かめることで、多要素認証（MFA）は、種類の違う二つ以上の要素で確かめる。MFA の中にも強さの差があり、手で打ち込む確認コードは偽のサイトに中継されうるが、WebAuthn の鍵はサイトの名前に結びつくので中継では使えない。オリジンと証明書は <a href="tls.html">TLS の記事</a>に、ログインのあとの Cookie は <a href="http.html">HTTP の記事</a>に書いた。</p>
 
@@ -150,7 +150,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="tls.html">経路を乗っ取っても、本物の鍵がなければ本物にはなれない。TLS が守る三つのこと</a><p class="rn-list-summary">TLS は暗号化・完全性・相手の確認の三つを受け持つ。TLS 1.3 は鍵を決めてから証明書で相手を確かめ、証明書は名前と期限と取り消しまで見る。不正な発行は CT の公開の記録で見つけ、CAA で発行できる認証局をしぼる。</p></li><li class="rn-item"><a class="rn-list-title" href="windows-event-log.html">Windows のセキュリティのログには、監査ポリシーで決めたことしか残らない</a><p class="rn-list-summary">Windows のイベントログは、ログの名前とイベント ID で読む。何が残るかは監査ポリシーと Sysmon の設定で決まり、4688 のコマンドラインは既定では残らない。ログオンの種類の読み方、SOC で目を向ける出来事、SIEM への送り方もまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（17）</h2></summary>
 <ol>
 <li id="ref-1">NIST（2025）SP 800-63B-4 Digital Identity Guidelines: Authentication and Authenticator Management（1 節、3.1.1 節のパスワード、3.1.3 節の帯域外の認証と電話網、3.1.4 節の OTP、3.2.2 節の回数の制限、3.2.3 節の生体、3.2.5 節のフィッシングへの強さ、3.2.9 節の制約つきの認証器、5.1 節のセッションと Cookie、付録 A・B、用語集。GitHub の usnistgov/800-63-4 の原稿で読んだ）。<a href="https://doi.org/10.6028/NIST.SP.800-63b-4">NIST</a></li>

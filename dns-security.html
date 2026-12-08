@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">DNS の<wbr>答えは、<wbr>先に<wbr>届いた<wbr>偽物が<wbr>勝つ。<wbr>キャッシュポイズニングと、<wbr>DNSSEC・DoH の<wbr>役目の<wbr>違い</h1>
   <p class="rn-subtitle">偽の応答が受け取られる仕組みと2008年の対策、DNSSEC と DoT・DoH が守るもの、登録情報の書き換えとぶら下がった CNAME、DNS のログでの見つけ方を、RFC と公的機関の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>DNS はもともと、届いた応答の正しさを確かめない。問い合わせと条件の合う応答のうち、最初に届いたものを受け取るので、偽の応答が先に届けば偽の答えが使われる。この記事は、<a href="dns.html">DNS の記事</a>に出てきた「DNS の乗っ取り」を、偽の応答を防ぐ仕組み、署名で確かめる DNSSEC、通信路を暗号化する DoT・DoH、持ち主の側の乗っ取り、ログでの見つけ方に分けて、RFC と公的機関の文書で確かめたものだ。例の名前は example.com と example.net、アドレスは文書用の範囲だけを使う。</p>
 
@@ -135,7 +135,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="dns.html">経路が生きていても、名前が引けなければ通信は始まらない。DNS が example.com をアドレスに変える仕組み</a><p class="rn-list-summary">名前は右から読む木で、親のゾーンが子のゾーンの担当サーバーを示してつながる。リゾルバーはルート・TLD・権威サーバーの順にたどり、答えを TTL の間だけ覚える。頼む先のリゾルバーに届かなければ、経路が生きていても名前は引けない。</p></li><li class="rn-item"><a class="rn-list-title" href="siem.html">SIEM は攻撃を止めない。ログをつなげて、人に知らせる仕組みだ</a><p class="rn-list-summary">SIEM がするのは、集める・そろえる・つなげる・知らせる・残すまで。止めるのは SOAR などの別の仕組みと人。どのログを入れるかで、見えるものが決まる。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（16）</h2></summary>
 <ol>
 <li id="ref-1">Atkins・Austein（2004）RFC 3833 Threat Analysis of the Domain Name System (DNS)（2.1 節、2.2 節、3 節）。<a href="https://www.rfc-editor.org/rfc/rfc3833">RFC Editor</a></li>

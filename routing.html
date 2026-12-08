@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">ルーティングは、<wbr>いちばん<wbr>細かい<wbr>経路を<wbr>信じる。<wbr>その<wbr>決まりが、<wbr>経路の<wbr>乗っ取りに<wbr>使われる</h1>
   <p class="rn-subtitle">ルーターが経路を選ぶ決まり、AS と BGP、経路の乗っ取りと漏えいの事例、RPKI による確かめ方を、RFC と公式の記録で確かめた</p>
-  <p class="rn-meta"><span>約11分</span><span>更新日 <time datetime="2026-11-06">2026年11月6日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-06">2026年11月6日</time></span></p>
   <div class="rn-body">
 <p>ルーターは、届いたパケットの宛先を経路表と照らし、いちばん長く一致する経路を選んで、次のルーターへ渡す。インターネットの組織と組織のあいだで経路を教え合う BGP は、もともと、届いた経路の申告が正しいかを確かめない。この二つが重なると、他人のアドレスあての通信を自分のほうへ流させる「経路の乗っ取り」が起きる。この記事は、ルーティングの決まりと、乗っ取りと漏えいの事例と、RPKI による確かめ方を、RFC と公式の記録で確かめたものだ。例のアドレスと AS 番号は、文書のために取ってあるもの（192.0.2.0/24・198.51.100.0/24・203.0.113.0/24、AS64496〜64511）を使う<a href="#ref-1">[1]</a><a href="#ref-2">[2]</a>。</p>
 
@@ -127,7 +127,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="ip-address.html">/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</a><p class="rn-list-summary">/24 は先頭24ビットが同じ256個の範囲。1ビット短くなるごとに範囲は倍になる。プライベートアドレスなどの特別な範囲と、許可リストやログでの読み違いを、ルーティングの記事の続きとしてまとめた。</p></li><li class="rn-item"><a class="rn-list-title" href="arp.html">ARP は、答えた相手を確かめない。同じネットワークの中で、通信が横取りされる仕組み</a><p class="rn-list-summary">宛先が自分の範囲の中なら相手の、外ならゲートウェイの MAC アドレスへ送る。その MAC アドレスを引く ARP は答えを確かめないので、同じネットワークの者が偽の答えで通信を横取りできる。見つけ方と防ぎ方までまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（22）</h2></summary>
 <ol>
 <li id="ref-1">Arkko・Cotton・Vegoda（2010）RFC 5737 IPv4 Address Blocks Reserved for Documentation。<a href="https://www.rfc-editor.org/rfc/rfc5737">RFC Editor</a></li>

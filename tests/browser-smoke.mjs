@@ -81,8 +81,8 @@ test('MOUTON browser smoke', async t => {
         assert.equal(await page.locator('.intro-veil').count(), 0, 'no opening veil: the headline is the first thing seen (2026-10-18, copy first)');
         const h1 = (await page.locator('h1').innerText()).replace(/\s+/g, '');
         for (const line of headline) assert.ok(h1.includes(line), 'headline must include ' + line + ', got ' + h1);
-        assert.equal(await page.locator('#rn-q').isVisible(), true, 'search box');
-        assert.deepEqual(await page.locator('.rn-tabs [role="tab"]').allInnerTexts(), ['新しい順', 'おすすめ', '人気順']);
+        // 2026-12-08 オーナー「見せる量を減らしたい」：検索と並び替えは出さない
+        assert.equal(await page.locator('#rn-q, .rn-tabs').count(), 0, 'no search box or order tabs');
         const items = page.locator('.rn-current .rn-item');
         if (await items.count()) assert.equal(await items.first().isVisible(), true);
         else await noneYet(page);
@@ -331,42 +331,13 @@ test('MOUTON browser smoke', async t => {
       });
     });
 
-    // 2026-10-21（オーナー「新しい順、おすすめ、人気順くらいにする。あとは検索機能をつける」）
-    await t.test('search and orders: tabs reorder, search filters and finds archive titles, Escape clears', async () => {
-      await checkPage(browser, 'search-orders', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+    // 2026-12-08（オーナー「見せる量を減らしたい」）：一覧は新しい順だけ。読了時間も出さない
+    await t.test('list: newest first only, no search, no reading time', async () => {
+      await checkPage(browser, 'list-simple', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
         await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
-        if (!(await page.locator('.rn-current .rn-item').count())) {
-          // 今の記事がない間：検索はアーカイブの題を探し、見つからなければその一文、Escape で戻る
-          await page.fill('#rn-q', '睡眠');
-          assert.ok(await page.locator('.rn-arc .rn-item').count() > 0, 'archive titles are searched');
-          assert.ok(await page.locator('.rn-arc mark').count() > 0, 'matched words are marked');
-          await page.fill('#rn-q', 'zzzzzz');
-          assert.equal(await page.locator('.rn-empty').isVisible(), true, 'nothing found message');
-          await page.locator('#rn-q').press('Escape');
-          assert.equal(await page.locator('.rn-arc').isVisible(), false, 'Escape clears the search');
-          return;
-        }
-        const order = key => page.locator('.rn-current .rn-item:not([hidden])').evaluateAll((els, k) => els.map(el => Number(el.dataset[k])), key);
-        const isSorted = list => list.every((v, i) => i === 0 || list[i - 1] <= v);
-        assert.ok(isSorted(await order('new')), 'newest first by default');
-        await page.getByRole('tab', { name: 'おすすめ' }).click();
-        assert.equal(await page.getByRole('tab', { name: 'おすすめ' }).getAttribute('aria-selected'), 'true');
-        assert.ok(isSorted(await order('pick')), 'recommended order follows pick');
-        await page.keyboard.press('ArrowRight');
-        assert.equal(await page.getByRole('tab', { name: '人気順' }).getAttribute('aria-selected'), 'true', 'arrow keys move between orders');
-        await page.getByRole('tab', { name: '新しい順' }).click();
-        const all = await page.locator('.rn-current .rn-item').count();
-        await page.fill('#rn-q', '睡眠');
-        assert.equal(await page.locator('.rn-count').isVisible(), true, 'result count is shown');
-        assert.ok(await page.locator('.rn-current .rn-item:not([hidden])').count() < all, 'search narrows the list');
-        assert.ok(await page.locator('.rn-arc .rn-item').count() > 0, 'archive titles are searched too');
-        assert.ok(await page.locator('.rn-current mark, .rn-arc mark').count() > 0, 'matched words are marked');
-        assert.match(await page.locator('.rn-arc .rn-item a').first().getAttribute('href'), /^[a-z0-9-]+\.html$/);
-        await page.fill('#rn-q', 'zzzzzz');
-        assert.equal(await page.locator('.rn-empty').isVisible(), true, 'nothing found message');
-        await page.locator('#rn-q').press('Escape');
-        assert.equal(await page.locator('.rn-count').isVisible(), false);
-        assert.equal(await page.locator('.rn-current .rn-item:not([hidden])').count(), all, 'Escape restores the list');
+        assert.equal(await page.locator('#rn-q, .rn-tabs, .rn-how').count(), 0, 'no search or order tabs');
+        const metas = await page.locator('.rn-current .rn-list-meta').allInnerTexts();
+        assert.ok(metas.every(m => !/約\d+分/.test(m)), 'no reading time in the list');
         const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));
         assert.ok(sizes.page <= sizes.viewport + 2, 'horizontal overflow');
       });

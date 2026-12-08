@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">外から<wbr>入れないのは、<wbr>NAT が<wbr>守っているからではない。<wbr>変換の<wbr>表と<wbr> CGN と<wbr>ログの<wbr>読み方</h1>
   <p class="rn-subtitle">アドレスだけを変える NAT とポート番号も変える NAPT、変換の表とタイムアウト、事業者の CGN と 100.64.0.0/10、ログに残すポート番号と時刻を、RFC と Linux の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>NAT は、プライベートアドレスの機器が外とやりとりするとき、境目の機器が送り元のアドレス（多くはポート番号も）を書き換え、その対応を表に覚えて、返事を元の機器へ戻す仕組みだ。外から始まる通信が中へ入らないのは、この表に行がないことの副作用で、ファイアウォールの代わりにはならない。この記事は、<a href="ip-address.html">IP アドレスの記事</a>に出てきたプライベートアドレスと 100.64.0.0/10 から広げて、変換の仕組みと、守りとログの読み方を RFC と Linux の文書で確かめたものだ。</p>
 
@@ -132,7 +132,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="ip-address.html">/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</a><p class="rn-list-summary">/24 は先頭24ビットが同じ256個の範囲。1ビット短くなるごとに範囲は倍になる。プライベートアドレスなどの特別な範囲と、許可リストやログでの読み違いを、ルーティングの記事の続きとしてまとめた。</p></li><li class="rn-item"><a class="rn-list-title" href="tcp-udp.html">開いているポートの数だけ、外からの入口がある。TCP と UDP とポートの読み方</a><p class="rn-list-summary">IP アドレスが機器を、ポート番号がその中のプログラムを指す。TCP は SYN・SYN-ACK・ACK で接続を作って順番と再送を受け持ち、UDP は接続を作らずに送る。開いているポートは入口になるので、不要なものは閉じ、スキャンと SYN フラッドの見え方を知っておく。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（13）</h2></summary>
 <ol>
 <li id="ref-1">Srisuresh・Holdrege（1999）RFC 2663 IP Network Address Translator (NAT) Terminology and Considerations（2.3・2.5・2.6 節）。<a href="https://www.rfc-editor.org/rfc/rfc2663">RFC Editor</a></li>
