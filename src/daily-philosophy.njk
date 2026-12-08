@@ -3,50 +3,11 @@ layout: renewal.njk
 permalink: daily-philosophy.html
 title: "今日の哲学 — ムートン"
 description: "ムートンが考えたことを、一つずつ短く置いていくコーナー。売るためではなく、伝えたいことを一つの命題として書き残す。日替わりで一つを載せる。"
-styles: |
-  .dp-list { margin: 40px 0 0; }
-  .dp-entry[hidden] { display: none; }
-  .dp-entry { padding: 32px 0; border-top: 1px solid var(--line); }
-  .dp-entry { border-bottom: 1px solid var(--line); }
-  .dp-date { display: block; font-size: 14px; color: var(--text3); }
-  .rn .dp-entry h2 { margin: 8px 0 16px; font-family: var(--mincho); font-size: clamp(21px, 3.4vw, 25px); line-height: 1.7; font-weight: 500; letter-spacing: .05em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
-  .dp-entry p { margin: 0 0 1.2em; }
-  .dp-entry p:last-child { margin-bottom: 0; }
 ---
 {#- 2026-12-05 オーナー「サイトに今日の哲学というコーナーを作成して」「短絡的にお金に走らずに、自身の伝えたいことを一つずつ記事にしていきたい」。
     中身は src/_data/dailyPhilosophy.json（1件 = 1つの命題）。新しいものは配列の末尾に足す（日替わりはこの順に回る）。2026-12-05 オーナー「日替わりで掲載内容を変えたい」。販売・有料記事への誘導は置かない。 #}
 <article class="rn-wrap rn-article">
   <h1 class="rn-title">今日の哲学</h1>
   <p class="rn-lead">考えたことを、一つずつ置いていく。日替わりで一つ。</p>
-  {#- 日替わり：書いたもの全部をページに入れておき、日本時間の日付で一つだけ見せる（毎日の公開作業は要らない）。
-      JavaScript が動かないときは、配列の先頭を見せる。 #}
-  <div class="dp-list rn-body" data-dp-list>
-    {%- for e in dailyPhilosophy %}
-    <section class="dp-entry" id="{{ e.id }}" data-dp-entry{% if not loop.first %} hidden{% endif %}>
-      <time class="dp-date" data-dp-today datetime="{{ e.date }}">{{ e.date | replace("-", ".") }}</time>
-      <h2>{{ e.title }}</h2>
-      {%- for p in e.body %}
-      <p>{{ p }}</p>
-      {%- endfor %}
-    </section>
-    {%- endfor %}
-  </div>
+  {% include "partials/daily-entry.njk" %}
 </article>
-<script>
-'use strict';
-(() => {
-  const entries = [...document.querySelectorAll('[data-dp-entry]')];
-  if (!entries.length) return;
-  // 日本時間の「何日目か」で選ぶ。#id 付きで開かれたら、その一つを見せる。
-  const jst = new Date(Date.now() + 9 * 3600 * 1000);
-  const day = Math.floor(jst.getTime() / 86400000);
-  const byHash = entries.findIndex(e => '#' + e.id === location.hash);
-  const pick = byHash >= 0 ? byHash : day % entries.length;
-  const today = jst.toISOString().slice(0, 10);
-  entries.forEach((e, i) => {
-    e.hidden = i !== pick;
-    const t = e.querySelector('[data-dp-today]');
-    if (i === pick && byHash < 0 && t) { t.dateTime = today; t.textContent = today.replace(/-/g, '.'); }
-  });
-})();
-</script>
