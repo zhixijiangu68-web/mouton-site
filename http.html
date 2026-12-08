@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">HTTP は、<wbr>前の<wbr>要求を<wbr>覚えていない。<wbr>だから、<wbr>Cookie を<wbr>見せた<wbr>相手を<wbr>本人と<wbr>して<wbr>扱う</h1>
   <p class="rn-subtitle">要求と応答の形、メソッド、ステータスコード、ヘッダー、Cookie とその属性、HTTPS と HSTS、アクセスログの読み方を、RFC とソフトの公式文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>HTTP は、クライアントが要求を一つ送り、サーバーが応答を返す決まりで、一つひとつの要求は前の要求と切り離して扱われる。ログインの状態のような前後のつながりは Cookie が運ぶので、Cookie の属性と、通り道で中身を守る HTTPS が、Web の守りの土台になる。HTTP は <a href="tcp-udp.html">TCP・UDP の記事</a>のポート 80 と 443 の上で動き、HTTPS は <a href="tls.html">TLS の記事</a>の TLS の上で HTTP を送る。例のアドレスとドメインは、文書用のもの（203.0.113.0/24、example.com）だけを使う。</p>
 
@@ -156,7 +156,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="tls.html">経路を乗っ取っても、本物の鍵がなければ本物にはなれない。TLS が守る三つのこと</a><p class="rn-list-summary">TLS は暗号化・完全性・相手の確認の三つを受け持つ。TLS 1.3 は鍵を決めてから証明書で相手を確かめ、証明書は名前と期限と取り消しまで見る。不正な発行は CT の公開の記録で見つけ、CAA で発行できる認証局をしぼる。</p></li><li class="rn-item"><a class="rn-list-title" href="tcp-udp.html">開いているポートの数だけ、外からの入口がある。TCP と UDP とポートの読み方</a><p class="rn-list-summary">IP アドレスが機器を、ポート番号がその中のプログラムを指す。TCP は SYN・SYN-ACK・ACK で接続を作って順番と再送を受け持ち、UDP は接続を作らずに送る。開いているポートは入口になるので、不要なものは閉じ、スキャンと SYN フラッドの見え方を知っておく。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（11）</h2></summary>
 <ol>
 <li id="ref-1">Fielding・Nottingham・Reschke（2022）RFC 9110 HTTP Semantics（1 節、4.2 節の http と https、7.2 節の Host、9 節のメソッド、10.1 節の Referer と User-Agent、15 節のステータスコード、17 節のセキュリティの考慮）。<a href="https://www.rfc-editor.org/rfc/rfc9110">RFC Editor</a></li>

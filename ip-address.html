@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">/24 と<wbr> /16 の<wbr>違いは、<wbr>許す<wbr>相手の<wbr>数で<wbr>256倍に<wbr>なる。<wbr>IP アドレスと<wbr>プレフィックスの<wbr>読み方</h1>
   <p class="rn-subtitle">IPv4 と IPv6 のアドレスの形、プレフィックスとネットマスク、特別な範囲、ログや許可リストでの読み違いを、RFC で確かめた</p>
-  <p class="rn-meta"><span>約11分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>IPv4 のアドレスは32ビットの数で、203.0.113.0/24 のようなプレフィックスは「先頭の24ビットが同じアドレスの範囲」を表す。プレフィックスが1ビット短くなるごとに範囲は倍になり、/24 と /16 では256倍違う。この記事は、<a href="routing.html">ルーティングの記事</a>に出てきたプレフィックスの読み方と、特別な範囲と、許可リストやログでの読み違いを、RFC で確かめたものだ。例のアドレスは、文書のために取ってある範囲とプライベートアドレスだけを使う<a href="#ref-1">[1]</a><a href="#ref-2">[2]</a>。</p>
 
@@ -134,7 +134,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li><li class="rn-item"><a class="rn-list-title" href="mfa.html">確認コードは、偽のサイトにも打ち込める。多要素認証の強さは、鍵がどのサイトに結びつくかで決まる</a><p class="rn-list-summary">パスワードは長さと漏えいの照合で選ばせ、ソルトを付けた遅いハッシュで保存する。ワンタイムパスワードや SMS のコードは偽のサイトに中継されうるが、WebAuthn の鍵はサイトの名前に結びつく。MFA のあとはセッションの Cookie が本人の証明になる。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（14）</h2></summary>
 <ol>
 <li id="ref-1">Arkko・Cotton・Vegoda（2010）RFC 5737 IPv4 Address Blocks Reserved for Documentation。<a href="https://www.rfc-editor.org/rfc/rfc5737">RFC Editor</a></li>

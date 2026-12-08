@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">ファイアウォールは、<wbr>通す<wbr>ものだけを<wbr>書いて<wbr>残りを<wbr>止める。<wbr>穴は、<wbr>ルールの<wbr>順番と<wbr>範囲の<wbr>書き違いから<wbr>開く</h1>
   <p class="rn-subtitle">アドレス・ポート・プロトコルで決める仕組み、状態を覚える方式、ルールの順番、既定で拒否、出ていく通信、ログを、RFC と公式の文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>ファイアウォールは、パケットの送り元と宛先のアドレス、ポート、プロトコルを見て、通すか止めるかを決める仕組みだ。ルールは、通すものだけを書いて残りを止める「既定で拒否」が基本で、入ってくる通信と出ていく通信の両方に当てる。この記事は、<a href="ip-address.html">IP アドレスの記事</a>の許可リストの話と、<a href="tcp-udp.html">TCP・UDP の記事</a>のポートの話から広げた。例のアドレスは文書用の範囲とプライベートアドレスだけを使い、試すのは自分の機器の中だけにする。</p>
 
@@ -129,7 +129,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="ip-address.html">/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</a><p class="rn-list-summary">/24 は先頭24ビットが同じ256個の範囲。1ビット短くなるごとに範囲は倍になる。プライベートアドレスなどの特別な範囲と、許可リストやログでの読み違いを、ルーティングの記事の続きとしてまとめた。</p></li><li class="rn-item"><a class="rn-list-title" href="tcp-udp.html">開いているポートの数だけ、外からの入口がある。TCP と UDP とポートの読み方</a><p class="rn-list-summary">IP アドレスが機器を、ポート番号がその中のプログラムを指す。TCP は SYN・SYN-ACK・ACK で接続を作って順番と再送を受け持ち、UDP は接続を作らずに送る。開いているポートは入口になるので、不要なものは閉じ、スキャンと SYN フラッドの見え方を知っておく。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（15）</h2></summary>
 <ol>
 <li id="ref-1">Shirey（2007）RFC 4949 Internet Security Glossary, Version 2（firewall、filtering router、proxy の項）。<a href="https://www.rfc-editor.org/rfc/rfc4949">RFC Editor</a></li>

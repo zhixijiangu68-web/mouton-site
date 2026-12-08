@@ -57,7 +57,7 @@
   <p class="rn-pillar">脆弱性・事件</p>
   <h1 class="rn-title">NTLM は、<wbr>パスワードが<wbr>なくても<wbr>ハッシュで<wbr>答えられる。<wbr>Windows は、<wbr>その<wbr>答えを<wbr>外の<wbr>共有にも<wbr>自動で<wbr>送る</h1>
   <p class="rn-subtitle">Kerberos との違い、チャレンジと応答、NT ハッシュ、自動で送られる認証、リレー、SMB 署名と EPA、外向きの 445 番、NTLM を減らす方針、4624・4776 の読み方を、Microsoft の仕様と公式の文書、MITRE ATT&amp;CK で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
   <div class="rn-body">
 <p>NTLM は、サーバーが出したチャレンジ（その場かぎりの値）に、パスワードから作ったハッシュで計算した応答を返す、Windows の認証方式だ。応答はパスワードそのものではなくハッシュから作られるので、ハッシュを盗まれれば本人として認証でき、Windows が外の SMB や WebDAV に自動で送る認証からは、応答が漏れる。SMB は <a href="tcp-udp.html">TCP・UDP の記事</a>のポートでいう TCP の 445 番を使い、その外向きの通信は <a href="firewall.html">ファイアウォールの記事</a>の「出ていく通信も止める」の対象になる。試すのは自分の環境と、許された演習の中だけにする。</p>
 
@@ -133,7 +133,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="mfa.html">確認コードは、偽のサイトにも打ち込める。多要素認証の強さは、鍵がどのサイトに結びつくかで決まる</a><p class="rn-list-summary">パスワードは長さと漏えいの照合で選ばせ、ソルトを付けた遅いハッシュで保存する。ワンタイムパスワードや SMS のコードは偽のサイトに中継されうるが、WebAuthn の鍵はサイトの名前に結びつく。MFA のあとはセッションの Cookie が本人の証明になる。</p></li><li class="rn-item"><a class="rn-list-title" href="windows-event-log.html">Windows のセキュリティのログには、監査ポリシーで決めたことしか残らない</a><p class="rn-list-summary">Windows のイベントログは、ログの名前とイベント ID で読む。何が残るかは監査ポリシーと Sysmon の設定で決まり、4688 のコマンドラインは既定では残らない。ログオンの種類の読み方、SOC で目を向ける出来事、SIEM への送り方もまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（20）</h2></summary>
 <ol>
 <li id="ref-1">Microsoft Learn「NTLM overview」（Windows Server。GitHub の原稿）。<a href="https://learn.microsoft.com/windows-server/security/kerberos/ntlm-overview">Microsoft Learn</a></li>

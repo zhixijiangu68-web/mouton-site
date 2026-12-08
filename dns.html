@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">経路が<wbr>生きていても、<wbr>名前が<wbr>引けなければ<wbr>通信は<wbr>始まらない。<wbr>DNS が<wbr> example.com を<wbr>アドレスに<wbr>変える<wbr>仕組み</h1>
   <p class="rn-subtitle">名前の木、ルート・TLD・権威サーバー、フルサービスリゾルバーとキャッシュ、TTL、主なレコード、逆引きを、RFC とソフトの説明書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-07">2026年11月7日</time></span></p>
   <div class="rn-body">
 <p>DNS は、example.com のような名前を、通信に使う IP アドレスに変える仕組みだ<a href="#ref-1">[1]</a><a href="#ref-2">[2]</a>。名前は右から読む木の形で管理され、利用者の代わりにフルサービスリゾルバーがルート・TLD・権威サーバーの順に問い合わせ、答えを TTL の秒数だけ覚えておく。<a href="routing.html">ルーティングの記事</a>で見た 2024年6月の 1.1.1.1 の事例は、経路の問題が、このリゾルバーに届く道をふさいだものだった。例には example.com と、文書用のアドレスとプライベートアドレスを使う。</p>
 
@@ -137,7 +137,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="routing.html">ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</a><p class="rn-list-summary">ルーターは宛先ごとに次の行き先だけを決め、重なる経路ではいちばん細かいものを選ぶ。BGP は届いた申告を確かめずに使う設計だったため、乗っ取りと漏えいが起きてきた。RPKI は、申告した AS が正しいかを確かめる。</p></li><li class="rn-item"><a class="rn-list-title" href="dns-security.html">DNS の答えは、先に届いた偽物が勝つ。キャッシュポイズニングと、DNSSEC・DoH の役目の違い</a><p class="rn-list-summary">DNS は、届いた応答の正しさを確かめずに、条件の合う最初の応答を受け取る。2008年のキャッシュポイズニングの対策、署名で確かめる DNSSEC、通信路を暗号化する DoT・DoH はそれぞれ守るものが違う。持ち主の側の乗っ取りとログでの見つけ方もまとめた。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（12）</h2></summary>
 <ol>
 <li id="ref-1">Mockapetris（1987）RFC 1034 Domain Names - Concepts and Facilities（2.4 節、3.1 節の木と名前、3.6 節の TTL、3.6.2 節の CNAME、4.2 節のゾーン、4.3.1 節の RD と RA、5.3.3 節の手順）。<a href="https://www.rfc-editor.org/rfc/rfc1034">RFC Editor</a></li>

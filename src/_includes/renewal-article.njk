@@ -20,11 +20,12 @@ layout: renewal.njk
   {%- if subtitle %}
   <p class="rn-subtitle">{{ subtitle }}</p>
   {%- endif %}
-  <p class="rn-meta"><span>約{{ readMinutes }}分</span><span>更新日 <time datetime="{{ (updated or page.date) | isoDate }}">{{ (updated or page.date) | jaDate }}</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="{{ (updated or page.date) | isoDate }}">{{ (updated or page.date) | jaDate }}</time></span></p>
   <div class="rn-body">
 {%- set nexts = collections.current | nextReads(page.fileSlug, related, pillar) %}
 {%- set nextHtml %}{% if nexts.length %}<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list">{% for a in nexts %}<li class="rn-item"><a class="rn-list-title" href="{{ a.page.fileSlug }}.html">{{ a.data.headline }}</a>{% if a.data.excerpt %}<p class="rn-list-summary">{{ a.data.excerpt }}</p>{% endif %}</li>{% endfor %}</ul></nav>{% endif %}{% endset %}
-{{ content | sectionIds | withToc(pillar == 'thought') | beforeRefs(nextHtml) | withHealthNote(health) | foldRefs | safe }}
+{#- 2026-12-08 オーナー「見せる量を減らしたい」：記事の下の「次に読む」と読了時間を出さない #}
+{{ content | sectionIds | withToc(pillar == 'thought') | withHealthNote(health) | foldRefs | safe }}
   </div>
   <p class="rn-back"><a href="journal.html">記事の一覧へ</a></p>
 </article>

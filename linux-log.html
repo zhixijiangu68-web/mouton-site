@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">Linux の<wbr>ログは、<wbr>手元に<wbr>あるかぎり消せる。<wbr>だから<wbr>外へも<wbr>送って<wbr>おく</h1>
   <p class="rn-subtitle">syslog の facility と severity、rsyslog と journald、auth.log と secure、sshd と sudo の行、last と lastb、auditd、logrotate、別の機械への転送を、RFC とソフトの公式文書で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-13">2026年11月13日</time></span></p>
   <div class="rn-body">
 <p>Linux のログは、多くのプログラムが syslog の形で出し、rsyslog がテキストのファイルに、systemd-journald が journal という独自の形のファイルに書く。ログインや権限の記録は、sshd と sudo の行、wtmp と btmp、auditd の記録に分かれて残り、その機械の管理者の権限があれば消せるので、別の機械にも送っておく。<a href="siem-detection.html">SIEM の検知ルールの記事</a>の SSH の総当たりは、この記事の sshd の行を数えている。Windows の側は <a href="windows-event-log.html">Windows のイベントログの記事</a>に書いた。例のアドレスは文書用のもの（203.0.113.0/24・198.51.100.0/24）、ユーザー名は架空のものだけを使う。</p>
 
@@ -173,7 +173,7 @@
 </aside>
 
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="windows-event-log.html">Windows のセキュリティのログには、監査ポリシーで決めたことしか残らない</a><p class="rn-list-summary">Windows のイベントログは、ログの名前とイベント ID で読む。何が残るかは監査ポリシーと Sysmon の設定で決まり、4688 のコマンドラインは既定では残らない。ログオンの種類の読み方、SOC で目を向ける出来事、SIEM への送り方もまとめた。</p></li><li class="rn-item"><a class="rn-list-title" href="siem.html">SIEM は攻撃を止めない。ログをつなげて、人に知らせる仕組みだ</a><p class="rn-list-summary">SIEM がするのは、集める・そろえる・つなげる・知らせる・残すまで。止めるのは SOAR などの別の仕組みと人。どのログを入れるかで、見えるものが決まる。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（20）</h2></summary>
 <ol>
 <li id="ref-1">Gerhards（2009）RFC 5424 The Syslog Protocol（6.2.1 節の facility と severity、6.5 節の例、付録 A.1 の RFC 3164 との関係）。<a href="https://www.rfc-editor.org/rfc/rfc5424">RFC Editor</a></li>

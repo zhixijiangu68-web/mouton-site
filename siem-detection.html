@@ -57,7 +57,7 @@
   <p class="rn-pillar">守る</p>
   <h1 class="rn-title">SIEM の<wbr>検知ルールは、<wbr>入れた<wbr>日から<wbr>調整が<wbr>始まる</h1>
   <p class="rn-subtitle">「ログイン失敗が続いたあとの成功」を見る三つのルール、調整と例外、SOC アナリストのトリアージと誤検知、AI との関係を、一次資料で確かめた</p>
-  <p class="rn-meta"><span>約12分</span><span>更新日 <time datetime="2026-11-06">2026年11月6日</time></span></p>
+  <p class="rn-meta"><span>更新日 <time datetime="2026-11-06">2026年11月6日</time></span></p>
   <div class="rn-body">
 <p>製品に入っている検知ルールは、置かれる環境のふだんの姿を知らないまま作られていて、入れたあとに人が合わせていく前提で書かれている。この記事は、「ログイン失敗が続いたあとの成功」を例に、ルールが何をつなげて見るか、どう調整するか、鳴ったアラートを SOC アナリストがどう読むかを、MITRE ATT&amp;CK、Wazuh と Elastic の公開のルール、SOC の実務者への調査で確かめたものだ。SIEM の仕組みは<a href="siem.html">前の記事</a>に書いた。ルールが何を見ているかまでを扱い、攻撃の手順は書かない。</p>
 
@@ -110,7 +110,7 @@
 <p>Gartner は2024年12月に、「Predict 2025: There Will Never Be an Autonomous SOC（自律した SOC は、これからもできない）」という題の予測を出している<a href="#ref-17">[17]</a>。読めたのは要旨の冒頭だけで、理由の詳しいところは確かめていない。手引きも予測も見通しで、長い期間のデータではない。</p>
 <p>いまの資料から言えるのは、AI が人の席をなくすというより、人がする仕事の中身が変わっていく、というところまでだ。何を自動に任せ、どこで人が判断するかを決めること自体が、仕事の一部になる。ルールが鳴ったあとに、それが仕事なのか攻撃なのかを決める材料を持っているのは、その組織を知っている人だ。</p>
 
-<nav class="rn-next" aria-label="次に読む"><p class="rn-next-title">次に読む</p><ul class="rn-list"><li class="rn-item"><a class="rn-list-title" href="siem-ecosystem.html">SIEM と XDR は、置き換わる関係ではない。まわりの道具と、ラボでの学び方</a><p class="rn-list-summary">似た名前の道具は、取って代わる関係より、ログを渡し合い、機能が重なる関係として説明されていた。SIEM は、無料の版と公開のデータで、自分のラボで学べる。</p></li><li class="rn-item"><a class="rn-list-title" href="siem.html">SIEM は攻撃を止めない。ログをつなげて、人に知らせる仕組みだ</a><p class="rn-list-summary">SIEM がするのは、集める・そろえる・つなげる・知らせる・残すまで。止めるのは SOAR などの別の仕組みと人。どのログを入れるかで、見えるものが決まる。</p></li></ul></nav><section class="rn-refs" aria-labelledby="refs-h">
+<section class="rn-refs" aria-labelledby="refs-h">
 <details class="rn-refs-box"><summary><h2 id="refs-h">参考文献<wbr>（17）</h2></summary>
 <ol>
 <li id="ref-1">MITRE ATT&amp;CK「Brute Force」（T1110）と、検知の戦略 DET0463。<a href="https://attack.mitre.org/techniques/T1110/">MITRE ATT&amp;CK</a>。<a href="https://attack.mitre.org/detectionstrategies/DET0463">MITRE ATT&amp;CK（DET0463）</a></li>
