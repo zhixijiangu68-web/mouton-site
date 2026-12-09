@@ -1,0 +1,8 @@
+{#- メールマガジンの入口（2026-12-09）。大人のサイトに合わせて、一行と小さなリンクだけ。site.newsletter.pageUrl が空なら何も出さない。 #}
+{%- if site.newsletter.pageUrl %}
+<aside class="rn-letter" aria-label="メールマガジン">
+  {%- if site.newsletter.name %}<p class="rn-letter-name">{{ site.newsletter.name }}</p>{% endif %}
+  <p class="rn-letter-line">{% for part in site.newsletter.line.split("、") %}<span>{{ part }}{% if not loop.last %}、{% endif %}</span>{% endfor %}</p>
+  <p class="rn-letter-go"><a href="{{ site.newsletter.pageUrl }}" target="_blank" rel="noopener noreferrer">受け取る</a><span>登録したメールアドレスの扱いは<a href="privacy.html">プライバシーポリシー</a>に。いつでも解除できます。</span></p>
+</aside>
+{%- endif %}
