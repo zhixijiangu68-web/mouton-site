@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>あざとさと色気は、紙一重か</title>
+    <link>https://moutonarchive.com/azatosa-iroke.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/azatosa-iroke.html</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+    <description>同じ仕草が、ある人では色気に、別の人ではあざとさに見える。二つは紙一重なのか。違いは仕草ではなく、その仕草がどこを向いているか。見抜かれたときに崩れるかどうかから考える。</description>
+  </item>
+  <item>
     <title>色気は「量」ではなく「圧」</title>
     <link>https://moutonarchive.com/iroke-pressure.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/iroke-pressure.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/routing.html</guid>
     <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
     <description>ルーターは、宛先にいちばん長く一致する経路を選ぶ。BGP はもともと、届いた経路の申告を確かめない。この二つが重なると経路の乗っ取りが起きる。ルーティングの決まり、事例、RPKI による確かめ方を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>SIEM の検知ルールは、入れた日から調整が始まる</title>
-    <link>https://moutonarchive.com/siem-detection.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/siem-detection.html</guid>
-    <pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
-    <description>SIEM の検知ルールは、有効にしただけでは環境に合わない。「ログイン失敗が続いたあとの成功」を三つのルールで比べ、調整と例外の足し方、SOC アナリストのトリアージ、誤検知と呼ばれるものの中身を一次資料で確かめた。</description>
   </item>
 </channel>
 </rss>
