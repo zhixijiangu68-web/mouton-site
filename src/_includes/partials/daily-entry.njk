@@ -1,8 +1,10 @@
 {#- 今日の哲学の一件（daily-philosophy.html とトップで使う）。書いたもの全部を入れておき、日本時間の日付で一つだけ見せる。
+    2026-12-09 オーナー「今日の哲学を1週間分作成したい」：date がその日のものがあれば、それを見せる（先の日付のものは、その日まで出さない）。
+    その日のものがなければ、今日までの日付のものから日替わりで選ぶ。
     JavaScript が動かないときは、配列の先頭を見せる。中身は src/_data/dailyPhilosophy.json。 #}
 <div class="dp-list rn-body" data-dp-list>
     {%- for e in dailyPhilosophy %}
-    <section class="dp-entry" id="{{ e.id }}" data-dp-entry{% if not loop.first %} hidden{% endif %}>
+    <section class="dp-entry" id="{{ e.id }}" data-dp-entry data-date="{{ e.date }}"{% if not loop.first %} hidden{% endif %}>
       <time class="dp-date" data-dp-today datetime="{{ e.date }}">{{ e.date | replace("-", ".") }}</time>
       <h2>{{ e.title }}</h2>
       {%- for p in e.body %}
@@ -19,13 +21,16 @@
   // 日本時間の「何日目か」で選ぶ。#id 付きで開かれたら、その一つを見せる。
   const jst = new Date(Date.now() + 9 * 3600 * 1000);
   const day = Math.floor(jst.getTime() / 86400000);
-  const byHash = entries.findIndex(e => '#' + e.id === location.hash);
-  const pick = byHash >= 0 ? byHash : day % entries.length;
   const today = jst.toISOString().slice(0, 10);
+  const byHash = entries.findIndex(e => '#' + e.id === location.hash);
+  const byDate = entries.findIndex(e => e.dataset.date === today);
+  const past = entries.map((e, i) => i).filter(i => (entries[i].dataset.date || '') <= today);
+  const pool = past.length ? past : entries.map((e, i) => i);
+  const pick = byHash >= 0 ? byHash : byDate >= 0 ? byDate : pool[day % pool.length];
   entries.forEach((e, i) => {
     e.hidden = i !== pick;
     const t = e.querySelector('[data-dp-today]');
-    if (i === pick && byHash < 0 && t) { t.dateTime = today; t.textContent = today.replace(/-/g, '.'); }
+    if (i === pick && byHash < 0 && byDate < 0 && t) { t.dateTime = today; t.textContent = today.replace(/-/g, '.'); }
   });
 })();
 </script>
