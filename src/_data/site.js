@@ -40,7 +40,7 @@ export default {
   newsletter: {
     service: 'Benchmark Email', // プライバシーポリシーに載せるサービス名
     pageUrl: '',
-    name: '', // メルマガの名前（決まったら入れる。空なら名前を出さない）
+    name: 'M.', // メルマガの名前（2026-12-09 オーナー「C」：アイコンと同じ「M.」）
     line: '週に一度、サイトには載せない文章を、メールで。',
     action: '',
     emailField: 'email',
