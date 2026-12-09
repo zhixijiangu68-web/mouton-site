@@ -8,11 +8,8 @@ description: "ムートンの個人のノート。セキュリティ、食と身
     トップは、見出し・短い文・記事の一覧と検索だけ（2026-10-21 の形を引き継ぐ）。
     2026-11-13 オーナー「セキュリティに限らず、幅広いテーマを扱いたい」（docs/broad-themes-20261113.md）：見出しを広い言葉に変えた。言葉はオーナーが直すまでの案。 #}
 {#- 2026-12-08 オーナー「記事が乱雑に散らばっているのはよいのか？」→ 案 B「トップを一つに絞る」：トップは今日の哲学と、棚「考え」の記事だけ。
-    ほかの棚（暮らしと身体・セキュリティ）は shelf-life.html・shelf-security.html、全部は journal.html。ページと URL は消さない。 #}
-{%- set shelfLife = ['food', 'body', 'money', 'life', 'philosophy', 'fashion', 'interior', 'scent', 'music', 'gourmet', 'outing'] %}
-{%- set shelfSec = ['ctf', 'vuln', 'defense'] %}
-{%- set nLife = 0 %}{% set nSec = 0 %}
-{%- for a in collections.current %}{% if a.data.pillar in shelfLife %}{% set nLife = nLife + 1 %}{% elif a.data.pillar in shelfSec %}{% set nSec = nSec + 1 %}{% endif %}{% endfor %}
+    ほかの棚（暮らしと身体・セキュリティ）は shelf-life.html・shelf-security.html、全部は journal.html。ページと URL は消さない。
+    2026-12-09 オーナー「Cereal の余白」（readcereal.com を見比べて）：棚の本数は出さない。言葉は削らず、間を広げる（renewal.css の末尾）。 #}
 <section class="rn-wrap rn-home" id="top">
   <h1 class="rn-hero">調べて、試して、<br>書き残す。</h1>
   <p class="rn-lead">ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</p>
@@ -28,10 +25,10 @@ description: "ムートンの個人のノート。セキュリティ、食と身
   <nav class="rn-home-sec rn-shelves" aria-labelledby="home-shelves">
     <p class="rn-home-label" id="home-shelves">ほかの棚</p>
     <ul>
-      <li><a href="shelf-life.html">暮らしと身体</a><span>{{ nLife }}本</span></li>
-      <li><a href="shelf-security.html">セキュリティ</a><span>{{ nSec }}本</span></li>
-      <li><a href="journal.html">すべての記事</a><span>{{ collections.current.length }}本</span></li>
-      <li><a href="archive.html">アーカイブ</a><span>{{ collections.archived.length }}本</span></li>
+      <li><a href="shelf-life.html">暮らしと身体</a></li>
+      <li><a href="shelf-security.html">セキュリティ</a></li>
+      <li><a href="journal.html">すべての記事</a></li>
+      <li><a href="archive.html">アーカイブ</a></li>
     </ul>
   </nav>
 </section>
