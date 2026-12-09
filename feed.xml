@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>反応は、天気</title>
+    <link>https://moutonarchive.com/reaction-is-weather.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/reaction-is-weather.html</guid>
+    <pubDate>Wed, 09 Dec 2026 15:30:00 +0000</pubDate>
+    <description>同じことをしても、褒められる日と、何も返ってこない日がある。周りの反応と、自分のすること。その二つをどう分けて持てばいいのかを、エピクテトスと、大学院の合否を待つ学生の研究から考える。</description>
+  </item>
+  <item>
     <title>美しさには、抗えない</title>
     <link>https://moutonarchive.com/beauty-irresistible.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/beauty-irresistible.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/icmp.html</guid>
     <pubDate>Sat, 07 Nov 2026 16:00:00 +0000</pubDate>
     <description>ICMP は、IP の通信がうまくいかなかったことを送り元に知らせる。ping と tracepath の仕組み、経路の MTU を知る仕組み、全部止めると大きな通信だけが止まる理由と、止めてよい種類を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>開いているポートの数だけ、外からの入口がある。TCP と UDP とポートの読み方</title>
-    <link>https://moutonarchive.com/tcp-udp.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/tcp-udp.html</guid>
-    <pubDate>Sat, 07 Nov 2026 15:00:00 +0000</pubDate>
-    <description>IP アドレスは機器を、ポート番号はその中のプログラムを指す。TCP は3回のやり取りで接続を作り、UDP は接続を作らずに送る。ポート番号の区分、ポートスキャンと SYN フラッドのログでの見え方、SYN cookies を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
