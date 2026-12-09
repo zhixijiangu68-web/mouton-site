@@ -303,3 +303,14 @@ body.rn { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .rn-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .rn-home { padding-top: clamp(64px, 10vh, 112px); }
 .rn-home > .rn-visually-hidden + .rn-home-sec { margin-top: 0; }
+
+/* メールマガジンの入口（2026-12-09） */
+.rn-letter { margin: 4.5em 0 0; padding: 2.2em 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.rn-letter p { margin: 0; }
+.rn-letter-name { font-family: var(--mincho); font-size: 13px; letter-spacing: .3em; color: var(--text3); margin-bottom: .8em !important; }
+.rn-letter-line { font-family: var(--mincho); font-size: 17px; line-height: 1.9; letter-spacing: .05em; }
+.rn-letter-go { margin-top: 1.2em !important; font-size: 13px; color: var(--text3); }
+.rn .rn-letter-go > a { display: inline-block; margin-bottom: .8em; padding: 10px 28px; min-height: 44px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-family: var(--mincho); font-size: 15px; letter-spacing: .2em; }
+.rn-letter-go span { display: block; }
+.rn .rn-letter-go span a { color: inherit; }
+.rn-letter-line span { display: inline-block; }

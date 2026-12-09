@@ -34,8 +34,14 @@ export default {
   ads: { adsenseClient: 'ca-pub-2111458982949833', adsenseSlot: '' },
   // メールマガジンの登録フォームの送信先。空なら登録欄を出さない。
   // 例（Buttondown）: action: 'https://buttondown.com/api/emails/embed-subscribe/ユーザー名', emailField: 'email'
+  // 2026-12-09 オーナー「ムートンサイトのメールマガジンを作成したい」：書き下ろし・週に1通・Benchmark Email。
+  // pageUrl に Benchmark の「登録フォームの専用ページ」の URL を入れると、トップ・今日の哲学・記事の終わりに一行の入口が出る（空なら出さない）。
+  // 手順は docs/newsletter-20261209.md
   newsletter: {
-    service: '', // プライバシーポリシーに載せるサービス名（例: 'Buttondown'）
+    service: 'Benchmark Email', // プライバシーポリシーに載せるサービス名
+    pageUrl: '',
+    name: '', // メルマガの名前（決まったら入れる。空なら名前を出さない）
+    line: '週に一度、サイトには載せない文章を、メールで。',
     action: '',
     emailField: 'email',
     hidden: {},

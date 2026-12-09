@@ -27,6 +27,7 @@ layout: renewal.njk
 {#- 2026-12-08 オーナー「見せる量を減らしたい」：記事の下の「次に読む」と読了時間を出さない #}
 {{ content | sectionIds | withToc(pillar == 'thought') | withHealthNote(health) | foldRefs | safe }}
   </div>
+  {% include "partials/rn-newsletter.njk" %}
   <p class="rn-back"><a href="journal.html">記事の一覧へ</a></p>
 </article>
 <script src="renewal-article.js" defer></script>
