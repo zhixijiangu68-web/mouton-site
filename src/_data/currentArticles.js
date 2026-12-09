@@ -55,4 +55,5 @@ export default [
   // 新しい棚「考え」（pillar: thought）。2026-12-05「少しずつ開示したい」「1000〜2000文字」：1本ずつ出す。どの記事から読んでもよい（回の番号を付けない）。
   'iroke-pressure',
   'azatosa-iroke',
+  'peace-is-boring',
 ];

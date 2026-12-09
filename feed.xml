@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>平和は、つまらない</title>
+    <link>https://moutonarchive.com/peace-is-boring.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/peace-is-boring.html</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+    <description>何も起きない毎日を、つまらないと感じてしまう。その感覚はどこから来るのか。自分の考えと15分過ごすより電気ショックを選んだ実験と、パスカル、ショーペンハウアーから、平和のつまらなさを考える。</description>
+  </item>
+  <item>
     <title>あざとさと色気は、紙一重か</title>
     <link>https://moutonarchive.com/azatosa-iroke.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/azatosa-iroke.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/ip-address.html</guid>
     <pubDate>Sat, 07 Nov 2026 12:00:00 +0000</pubDate>
     <description>IP アドレスは32ビット（IPv6 は128ビット）の数で、/24 のようなプレフィックスは先頭の何ビットが同じかで範囲を表す。二進数での読み方、特別な範囲、許可リストやログでの読み違いを RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>ルーティングは、いちばん細かい経路を信じる。その決まりが、経路の乗っ取りに使われる</title>
-    <link>https://moutonarchive.com/routing.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/routing.html</guid>
-    <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
-    <description>ルーターは、宛先にいちばん長く一致する経路を選ぶ。BGP はもともと、届いた経路の申告を確かめない。この二つが重なると経路の乗っ取りが起きる。ルーティングの決まり、事例、RPKI による確かめ方を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
