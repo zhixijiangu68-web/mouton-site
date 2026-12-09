@@ -21,24 +21,13 @@
 <meta name="twitter:site" content="@moutonarchive">
 <meta name="theme-color" content="#FAF8F3">
 <script src="design-version.js"></script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=m1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=m1">
+<link rel="shortcut icon" href="favicon.ico?v=m1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=m1">
+<link rel="manifest" href="site.webmanifest?v=m1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>
-.dp-list { margin: 40px 0 0; }
-.dp-entry[hidden] { display: none; }
-.dp-entry { padding: 32px 0; border-top: 1px solid var(--line); }
-.dp-entry { border-bottom: 1px solid var(--line); }
-.dp-date { display: block; font-size: 14px; color: var(--text3); }
-.rn .dp-entry h2 { margin: 8px 0 16px; font-family: var(--mincho); font-size: clamp(21px, 3.4vw, 25px); line-height: 1.7; font-weight: 500; letter-spacing: .05em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
-.dp-entry p { margin: 0 0 1.2em; }
-.dp-entry p:last-child { margin-bottom: 0; }
-
-</style>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;family=Noto+Serif+JP:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;family=Noto+Serif+JP:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;family=Noto+Serif+JP:wght@400;500&amp;display=swap"></noscript>
@@ -65,7 +54,8 @@
 <article class="rn-wrap rn-article">
   <h1 class="rn-title">今日の<wbr>哲学</h1>
   <p class="rn-lead">考えたことを、一つずつ置いていく。日替わりで一つ。</p>
-  <div class="dp-list rn-body" data-dp-list>
+  
+<div class="dp-list rn-body" data-dp-list>
     <section class="dp-entry" id="pressure-not-volume" data-dp-entry>
       <time class="dp-date" data-dp-today datetime="2026-12-05">2026.12.05</time>
       <h2>色気は<wbr>「量」ではなく<wbr>「圧」</h2>
@@ -86,8 +76,14 @@
       <h2>見抜かれた<wbr>技術は、<wbr>あざとさに<wbr>なる</h2>
       <p>相手に見せるための我慢は、見抜かれた瞬間に「あざとさ」へ変わります。本当の技術は、相手を操ることではありません。自分の熱を、こぼさずに自分で持っていられることです。色気は相手に仕掛ける技ではなく、自分の熱との付き合い方から、自然ににじみ出るものです。</p>
     </section>
+    <section class="dp-entry" id="no-black-or-white" data-dp-entry hidden>
+      <time class="dp-date" data-dp-today datetime="2026-12-09">2026.12.09</time>
+      <h2>白黒は、<wbr>つかない。</h2>
+      <p>人はすぐに答えを探そうとする。けれど世の中にあるのは、白でも黒でもない中間色だけだ。正しいことも、間違っていることも、本当は何もない。</p>
+      <p>それでも人は、答えが出ないことに耐えられない。</p>
+      <p>その宙ぶらりんを、どう引き受けるか。粋な人になれるかどうかは、そこで分かれる。</p>
+    </section>
   </div>
-</article>
 <script>
 'use strict';
 (() => {
@@ -106,6 +102,8 @@
   });
 })();
 </script>
+
+</article>
 
 </main>
 <footer class="rn-footer">
