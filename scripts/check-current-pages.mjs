@@ -1,6 +1,6 @@
 // オーナーが決めたことを、生成されたページで確かめる。
 // 2026-10-21 作り直し（docs/site-renewal-20261021.md）で、トップと記事の型を新しくした：
-// - トップの h1 は「調べて、試して、書き残す。」（2026-11-13、オーナー「セキュリティに限らず、幅広いテーマを扱いたい」。その前は「セキュリティを、手を動かして学ぶ。」（2026-11-04、オーナー「セキュリティの個人研究サイト、勉強用にしたい」。見出しはオーナーが決めるまでの仮）
+// - トップに見える見出しは置かない（2026-12-09、オーナー「この部分は必要ない」）。それまでの h1 は「調べて、試して、書き残す。」（2026-11-13、オーナー「セキュリティに限らず、幅広いテーマを扱いたい」。その前は「セキュリティを、手を動かして学ぶ。」（2026-11-04、オーナー「セキュリティの個人研究サイト、勉強用にしたい」。見出しはオーナーが決めるまでの仮）
 // - 今の記事がまだないときは、トップに「最初の記事を準備している」の一文が出る
 // - トップにオープニングの演出（intro-veil）がない（見出しが最初に見える。2026-10-18 コピーライティング第一）
 // - 今の記事（src/_data/currentArticles.js）は新しい型：書き込みワーク・穴埋め・○×クイズ・アーカイブの注記が出ない
@@ -109,9 +109,10 @@ for (const p of ['topic-philosophy.html', 'topic-body.html', 'topic-work.html', 
 }
 const index = read('index.html');
 const h1 = index.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
-if (!h1 || !text(h1[1]).includes('調べて、試して、書き残す。')) {
-  report('index.html', 'h1 が「調べて、試して、書き残す。」になっていない');
-}
+// 2026-12-09 オーナー「この部分は必要ない」：見える見出しと説明文は外した。h1 は読み上げ用の「ムートン」だけ
+if (!h1 || text(h1[1]) !== 'ムートン' || !/class="rn-visually-hidden"/.test(h1[0])) report('index.html', 'h1 が見えない「ムートン」になっていない');
+const homeBody = (index.match(/<section class="rn-wrap rn-home"[\s\S]*?<\/nav>/) || [''])[0];
+if (homeBody.includes('調べて、試して、') || homeBody.includes('class="rn-lead"')) report('index.html', '外した見出しか説明文が戻っている');
 if (!currentArticles.length && !/<p class="rn-none">[^<]*最初の記事を準備している/.test(index)) report('index.html', '今の記事がないのに「最初の記事を準備している」の一文がない');
 if (index.includes('intro-veil') || index.includes("classList.add('intro'")) report('index.html', 'オープニングの演出（intro-veil）が戻っている。見出しが最初に見えること');
 const items = html => (html.match(/class="rn-item"/g) || []).length;
@@ -165,7 +166,7 @@ if (/@keyframes|\banimation\s*:|\btransition\s*:/.test(read('renewal.css'))) rep
 if (testPage && (!/<h1\b[^>]*>理解度テスト<\/h1>/.test(testPage) || !testPage.includes('src="test.js"'))) report('test.html', '見出し「理解度テスト」か test.js がない');
 // 2026-11-04：メニューは「ムートンについて」と「アーカイブ」の2つ（理解度テストは外した。test.html は残す）
 // 2026-12-05 オーナー「サイトに今日の哲学というコーナーを作成して」：先頭に「今日の哲学」を足して3つ
-if (!/<nav class="rn-nav"[^>]*>\s*<a href="daily-philosophy.html">今日の哲学<\/a>\s*<a href="start.html">ムートンについて<\/a>\s*<a href="archive.html">アーカイブ<\/a>\s*<\/nav>/.test(index)) report('index.html', 'メニューが「今日の哲学」「ムートンについて」「アーカイブ」の3つになっていない');
+if (!/<nav class="rn-nav"[^>]*>\s*<a href="daily-philosophy.html">今日の哲学<\/a>\s*<a href="archive.html">アーカイブ<\/a>\s*<\/nav>/.test(index)) report('index.html', 'メニューが「今日の哲学」「アーカイブ」の2つになっていない（2026-12-09、オーナー「ムートンについて、これも必要ない」）');
 const unescape = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 for (const s of tested) {
   const file = `${udir}/${s}.json`;

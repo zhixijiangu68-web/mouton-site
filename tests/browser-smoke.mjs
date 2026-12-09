@@ -70,7 +70,6 @@ test('MOUTON browser smoke', async t => {
     // 2026-11-04 セキュリティの個人研究サイトに変えた（docs/security-renewal-20261104.md）。今の記事がまだない間は、一覧の代わりに「最初の記事を準備している」の一文が出る。
     // 今の記事があるときの確かめ（並び順・検索・記事の型・理解度テスト）は、記事が1本入ると、そのまま動く。
     // 2026-11-13 オーナー「セキュリティに限らず、幅広いテーマを扱いたい」：見出しを広い言葉に変えた。
-    const headline = ['調べて、試して、書き残す。'];
     const noneYet = async page => {
       assert.equal(await page.locator('.rn-none').isVisible(), true, 'no current article yet: the "preparing" line is shown');
       assert.equal(await page.locator('.rn-none a[href="archive.html"]').count(), 1, 'the line leads to the archive');
@@ -79,8 +78,10 @@ test('MOUTON browser smoke', async t => {
       await checkPage(browser, 'desktop-home', { viewport: { width: 1440, height: 900 } }, async page => {
         await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
         assert.equal(await page.locator('.intro-veil').count(), 0, 'no opening veil: the headline is the first thing seen (2026-10-18, copy first)');
-        const h1 = (await page.locator('h1').innerText()).replace(/\s+/g, '');
-        for (const line of headline) assert.ok(h1.includes(line), 'headline must include ' + line + ', got ' + h1);
+        // 2026-12-09 オーナー「この部分は必要ない」：見える見出しと説明文は外した。h1 は読み上げ用
+        assert.equal(await page.locator('h1').textContent(), 'ムートン');
+        assert.ok((await page.locator('h1').boundingBox()).width <= 1, 'the h1 is for screen readers only');
+        assert.equal(await page.locator('.rn-lead').count(), 0, 'no lead on the top page');
         // 2026-12-08 オーナー「見せる量を減らしたい」：検索と並び替えは出さない
         assert.equal(await page.locator('#rn-q, .rn-tabs').count(), 0, 'no search box or order tabs');
         const items = page.locator('.rn-current .rn-item');
@@ -100,7 +101,8 @@ test('MOUTON browser smoke', async t => {
           await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
           // 2026-10-18（コピーライティング第一）：オープニングの演出は外した。見出しは読み込みと同時に見える
           assert.equal(await page.locator('.intro-veil').count(), 0, 'no opening veil: words first');
-          const state = () => page.locator('h1').evaluate(el => {
+          // 2026-12-09：見える見出しは外した。最初に見えるのは今日の哲学
+          const state = () => page.locator('#home-daily').evaluate(el => {
             const s = getComputedStyle(el);
             const r = el.getBoundingClientRect();
             return { opacity: s.opacity, animation: s.animationName, top: r.top, bottom: r.bottom };
@@ -123,7 +125,7 @@ test('MOUTON browser smoke', async t => {
         await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
         assert.equal(await page.locator('.menu-toggle').count(), 0, 'no hidden menu on the new pages');
         const links = page.locator('.rn-nav a');
-        assert.deepEqual(await links.allInnerTexts(), ['今日の哲学', 'ムートンについて', 'アーカイブ']);
+        assert.deepEqual(await links.allInnerTexts(), ['今日の哲学', 'アーカイブ']);
         for (const box of await links.evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()))) {
           assert.ok(box.height >= 44, 'menu link must be at least 44px tall: ' + JSON.stringify(box));
           assert.ok(box.right <= 390 + 1, 'menu link must stay on screen: ' + JSON.stringify(box));
@@ -361,15 +363,13 @@ test('MOUTON browser smoke', async t => {
       });
     });
 
-    await t.test('first view: the headline and the lead fit the first screen on a phone', async () => {
+    await t.test("first view: today's philosophy starts in the first screen on a phone", async () => {
       await checkPage(browser, 'first-view-mobile', {
         viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
       }, async page => {
         await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
-        const h1 = await page.locator('h1').evaluate(el => el.getBoundingClientRect().bottom);
-        assert.ok(h1 <= 844, 'the headline must be inside the first screen, got bottom=' + h1);
-        const lead = await page.locator('.rn-lead').evaluate(el => el.getBoundingClientRect().top);
-        assert.ok(lead < 844, 'the lead starts inside the first screen, got top=' + lead);
+        const daily = await page.locator('#home-daily').evaluate(el => el.getBoundingClientRect().top);
+        assert.ok(daily < 844, "today's philosophy starts inside the first screen, got top=" + daily);
       });
     });
 
