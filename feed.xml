@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>ボケの美学</title>
+    <link>https://moutonarchive.com/boke-aesthetics.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/boke-aesthetics.html</guid>
+    <pubDate>Wed, 09 Dec 2026 13:00:00 +0000</pubDate>
+    <description>わざと外して、笑いを生む。うまいボケには、なぜ品があるのか。カントの笑いの考え方、良性の違反、コーヒーをこぼす実験から、外す技術の美しさと、それを受け止める人の存在を考える。</description>
+  </item>
+  <item>
     <title>平和は、つまらない</title>
     <link>https://moutonarchive.com/peace-is-boring.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/peace-is-boring.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/arp.html</guid>
     <pubDate>Sat, 07 Nov 2026 13:00:00 +0000</pubDate>
     <description>同じネットワークの中では、パケットは MAC アドレスあてに届く。その MAC アドレスを引く ARP は、答えが本物かを確かめない。届け方の決まり、IPv6 の近隣探索、偽の ARP の見つけ方と防ぎ方を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>/24 と /16 の違いは、許す相手の数で256倍になる。IP アドレスとプレフィックスの読み方</title>
-    <link>https://moutonarchive.com/ip-address.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/ip-address.html</guid>
-    <pubDate>Sat, 07 Nov 2026 12:00:00 +0000</pubDate>
-    <description>IP アドレスは32ビット（IPv6 は128ビット）の数で、/24 のようなプレフィックスは先頭の何ビットが同じかで範囲を表す。二進数での読み方、特別な範囲、許可リストやログでの読み違いを RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
