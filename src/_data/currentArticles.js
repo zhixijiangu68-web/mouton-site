@@ -59,4 +59,5 @@ export default [
   'boke-aesthetics',
   'no-going-back',
   'beauty-irresistible',
+  'kindness-game-theory',
 ];
