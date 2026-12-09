@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>戻らない関係の、はじめ方</title>
+    <link>https://moutonarchive.com/no-going-back.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/no-going-back.html</guid>
+    <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+    <description>一度ひびの入った関係は、元には戻らない。戻そうとするほど、なぜぎこちなくなるのか。キルケゴールの「反復」と金継ぎから、戻すのではなく、もう一度はじめるという関係の考え方をたどる。</description>
+  </item>
+  <item>
     <title>ボケの美学</title>
     <link>https://moutonarchive.com/boke-aesthetics.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/boke-aesthetics.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/dhcp.html</guid>
     <pubDate>Sat, 07 Nov 2026 14:00:00 +0000</pubDate>
     <description>DHCP は、つないだ機器にアドレス・ネットマスク・ゲートウェイ・DNS サーバーを期限つきで貸す。返事の送り主を確かめないので、偽のサーバーが入り込める。仕組み、IPv6 での違い、スイッチでの防ぎ方、リースの記録の読み方を確かめた。</description>
-  </item>
-  <item>
-    <title>ARP は、答えた相手を確かめない。同じネットワークの中で、通信が横取りされる仕組み</title>
-    <link>https://moutonarchive.com/arp.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/arp.html</guid>
-    <pubDate>Sat, 07 Nov 2026 13:00:00 +0000</pubDate>
-    <description>同じネットワークの中では、パケットは MAC アドレスあてに届く。その MAC アドレスを引く ARP は、答えが本物かを確かめない。届け方の決まり、IPv6 の近隣探索、偽の ARP の見つけ方と防ぎ方を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
