@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>美しさには、抗えない</title>
+    <link>https://moutonarchive.com/beauty-irresistible.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/beauty-irresistible.html</guid>
+    <pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate>
+    <description>美しいものを見ると、考えるより先に目が止まる。0.013秒で魅力を見分ける実験、生後2か月の赤ちゃん、11のメタ分析、そしてカントから、美しさに抗えない理由と、そのあとに残る自由を考える。</description>
+  </item>
+  <item>
     <title>戻らない関係の、はじめ方</title>
     <link>https://moutonarchive.com/no-going-back.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/no-going-back.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/tcp-udp.html</guid>
     <pubDate>Sat, 07 Nov 2026 15:00:00 +0000</pubDate>
     <description>IP アドレスは機器を、ポート番号はその中のプログラムを指す。TCP は3回のやり取りで接続を作り、UDP は接続を作らずに送る。ポート番号の区分、ポートスキャンと SYN フラッドのログでの見え方、SYN cookies を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>つないだ機器は、答えたサーバーを確かめずに設定を受け取る。DHCP の仕組みと、偽の DHCP サーバーの防ぎ方</title>
-    <link>https://moutonarchive.com/dhcp.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/dhcp.html</guid>
-    <pubDate>Sat, 07 Nov 2026 14:00:00 +0000</pubDate>
-    <description>DHCP は、つないだ機器にアドレス・ネットマスク・ゲートウェイ・DNS サーバーを期限つきで貸す。返事の送り主を確かめないので、偽のサーバーが入り込める。仕組み、IPv6 での違い、スイッチでの防ぎ方、リースの記録の読み方を確かめた。</description>
   </item>
 </channel>
 </rss>

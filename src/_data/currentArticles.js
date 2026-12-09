@@ -58,4 +58,5 @@ export default [
   'peace-is-boring',
   'boke-aesthetics',
   'no-going-back',
+  'beauty-irresistible',
 ];
