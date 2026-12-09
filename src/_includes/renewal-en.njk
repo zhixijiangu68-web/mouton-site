@@ -1,0 +1,32 @@
+---
+layout: base.njk
+renewal: true
+bodyClass: rn
+---
+{#- 英語のページ用の枠（2026-12-09、今日の哲学の英語版のため）。renewal.njk と同じ形で、リンクは root から、言葉は英語。英語のページへのリンクは ./ を付ける（付けないと eleventy.config.js の変換で日本語版に向く）。
+    英語版を休んでいるあいだ（site.english: false）は、日本語のページからここへの入口を出さない。 #}
+<a class="rn-skip" href="#main">Skip to content</a>
+<header class="rn-header">
+  <div class="rn-wrap rn-header-in">
+    <a class="rn-brand" href="{{ root }}index.html">MOUTON</a>
+    <nav class="rn-nav" aria-label="Menu">
+      <a href="./daily-philosophy.html"{% if page.url == "/en/daily-philosophy.html" %} aria-current="page"{% endif %}>Today's Philosophy</a>
+      {%- if jaPage %}
+      <a href="{{ root }}{{ jaPage }}" hreflang="ja" lang="ja">日本語</a>
+      {%- endif %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="rn-footer">
+  <div class="rn-wrap rn-footer-in">
+    <a class="rn-brand rn-brand--small" href="{{ root }}index.html">MOUTON</a>
+    <nav class="rn-footer-links" aria-label="About this site">
+      <a href="./operator.html">Operator</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>

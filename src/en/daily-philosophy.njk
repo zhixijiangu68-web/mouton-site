@@ -1,0 +1,15 @@
+---
+layout: renewal-en.njk
+permalink: en/daily-philosophy.html
+jaPage: daily-philosophy.html
+title: "Today's Philosophy — Mouton"
+description: "Short thoughts from Mouton, set down one at a time. One a day, translated from the Japanese corner of the same name."
+---
+{#- 2026-12-09 オーナー「今日の哲学の英語バージョンを作成して20個。翻訳」。日本語版（src/_data/dailyPhilosophy.json）の日付の早い20件を訳した。
+    中身は src/_data/dailyPhilosophyEn.json。id と date は日本語版と同じにする（日替わりの選び方も同じ）。 #}
+{%- set dpItems = dailyPhilosophyEn %}
+<article class="rn-wrap rn-article">
+  <h1 class="rn-title">Today's Philosophy</h1>
+  <p class="rn-lead">Thoughts, set down one at a time. One a day.</p>
+  {% include "partials/daily-entry.njk" %}
+</article>
