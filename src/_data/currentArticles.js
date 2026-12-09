@@ -57,4 +57,5 @@ export default [
   'azatosa-iroke',
   'peace-is-boring',
   'boke-aesthetics',
+  'no-going-back',
 ];
