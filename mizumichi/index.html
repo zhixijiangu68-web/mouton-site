@@ -29,7 +29,9 @@
    上から見た枯山水：砂紋の上の石、溝を通る水、咲く梅。
    2026-12-10 オーナー「右の縦文字が読みづらい」「大人っぽい構造に変更してください」：
    縦書きをやめ、一列に。庭を主役にして、まわりは小さな文字と余白だけ。枠のボタン・進み具合の棒・数字の箱・花びらの雨を外し、
-   遊び方は畳んで置く（docs/adult-site-20261206.md「全部を見せない」）。藍は水、朱は花芯の絵にだけ使う。 */
+   遊び方は畳んで置く（docs/adult-site-20261206.md「全部を見せない」）。藍は水、朱は花芯の絵にだけ使う。
+   2026-12-10 オーナー「ランダムで秘密ステージ」「時間制限」「限定BGM」「エフェクトも派手に」：夜の秘密の庭（body.night）と、満開の演出を足した。
+   動きを減らす設定では、花びら・花火・蛍は出さない。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--water:#2a4166;--red:#b0413e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -54,7 +56,7 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .arrow:hover{color:var(--ink)}
 .arrow:disabled{opacity:.25;cursor:default}
 .nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.nums span+span::before{content:"　·　";opacity:.5}
+.nums>span+span::before{content:"　·　";opacity:.5}
 .tools{margin:22px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
 .tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
 .tools button:hover{text-decoration-color:var(--ink)}
@@ -76,6 +78,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .how summary::-webkit-details-marker{display:none}
 .how summary:hover{color:var(--ink)}
 .how p{margin:8px 0 0}
+body{transition:background-color 1.2s,color 1.2s}
+body.night{--bg:#12151d;--ink:#ece9e2;--soft:#a6a299;--rule:#2c3140;--water:#5f93dc}
+body.night .g1{stroke:#22283a}body.night .g2{stroke:#2c3246}body.night .w{stroke:#3e465c}body.night .wc{fill:#3e465c}
+body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{opacity:.75}body.night .edge{stroke:#ffffff22}body.night .rip{stroke:#9fc0ec}
+.dry .wet .w{stroke:#3e465c}.dry .wet .wc{fill:#3e465c}.dry .wet .sh,.dry .wet .gl{opacity:0}.dry .wet .pe,.dry .wet .sta{transform:scale(.2);opacity:0}.dry .wet .bud{transform:none;opacity:1}
+#tm.hurry{color:#ef8a76;font-weight:500;animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{opacity:.45}}
+.call{margin:18px 0 0;font-family:"Noto Serif JP",serif;font-size:16px;line-height:2.1;letter-spacing:.08em}
+.call small{display:block;margin-top:4px;font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--soft);letter-spacing:.1em}
+.wbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px}
+.win .alt{border-bottom-color:var(--rule);color:var(--soft)}
+.fxcanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .t{cursor:pointer;outline:none}
 .t:focus-visible .edge{stroke:var(--ink);stroke-width:3}
 .edge{fill:none;stroke:#ffffff90;stroke-width:1.5}
@@ -99,7 +113,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
-@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}.win.rise{animation:none}}
+@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}.win.rise{animation:none}body{transition:none}#tm.hurry{animation:none}}
 </style>
 </head>
 <body>
@@ -120,24 +134,27 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <b id="lv" class="serif">ステージ 1</b><span class="sep">·</span><span>咲いた花 <span id="fc">0 / 0</span></span>
     <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
   </div>
-  <p class="nums"><span id="sz">4 × 4</span><span>手数 <span id="mv">0</span></span><span>時間 <span id="tm">0:00</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <p class="nums"><span id="sz">4 × 4</span><span>手数 <span id="mv">0</span></span><span><span id="tl">時間</span> <span id="tm">0:00</span></span><span><span id="bl">ベスト</span> <span id="bs">—</span></span></p>
   <div class="win" id="win" hidden aria-live="polite">
     <span class="wl" id="wt">ステージ 1・満開</span>
     <b id="rt" class="serif">水は、争わない。</b>
     <p id="rb"></p>
     <span class="ws" id="ws"></span>
-    <button id="wn" type="button">次の庭へ</button>
+    <p class="call" id="call" hidden>……庭の奥で、月が出た。<br>今夜だけの、秘密の庭がある。<small>制限時間あり・一度きり</small></p>
+    <div class="wbtns"><button id="wn" type="button">次の庭へ</button><button id="wn2" class="alt" type="button" hidden>次の庭へ</button></div>
   </div>
   <div class="tools">
     <button id="undo" type="button">元に戻す</button>
     <button id="hint" type="button">ヒント</button>
     <button id="reset" type="button">最初から</button>
     <button id="shuf" type="button">別の配置</button>
+    <button id="snd" type="button" hidden>音 オン</button>
   </div>
   <details class="how">
     <summary>遊び方</summary>
     <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
+    <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
   </details>
 </main>
 <script>
@@ -152,6 +169,8 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let seed=1;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const bd=$('bd');
+const NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const REFL=[
 ['水は、争わない。','水は石と戦わない。形を変えて、隙間を通っていくだけだ。'],
 ['正解は、ひとつではない。','同じ庭に、水の通り道はいくつもある。あなたが見つけた道も、ちゃんと正しい。'],
@@ -166,20 +185,38 @@ const REFL=[
 ['小さな詰まりが、庭を止める。','九十九の石が正しくても、一枚の向きで水は止まる。大事なことは、たいてい小さい。'],
 ['満ちたら、次へ。','咲いた庭に長居はしない。執着しないから、また次の庭を愛せる。']
 ];
-let P=null,st=null,tiles=[],best={},fx=null,prevWet=null;
+/* 秘密の庭（2026-12-10 オーナー「ランダムで秘密ステージに発展して、時間制限があるようにしたい。限定BGMもつけたい。エフェクトも派手にしたい」）
+   ステージ2以降の満開のあと、4回に1回くらい「秘密の庭」が開く。夜の庭で、時間内にすべての花へ水を届ける。一度きり。
+   秘密の庭でだけ、その場で作る音楽（都節の音階の琴の音と、低い持続音）が流れる。残り15秒で速くなり、拍子木が鳴る。
+   URL の末尾に #secret を付けると、すぐ秘密の庭に入れる（確かめる用）。 */
+const SREFL=[
+['月の下でも、水は流れる。','見えにくい夜にも、道はある。急がなくていい。止まらなければいい。'],
+['限りがあるから、庭は美しい。','時間がなければ、人は選ばない。選ぶから、咲く。'],
+['偶然の扉は、二度は開かない。','今夜の庭は、今夜だけのものだ。'],
+['焦りは、石を余計に回す。','急ぐほど、手数が増える。一度だけ、深く息をする。'],
+['月は、咲かせ続けた人の前に出る。','秘密は探して見つかるものではない。いつもの庭を咲かせていた人に、ふいに来る。'],
+['夜の花は、誰のためでもなく咲く。','見ている人がいなくても、咲く。それで、いい。']
+];
+const SECRET_CHANCE=.25;
+let forceSecret=location.hash==='#secret';
+let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,secretInfo={clears:0};
 try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
+try{secretInfo=JSON.parse(localStorage.getItem('mizumichi-secret')||'{"clears":0}')||{clears:0}}catch(e){secretInfo={clears:0}}
+const isNight=()=>!!(st&&st.secret);
 
-const DEFS=`<defs>
-<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset="1" stop-color="#cdc7bb"/></linearGradient>
-<pattern id="grain" width="23" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#9e978a" opacity=".45"/><circle cx="14" cy="2" r=".6" fill="#fff" opacity=".7"/><circle cx="18" cy="12" r="1.1" fill="#9e978a" opacity=".35"/><circle cx="8" cy="14" r=".7" fill="#fff" opacity=".6"/><circle cx="21" cy="17" r=".6" fill="#7f796d" opacity=".4"/></pattern>
+function defs(nt){return `<defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${nt?'#5d6680':'#e9e5dd'}"/><stop offset="1" stop-color="${nt?'#3a4158':'#cdc7bb'}"/></linearGradient>
+<pattern id="grain" width="23" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="${nt?'#8d95ab':'#9e978a'}" opacity=".45"/><circle cx="14" cy="2" r=".6" fill="#fff" opacity="${nt?'.3':'.7'}"/><circle cx="18" cy="12" r="1.1" fill="${nt?'#8d95ab':'#9e978a'}" opacity=".35"/><circle cx="8" cy="14" r=".7" fill="#fff" opacity="${nt?'.25':'.6'}"/><circle cx="21" cy="17" r=".6" fill="#7f796d" opacity=".4"/></pattern>
 <radialGradient id="pg" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fdf6f4"/><stop offset="1" stop-color="#efd2cc"/></radialGradient>
-<radialGradient id="rim"><stop offset=".6" stop-color="#d9d3c7"/><stop offset="1" stop-color="#a8a092"/></radialGradient>
-<radialGradient id="deep" cx=".42" cy=".38"><stop offset="0" stop-color="#4a6894"/><stop offset="1" stop-color="#152238"/></radialGradient>
+<radialGradient id="rim"><stop offset=".6" stop-color="${nt?'#4b536b':'#d9d3c7'}"/><stop offset="1" stop-color="${nt?'#262c3c':'#a8a092'}"/></radialGradient>
+<radialGradient id="deep" cx=".42" cy=".38"><stop offset="0" stop-color="${nt?'#7397cf':'#4a6894'}"/><stop offset="1" stop-color="${nt?'#0b1322':'#152238'}"/></radialGradient>
 <radialGradient id="pk" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbe4df"/><stop offset="1" stop-color="#eab3a9"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff8ec" stop-opacity=".95"/><stop offset=".5" stop-color="#fbe3dc" stop-opacity=".5"/><stop offset="1" stop-color="#fbe3dc" stop-opacity="0"/></radialGradient>
+<radialGradient id="gold"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#f2cf7a" stop-opacity=".9"/><stop offset="1" stop-color="#f2cf7a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ffg"><stop offset="0" stop-color="#fbf3c2"/><stop offset=".35" stop-color="#f1e08a" stop-opacity=".8"/><stop offset="1" stop-color="#f1e08a" stop-opacity="0"/></radialGradient>
 <circle id="pt" cx="0" cy="-11" r="10.5" fill="url(#pg)" stroke="#d8b3ac" stroke-width=".8"/>
-<radialGradient id="wash"><stop offset=".6" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".93" stop-color="#fffaf0" stop-opacity=".6"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
-</defs>`;
+<radialGradient id="wash"><stop offset=".6" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".93" stop-color="#fffaf0" stop-opacity=".75"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
+</defs>`}
 
 function gen(n,sd){
   seed=(sd%2147483646)+1;
@@ -230,86 +267,255 @@ function scramble(){
 function moss(i){
   const h=(i*2654435761>>>0)%100;
   if(h>=30||i===P.sp)return'';
-  const c=[[-1,-1],[1,-1],[1,1],[-1,1]][h%4],cx=c[0]*31,cy=c[1]*31,cols=['#6f7f45','#8a9a58','#a3ae6c','#5f6e3a'];
+  const c=[[-1,-1],[1,-1],[1,1],[-1,1]][h%4],cx=c[0]*31,cy=c[1]*31,cols=isNight()?['#3d4b36','#4b5a3e','#586646','#33402d']:['#6f7f45','#8a9a58','#a3ae6c','#5f6e3a'];
   let s='';
   for(let k=0;k<7;k++){const a=(h*7+k*53)%360*Math.PI/180,r=(k*5+h)%11;s+=`<circle cx="${(cx+Math.cos(a)*r-c[0]*2).toFixed(1)}" cy="${(cy+Math.sin(a)*r-c[1]*2).toFixed(1)}" r="${3+(k*3+h)%5}" fill="${cols[(k+h)%4]}"/>`}
   return `<g opacity=".92">${s}</g>`;
 }
 
 function tileSVG(i){
-  const n=P.n,x=(i%n)*100+50,y=((i/n)|0)*100+50,m=P.base[i];
+  const n=P.n,x=(i%n)*100+50,y=((i/n)|0)*100+50,m=P.base[i],nt=isNight();
   let g1='',g2='',w='',gl='';
   for(const[dx,dy,b]of DIRS)if(m&b){
     const e=`x1="0" y1="0" x2="${dx*50}" y2="${dy*50}"`;
     g1+=`<line class="g1" ${e}/>`;g2+=`<line class="g2" ${e}/>`;w+=`<line class="w" ${e}/>`;gl+=`<line class="sh" ${e}/>`;gl+=`<line class="gl" x1="${dx*50}" y1="${dy*50}" x2="0" y2="0"/>`;
   }
   let deco='';
-  if(i===P.sp)deco=`<circle r="28" fill="url(#rim)"/><circle r="20" fill="url(#deep)"/><circle class="rip" r="19"/><circle cx="-6" cy="-7" r="3" fill="#fff" opacity=".35"/>`;
+  if(i===P.sp)deco=`<circle r="28" fill="url(#rim)"/><circle r="20" fill="url(#deep)"/><circle class="rip" r="19"/>`+(nt?`<circle cx="-3" cy="-4" r="8" fill="#f6e7b0" opacity=".9"/><circle cx="1" cy="-7" r="7.5" fill="url(#deep)"/>`:`<circle cx="-6" cy="-7" r="3" fill="#fff" opacity=".35"/>`);
   else if(P.flowers.includes(i))deco=`<g class="bud"><circle r="8" fill="none"/><path d="M-5 3 Q0 -9 5 3 Z" fill="#7d8c4e"/><circle cy="-2" r="5.2" fill="#b9605a"/><circle cx="-1.6" cy="-3.6" r="1.6" fill="#e6a49d"/></g><g class="pe"><circle r="23" fill="none"/>${[0,72,144,216,288].map(a=>`<use href="#pt" transform="rotate(${a})"/>`).join('')}</g><g class="sta"><circle r="9" fill="none"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*6.5).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*6.5).toFixed(1)}" r="1.3" fill="#c8992c"/>`).join('')}<circle r="3.2" fill="var(--red)"/></g>`;
-  return `<g class="t" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="#5a4f3a" opacity=".14"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="#a39b8c"/>${g2}<circle r="10.5" fill="#bab3a5"/>${w}<circle class="wc" r="6"/>${gl}</g>${deco}</g>`;
+  return `<g class="t" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="${nt?'#000':'#5a4f3a'}" opacity="${nt?'.35':'.14'}"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="${nt?'#262b39':'#a39b8c'}"/>${g2}<circle r="10.5" fill="${nt?'#30364a':'#bab3a5'}"/>${w}<circle class="wc" r="6"/>${gl}</g>${deco}</g>`;
 }
 
 function build(){
-  const n=P.n,M=18,W=n*100+M*2;
+  const n=P.n,M=18,W=n*100+M*2,nt=isNight();
   const sx=(P.sp%n)*100+50,sy=((P.sp/n)|0)*100+50;
   const maxR=Math.hypot(Math.max(sx,W-sx),Math.max(sy,W-sy))+M;
   let rings='';
   for(let r=34;r<maxR;r+=9)rings+=`<circle cx="${sx}" cy="${sy}" r="${r}"/>`;
   bd.setAttribute('viewBox',`${-M} ${-M} ${W} ${W}`);
-  bd.innerHTML=DEFS+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="#ece6d8"/><g clip-path="url(#cb)" fill="none" stroke="#d9d0bc" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="#d2c9b5" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="fx" pointer-events="none"></g>`;
+  bd.innerHTML=defs(nt)+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="${nt?'#1b2030':'#ece6d8'}"/><g clip-path="url(#cb)" fill="none" stroke="${nt?'#262d40':'#d9d0bc'}" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="${nt?'#39415a':'#d2c9b5'}" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="amb" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
-  fx=bd.querySelector('#fx');prevWet=null;
-  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done');$('win').classList.remove('rise');
+  fx=bd.querySelector('#fx');amb=bd.querySelector('#amb');prevWet=null;
+  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');
+  if(nt)fireflies();
 }
 
-const NS='http://www.w3.org/2000/svg';
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-function petal(g,s){const p=el('ellipse',{rx:6.5*s,ry:9*s,fill:'url(#pk)',stroke:'#d39a90','stroke-width':.8,class:'fxp'},g);return p}
-function bloomFx(i){
-  if(calm.matches||!fx||!fx.animate&&!Element.prototype.animate)return;
-  const n=P.n,g=el('g',{transform:`translate(${(i%n)*100+50} ${((i/n)|0)*100+50})`},fx);
-  const glow=el('circle',{r:46,fill:'url(#glow)',class:'fxp'},g);
-  glow.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.15)'}],{duration:1300,easing:'ease-out',fill:'forwards'});
-  const ring=el('circle',{r:18,fill:'none',stroke:'#dba397','stroke-width':3,class:'fxp'},g);
-  ring.animate([{transform:'scale(.5)',opacity:.9},{transform:'scale(2.8)',opacity:0}],{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
-  for(let k=0;k<9;k++){
-    const a=(k/9+Math.random()*.06)*Math.PI*2,d=36+Math.random()*30,p=petal(g,.7+Math.random()*.4);
-    const dx=Math.cos(a)*d,dy=Math.sin(a)*d+12,r=(Math.random()<.5?-1:1)*(160+Math.random()*200);
-    p.animate([{transform:`translate(0px,0px) rotate(${a*57.3}deg) scale(.3)`,opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${a*57.3+r}deg) scale(1)`,opacity:0}],{duration:1100+Math.random()*600,delay:80,easing:'cubic-bezier(.15,.6,.35,1)',fill:'both'});
+function petal(g,s){return el('ellipse',{rx:6.5*s,ry:9*s,fill:'url(#pk)',stroke:'#d39a90','stroke-width':.8,class:'fxp'},g)}
+const canAnim=()=>!calm.matches&&fx&&Element.prototype.animate;
+function sparks(g,count,dist,colorUrl,size,dur){
+  for(let k=0;k<count;k++){
+    const a=Math.random()*Math.PI*2,d=dist*(.5+Math.random()*.7),s=el('circle',{r:size*(.6+Math.random()*.8),fill:colorUrl,class:'fxp'},g);
+    s.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(1)}px,${(Math.sin(a)*d+d*.25).toFixed(1)}px) scale(.3)`,opacity:0}],{duration:dur*(.7+Math.random()*.6),easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'});
   }
-  setTimeout(()=>g.remove(),2000);
 }
-/* 揃えたとき（2026-12-10 オーナー「揃えたときにエフェクトが欲しい」）。
-   泉から光の輪が庭に広がり、輪が通った順に花が光る。水がひときわ明るくなり、花びらが数枚、ゆっくり流れる。
-   派手にはしない（大人版「ほぼ動かない」）。動きを減らす設定では出さない。 */
-function finishFx(){
-  bd.classList.add('done');
-  if(calm.matches||!fx||!Element.prototype.animate)return;
-  const n=P.n,sx=P.sx,sy=P.sy,R=P.maxR,DUR=2400;
-  const wash=el('circle',{cx:sx,cy:sy,r:R,fill:'url(#wash)',class:'fxp'},fx);
-  wash.animate([{transform:'scale(.06)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:DUR,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
-  for(const[d,w]of[[0,2.2],[380,1.2]]){
-    const ring=el('circle',{cx:sx,cy:sy,r:R,fill:'none',stroke:'#fffdf8','stroke-width':w,class:'fxp'},fx);
-    ring.animate([{transform:'scale(.06)',opacity:.95},{transform:'scale(1)',opacity:0}],{duration:DUR,delay:d,easing:'cubic-bezier(.25,.6,.35,1)',fill:'both'});
+/* 花が一輪咲くとき：光、二重の輪、花びら14枚、金の粒 */
+function bloomFx(i){
+  if(!canAnim())return;
+  const n=P.n,g=el('g',{transform:`translate(${(i%n)*100+50} ${((i/n)|0)*100+50})`},fx);
+  el('circle',{r:58,fill:'url(#glow)',class:'fxp'},g).animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.25)'}],{duration:1400,easing:'ease-out',fill:'forwards'});
+  for(const[d,c]of[[0,'#dba397'],[160,'#f2cf7a']])el('circle',{r:18,fill:'none',stroke:c,'stroke-width':3,class:'fxp'},g).animate([{transform:'scale(.5)',opacity:.95},{transform:'scale(3.4)',opacity:0}],{duration:1100,delay:d,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+  for(let k=0;k<14;k++){
+    const a=(k/14+Math.random()*.05)*Math.PI*2,d=44+Math.random()*40,p=petal(g,.7+Math.random()*.5);
+    const dx=Math.cos(a)*d,dy=Math.sin(a)*d+14,r=(Math.random()<.5?-1:1)*(200+Math.random()*260);
+    p.animate([{transform:`translate(0px,0px) rotate(${a*57.3}deg) scale(.3)`,opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${a*57.3+r}deg) scale(1)`,opacity:0}],{duration:1200+Math.random()*700,delay:60,easing:'cubic-bezier(.15,.6,.35,1)',fill:'both'});
   }
+  sparks(g,10,70,'url(#gold)',4,1100);
+  setTimeout(()=>g.remove(),2300);
+}
+/* 満開のとき：庭が一瞬白く光り、泉から光の輪が三重に広がる。輪が通った順に花が光り、泉から金の粒が噴き上がる。
+   花びらは庭の中と、画面いっぱいに降る。秘密の庭では、金と青の花火が上がり、花びらの量も倍になる。 */
+function finishFx(big){
+  bd.classList.add('done');
+  if(!canAnim())return;
+  const n=P.n,sx=P.sx,sy=P.sy,R=P.maxR,DUR=big?2800:2400,M=18,W=n*100+M*2;
+  el('rect',{x:-M,y:-M,width:W,height:W,fill:big?'#e9f1ff':'#fffdf6'},fx).animate([{opacity:.75},{opacity:0}],{duration:big?1100:800,easing:'ease-out',fill:'forwards'});
+  el('circle',{cx:sx,cy:sy,r:R,fill:'url(#wash)',class:'fxp'},fx).animate([{transform:'scale(.06)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:DUR,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
+  for(const[d,w,c]of[[0,3,'#fffdf8'],[300,2,'#f2cf7a'],[620,1.4,big?'#bfe0ff':'#fffdf8']]){
+    el('circle',{cx:sx,cy:sy,r:R,fill:'none',stroke:c,'stroke-width':w,class:'fxp'},fx).animate([{transform:'scale(.06)',opacity:.95},{transform:'scale(1)',opacity:0}],{duration:DUR,delay:d,easing:'cubic-bezier(.25,.6,.35,1)',fill:'both'});
+  }
+  const sg=el('g',{transform:`translate(${sx} ${sy})`},fx);sparks(sg,big?40:26,R*.55,'url(#gold)',6,1800);
   P.flowers.forEach(i=>{
     const x=(i%n)*100+50,y=((i/n)|0)*100+50,t=Math.hypot(x-sx,y-sy)/R*DUR*.85;
     setTimeout(()=>{
+      if(!fx)return;
       const g=el('g',{transform:`translate(${x} ${y})`},fx);
-      el('circle',{r:44,fill:'url(#glow)',class:'fxp'},g).animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.2)'}],{duration:1800,easing:'ease-out',fill:'forwards'});
-      el('circle',{r:16,fill:'none',stroke:'#e2b3a9','stroke-width':1.5,class:'fxp'},g).animate([{transform:'scale(.8)',opacity:.8},{transform:'scale(2.6)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      el('circle',{r:56,fill:'url(#glow)',class:'fxp'},g).animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.3)'}],{duration:1800,easing:'ease-out',fill:'forwards'});
+      el('circle',{r:16,fill:'none',stroke:'#e2b3a9','stroke-width':2,class:'fxp'},g).animate([{transform:'scale(.8)',opacity:.9},{transform:'scale(3.2)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      sparks(g,8,60,'url(#gold)',3.5,1200);
       setTimeout(()=>g.remove(),2000);
     },t);
   });
-  const W=n*100,count=Math.min(6+n*2,22);
+  if(big)for(let k=0;k<6;k++)setTimeout(()=>{
+    if(!fx)return;
+    const g=el('g',{transform:`translate(${(W*(.15+Math.random()*.7)-M).toFixed(0)} ${(W*(.12+Math.random()*.5)-M).toFixed(0)})`},fx);
+    sparks(g,34,150+Math.random()*90,k%2?'url(#gold)':'url(#ffg)',5,1700);
+    el('circle',{r:30,fill:'url(#gold)',class:'fxp'},g).animate([{transform:'scale(.2)',opacity:1},{transform:'scale(2.2)',opacity:0}],{duration:700,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>g.remove(),2600);
+  },700+k*520);
+  const BW=n*100,count=big?60:Math.min(12+n*3,36);
   for(let k=0;k<count;k++){
-    const g=el('g',{transform:`translate(${-40+Math.random()*W*.7} ${-30+Math.random()*W*.5})`},fx),p=petal(g,.7+Math.random()*.5);
-    const dx=W*(.35+Math.random()*.45),dy=W*(.3+Math.random()*.5),r=200+Math.random()*360,t=6500+Math.random()*3500,dl=900+Math.random()*2600;
-    p.animate([{transform:'translate(0px,0px) rotate(0deg)',opacity:0},{opacity:.85,offset:.12},{opacity:.85,offset:.7},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}],{duration:t,delay:dl,easing:'cubic-bezier(.35,.15,.6,.95)',fill:'both'});
+    const g=el('g',{transform:`translate(${-40+Math.random()*BW*.8} ${-30+Math.random()*BW*.5})`},fx),p=petal(g,.7+Math.random()*.6);
+    const dx=BW*(.3+Math.random()*.5),dy=BW*(.3+Math.random()*.6),r=240+Math.random()*420,t=4800+Math.random()*3200,dl=500+Math.random()*2400;
+    p.animate([{transform:'translate(0px,0px) rotate(0deg)',opacity:0},{opacity:.95,offset:.1},{opacity:.95,offset:.7},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}],{duration:t,delay:dl,easing:'cubic-bezier(.35,.15,.6,.95)',fill:'both'});
     setTimeout(()=>g.remove(),t+dl+200);
   }
+  pageFx(big);
 }
+/* 画面いっぱいに花びらと金の粒を降らせる（ページの上に重ねる透明な canvas。終わったら消す） */
+function pageFx(big){
+  if(calm.matches)return;
+  const cv=document.createElement('canvas');cv.className='fxcanvas';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');if(!g){cv.remove();return}g.scale(dpr,dpr);
+  const parts=[],DUR=big?8000:5600;
+  for(let k=0;k<(big?170:80);k++)parts.push({k:'p',x:Math.random()*W*1.2-W*.1,y:-30-Math.random()*H*(big?1.2:.8),vx:15+Math.random()*45,vy:55+Math.random()*80,r:Math.random()*6.3,vr:(Math.random()-.5)*4,s:.7+Math.random()*1,ph:Math.random()*6.3});
+  const box=bd.getBoundingClientRect();
+  const burst=(cx,cy,delay,cols)=>{for(let k=0;k<(big?46:30);k++){const a=Math.random()*6.3,v=120+Math.random()*260;parts.push({k:'s',x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:1.2+Math.random()*.8,age:-delay,c:cols[k%cols.length],z:1.5+Math.random()*2})}};
+  burst(box.left+box.width/2,box.top+box.height/2,.15,['#f6d98c','#fff1c9','#f3b9ad']);
+  if(big)for(let k=0;k<7;k++)burst(box.left+box.width*(.1+Math.random()*.8),box.top+box.height*(.05+Math.random()*.6),.6+k*.45,k%2?['#f6d98c','#fff4d6']:['#bfe0ff','#e8f3ff','#f6c3b8']);
+  const t0=performance.now();let last=t0;
+  const frame=now=>{
+    const dt=Math.min(.05,(now-last)/1000),el_=now-t0;last=now;
+    g.clearRect(0,0,W,H);
+    const fade=el_>DUR-1400?Math.max(0,(DUR-el_)/1400):1;
+    for(const p of parts){
+      if(p.k==='p'){
+        p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(el_/600+p.ph)*30)*dt;p.r+=p.vr*dt;
+        if(p.y>H+20)continue;
+        g.save();g.globalAlpha=.9*fade;g.translate(p.x,p.y);g.rotate(p.r);g.scale(Math.cos(el_/400+p.ph)*.5+.6,1);
+        g.beginPath();g.ellipse(0,0,6.5*p.s,9*p.s,0,0,6.3);g.fillStyle='#fbe1db';g.fill();g.lineWidth=.8;g.strokeStyle='rgba(211,154,144,.7)';g.stroke();
+        g.beginPath();g.ellipse(-1.5*p.s,-2.5*p.s,2.2*p.s,3.5*p.s,0,0,6.3);g.fillStyle='rgba(255,255,255,.7)';g.fill();g.restore();
+      }else{
+        p.age+=dt;if(p.age<0||p.age>p.life)continue;
+        p.vy+=150*dt;p.vx*=1-1.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+        const a=(1-p.age/p.life)*fade;
+        g.globalCompositeOperation='lighter';g.globalAlpha=a;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.z,0,6.3);g.fill();
+        g.globalAlpha=a*.35;g.beginPath();g.arc(p.x,p.y,p.z*3,0,6.3);g.fill();g.globalCompositeOperation='source-over';
+      }
+    }
+    g.globalAlpha=1;
+    if(el_<DUR)requestAnimationFrame(frame);else cv.remove();
+  };
+  requestAnimationFrame(frame);
+}
+/* 秘密の庭の蛍 */
+function fireflies(){
+  if(calm.matches||!amb||!Element.prototype.animate)return;
+  const W=P.n*100;
+  for(let k=0;k<12;k++){
+    const c=el('circle',{r:7,fill:'url(#ffg)',cx:(Math.random()*W).toFixed(0),cy:(Math.random()*W).toFixed(0)},amb);
+    const pts=[0,1,2,3].map(()=>`translate(${(Math.random()*160-80).toFixed(0)}px,${(Math.random()*160-80).toFixed(0)}px)`);
+    c.animate([{transform:pts[0],opacity:0},{transform:pts[1],opacity:.9},{transform:pts[2],opacity:.2},{transform:pts[3],opacity:.85},{transform:pts[0],opacity:0}],{duration:7000+Math.random()*5000,delay:Math.random()*3000,iterations:Infinity,easing:'ease-in-out'});
+  }
+}
+function introFx(){
+  if(!fx)return;
+  const n=P.n,W=n*100,g=el('g',{},fx);
+  el('rect',{x:-18,y:W*.36,width:W+36,height:W*.28,fill:'#0d1120',opacity:.72},g);
+  const t1=el('text',{x:W/2,y:W*.49,'text-anchor':'middle','font-size':(W*.085).toFixed(0),fill:'#f4ead0','font-family':'Noto Serif JP,serif','letter-spacing':'.2em'},g);t1.textContent='秘密の庭';
+  const t2=el('text',{x:W/2,y:W*.58,'text-anchor':'middle','font-size':(W*.035).toFixed(0),fill:'#c9cfdd','letter-spacing':'.15em'},g);t2.textContent=`制限時間 ${fmt(st.limit)}・一度きり`;
+  if(calm.matches||!Element.prototype.animate){setTimeout(()=>g.remove(),1800);return}
+  g.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.75},{opacity:0}],{duration:2200,fill:'forwards'});
+  setTimeout(()=>g.remove(),2300);
+}
+
+/* 秘密の庭だけの音楽。音のファイルは使わず、Web Audio でその場で鳴らす。
+   都節（D・E♭・G・A・B♭）の琴のような音を、ゆらぐ旋律で。下に D と A の持続音。残り15秒で速くなり、拍子木が刻む。 */
+const NOTES=[146.83,155.56,196,220,233.08,293.66,311.13,392,440,466.16,587.33,622.25,783.99];
+const AU={ctx:null,on:true,run:false,master:null,send:null,next:0,step:0,timer:null,hurry:false,nodes:[],phrase:[],noise:null};
+try{AU.on=localStorage.getItem('mizumichi-sound')!=='off'}catch(e){}
+AU.init=function(){
+  if(this.ctx)return true;
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+  const c=this.ctx=new C();
+  this.master=c.createGain();this.master.gain.value=0;this.master.connect(c.destination);
+  const d=c.createDelay(1);d.delayTime.value=.31;const fb=c.createGain();fb.gain.value=.4;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const wet=c.createGain();wet.gain.value=.34;
+  this.send=c.createGain();this.send.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(this.master);
+  const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,3);this.noise=b;
+  return true;
+};
+AU.pluck=function(f,t,v,dec){
+  const c=this.ctx;dec=dec||1.8;
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+dec);
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(4200,t);lp.frequency.exponentialRampToValueAtTime(700,t+dec*.6);
+  const o1=c.createOscillator();o1.type='triangle';o1.frequency.value=f;const o2=c.createOscillator();o2.type='sine';o2.frequency.value=f*2.003;const g2=c.createGain();g2.gain.value=.25;
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(this.master);g.connect(this.send);
+  o1.start(t);o2.start(t);o1.stop(t+dec+.05);o2.stop(t+dec+.05);
+};
+AU.bell=function(f,t,v,dec){
+  const c=this.ctx;
+  [[1,1],[2.76,.4],[5.4,.18]].forEach(([m,a])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f*m;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(.0006,t+dec/m*1.5);o.connect(g);g.connect(this.master);g.connect(this.send);o.start(t);o.stop(t+dec+.1)});
+};
+AU.clack=function(t,v){
+  const c=this.ctx,s=c.createBufferSource();s.buffer=this.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=7;const g=c.createGain();g.gain.value=v||.5;
+  s.connect(bp);bp.connect(g);g.connect(this.master);s.start(t);
+};
+AU.makePhrase=function(){
+  const p=[];let i=6+Math.floor(Math.random()*3);
+  for(let k=0;k<16;k++){
+    if(k%4!==0&&Math.random()<.34){p.push(-1);continue}
+    i+=[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)];i=Math.max(5,Math.min(12,i));p.push(i);
+  }
+  p[15]=-1;return p;
+};
+AU.schedule=function(){
+  const c=this.ctx,sd=60/(this.hurry?120:78)/2;
+  while(this.next<c.currentTime+.15){
+    const s=this.step;
+    if(s%32===0||!this.phrase.length)this.phrase=this.makePhrase();
+    const n=this.phrase[s%16];
+    if(n>=0)this.pluck(NOTES[n],this.next,(s%4===0?.34:.24),1.9);
+    if(s%8===0)this.pluck(NOTES[[0,3,2,0][(s/8|0)%4]],this.next,.2,2.8);
+    if(this.hurry&&s%2===0)this.clack(this.next,s%4===0?.55:.3);
+    this.next+=sd;this.step++;
+  }
+};
+AU.start=function(){
+  if(!this.on||this.run||!this.init())return;
+  const c=this.ctx;if(c.state==='suspended')c.resume();
+  this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.setValueAtTime(this.master.gain.value,c.currentTime);this.master.gain.linearRampToValueAtTime(.55,c.currentTime+1.5);
+  [73.42,110].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+3);const l=c.createOscillator();l.frequency.value=.07+i*.05;const lg=c.createGain();lg.gain.value=.02;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(this.master);g.connect(this.send);o.start();l.start();this.nodes.push(o,l)});
+  this.next=c.currentTime+.15;this.step=0;this.phrase=[];this.hurry=false;
+  this.timer=setInterval(()=>this.schedule(),30);this.run=true;
+};
+AU.stop=function(fade){
+  if(!this.run)return;
+  const c=this.ctx,f=fade==null?1.5:fade;
+  clearInterval(this.timer);this.timer=null;this.run=false;
+  this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.setValueAtTime(this.master.gain.value,c.currentTime);this.master.gain.linearRampToValueAtTime(0,c.currentTime+f);
+  const ns=this.nodes;this.nodes=[];setTimeout(()=>ns.forEach(o=>{try{o.stop()}catch(e){}}),f*1000+100);
+};
+AU.win=function(){
+  if(!this.run)return;
+  clearInterval(this.timer);this.timer=null;
+  const t=this.ctx.currentTime+.05;
+  [5,7,8,10,12,10,12].forEach((n,k)=>this.pluck(NOTES[n],t+k*.09,.34,2.2));
+  [587.33,880,1174.66].forEach((f,k)=>this.bell(f,t+.75+k*.04,.18,4));
+  setTimeout(()=>this.stop(3),3800);
+};
+AU.lose=function(){
+  if(!this.run)return;
+  clearInterval(this.timer);this.timer=null;
+  const t=this.ctx.currentTime+.05;
+  [9,7,6,5,3].forEach((n,k)=>this.pluck(NOTES[n],t+k*.42,.28,2.4));
+  setTimeout(()=>this.stop(2.5),2400);
+};
+AU.setOn=function(b){
+  this.on=b;try{localStorage.setItem('mizumichi-sound',b?'on':'off')}catch(e){}
+  if(!b)this.stop(.4);else if(st&&st.secret&&!st.won&&!st.lost)this.start();
+  $('snd').textContent=`音 ${b?'オン':'オフ'}`;
+};
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.run)AU.ctx.resume()});
+document.addEventListener('pointerdown',()=>{if(st&&st.secret&&!st.won&&!st.lost&&AU.on&&!AU.run)AU.start()});
+
+function showTime(){
+  const t=$('tm');
+  if(st.secret){const r=Math.max(0,st.limit-st.time);$('tl').textContent='残り';t.textContent=fmt(r);t.classList.toggle('hurry',r<=10&&!st.won)}
+  else{$('tl').textContent='時間';t.textContent=fmt(st.time);t.classList.remove('hurry')}
+}
+
+function scrollToWin(delay){setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},delay)}
 
 function update(){
   const wet=flow(st.rot),N=P.n*P.n;
@@ -318,32 +524,52 @@ function update(){
     t.classList.toggle('lock',st.locked.includes(i));
     t.querySelector('.r').style.transform=`rotate(${st.rot[i]*90}deg)`;
   });
-  if(prevWet)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120)});
+  if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120)});
   prevWet=wet;
   const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
   $('fc').textContent=`${f} / ${F}`;
-  $('lv').textContent=`ステージ ${st.level}`;
+  $('lv').textContent=st.secret?'秘密の庭':`ステージ ${st.level}`;
   $('sz').textContent=`${P.n} × ${P.n}`;
   $('mv').textContent=st.moves;
-  $('tm').textContent=fmt(st.time);
-  const b=best[st.level];
-  $('bs').textContent=b?b+'手':'—';
-  $('prev').disabled=st.level<=1;
-  $('undo').disabled=!st.hist.length||st.won;
-  $('hint').disabled=st.won;
-  if(!st.won&&wet.size===N){
+  showTime();
+  if(st.secret){$('bl').textContent='秘密の満開';$('bs').textContent=`${secretInfo.clears|0}回`}
+  else{$('bl').textContent='ベスト';const b=best[st.level];$('bs').textContent=b?b+'手':'—'}
+  $('prev').disabled=st.secret||st.level<=1;$('next').disabled=!!st.secret;$('shuf').disabled=!!st.secret;
+  $('undo').disabled=!st.hist.length||st.won||st.lost;
+  $('hint').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
+  $('snd').hidden=!st.secret;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
+  if(!st.won&&!st.lost&&wet.size===N){
     st.won=true;
-    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
-    $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
     $('undo').disabled=true;$('hint').disabled=true;
-    if(prevWet&&st.started){setTimeout(finishFx,250);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2800)}
+    if(st.secret){
+      secretInfo.clears=(secretInfo.clears|0)+1;try{localStorage.setItem('mizumichi-secret',JSON.stringify(secretInfo))}catch(e){}
+      $('bs').textContent=`${secretInfo.clears}回`;showTime();
+      if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');scrollToWin(3000)}
+    }else{
+      if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
+      $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+      if(prevWet&&st.started){
+        setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        st.offer=forceSecret||(st.level>=2&&Math.random()<SECRET_CHANCE);forceSecret=false;
+      }
+    }
   }
-  $('win').hidden=!st.won;
-  if(st.won){
+  const show=st.won||st.lost;$('win').hidden=!show;
+  $('call').hidden=true;$('wn2').hidden=true;
+  if(st.secret&&st.won){
+    const q=SREFL[st.seed%SREFL.length];
+    $('wt').textContent='秘密の庭・満開';$('rt').textContent=q[0];$('rb').textContent=q[1];
+    $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
+    $('wn').textContent='表の庭へ戻る';
+  }else if(st.secret&&st.lost){
+    $('wt').textContent='秘密の庭・時間切れ';$('rt').textContent='水が、引いていった。';$('rb').textContent='間に合わなかった夜も、庭は覚えている。また、月の出る夜に。';
+    $('ws').textContent=`咲いた花 ${f} / ${F}`;$('wn').textContent='表の庭へ戻る';
+  }else if(st.won){
     const q=REFL[(st.level-1)%REFL.length];
-    $('wt').textContent=`ステージ ${st.level}・満開`;
-    $('rt').textContent=q[0];$('rb').textContent=q[1];
+    $('wt').textContent=`ステージ ${st.level}・満開`;$('rt').textContent=q[0];$('rb').textContent=q[1];
     $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'');
+    if(st.offer){$('call').hidden=false;$('wn').textContent='秘密の庭へ';$('wn2').hidden=false}
+    else $('wn').textContent='次の庭へ';
   }
   save();
 }
@@ -351,25 +577,56 @@ function update(){
 function save(){try{localStorage.setItem('mizumichi-state',JSON.stringify(st))}catch(e){}}
 
 function load(level,variant,saved){
+  document.body.classList.remove('night');AU.stop(.8);
   P=gen(sizeOf(level),level*7919+variant*104729+13);
   const N=P.n*P.n;
-  if(saved&&Array.isArray(saved.rot)&&saved.rot.length===N){
-    st={level,variant,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,started:!!saved.moves};
+  if(saved&&!saved.secret&&Array.isArray(saved.rot)&&saved.rot.length===N){
+    st={level,variant,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,started:!!saved.moves,offer:!!saved.offer};
   }else{
     const rot=scramble();
-    st={level,variant,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,started:false};
+    st={level,variant,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,started:false,offer:false};
   }
   build();update();
 }
 
+function loadSecret(level,sd,saved){
+  document.body.classList.add('night');
+  const n=Math.max(5,Math.min(sizeOf(level)+1,9));
+  P=gen(n,sd);
+  const N=n*n,limit=n*n*3;
+  if(saved&&Array.isArray(saved.rot)&&saved.rot.length===N){
+    st={secret:true,level,variant:0,seed:sd,limit,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,lost:!!saved.lost,started:true};
+    build();if(st.lost)bd.classList.add('dry');update();
+  }else{
+    const rot=scramble();
+    st={secret:true,level,variant:0,seed:sd,limit,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,lost:false,started:false};
+    build();update();introFx();
+    const me=st;setTimeout(()=>{if(st===me)st.started=true},1800);
+  }
+}
+
+function enterSecret(){
+  const level=st.level;
+  loadSecret(level,1+Math.floor(Math.random()*2147480000),null);
+  AU.start();
+  const top=bd.getBoundingClientRect().top+scrollY-24;
+  if(Math.abs(scrollY-top)>40)scrollTo({top,behavior:calm.matches?'auto':'smooth'});
+}
+
+function lose(){
+  if(st.won||st.lost)return;
+  st.lost=true;bd.classList.add('dry');AU.lose();
+  update();$('win').classList.add('rise');scrollToWin(1600);
+}
+
 function turn(i,d){
-  if(st.won||st.locked.includes(i))return;
+  if(st.won||st.lost||st.locked.includes(i))return;
   st.rot[i]+=d;st.hist.push([i,-d]);st.moves++;st.started=true;
   update();
 }
 
 function hint(){
-  if(st.won)return;
+  if(st.won||st.lost)return;
   const wet=flow(st.rot),n=P.n;
   const bad=[];
   for(let i=0;i<n*n;i++)if(!st.locked.includes(i)&&rotm(P.base[i],st.rot[i])!==P.base[i])bad.push(i);
@@ -378,8 +635,10 @@ function hint(){
   const pool=near.length?near:bad,i=pool[Math.floor(Math.random()*pool.length)];
   let k=1;while(k<4&&rotm(P.base[i],st.rot[i]+k)!==P.base[i])k++;
   st.rot[i]+=k;st.locked.push(i);st.hints++;st.started=true;
+  if(st.secret)st.time+=10;
   st.hist=st.hist.filter(h=>h[0]!==i);
   update();
+  if(st.secret&&!st.won&&st.time>=st.limit)lose();
 }
 
 bd.addEventListener('click',e=>{const t=e.target.closest('.t');if(t)turn(+t.dataset.i,e.shiftKey?-1:1)});
@@ -391,22 +650,32 @@ bd.addEventListener('keydown',e=>{
   const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(mv){e.preventDefault();const X=Math.max(0,Math.min(n-1,x+mv[0])),Y=Math.max(0,Math.min(n-1,y+mv[1]));tiles[Y*n+X].focus()}
 });
-$('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()};
+$('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won||st.lost)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()};
 $('hint').onclick=hint;
-$('reset').onclick=()=>{st.rot=st.init.slice();st.moves=0;st.time=0;st.hints=0;st.locked=[];st.hist=[];st.won=false;st.started=false;update()};
-$('shuf').onclick=()=>load(st.level,st.variant+1);
-$('prev').onclick=()=>{if(st.level>1)load(st.level-1,0)};
-$('next').onclick=()=>load(st.level+1,0);
-$('wn').onclick=()=>load(st.level+1,0);
-setInterval(()=>{if(st&&st.started&&!st.won&&!document.hidden){st.time++;$('tm').textContent=fmt(st.time)}},1000);
+$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.secret?st.hints:0;st.locked=[];st.hist=[];if(!st.secret){st.time=0;st.started=false}st.won=false;update()};
+$('shuf').onclick=()=>{if(!st.secret)load(st.level,st.variant+1)};
+$('prev').onclick=()=>{if(!st.secret&&st.level>1)load(st.level-1,0)};
+$('next').onclick=()=>{if(!st.secret)load(st.level+1,0)};
+$('wn').onclick=()=>{if(st.secret)load(st.level+1,0);else if(st.offer)enterSecret();else load(st.level+1,0)};
+$('wn2').onclick=()=>load(st.level+1,0);
+$('snd').onclick=()=>AU.setOn(!AU.on);
+setInterval(()=>{
+  if(!st||document.hidden)return;
+  if(st.secret){
+    if(st.started&&!st.won&&!st.lost){st.time++;const r=st.limit-st.time;AU.hurry=r<=15;showTime();if(r<=0)lose()}
+    return;
+  }
+  if(st.started&&!st.won){st.time++;showTime()}
+},1000);
 setInterval(save,5000);
+addEventListener('hashchange',()=>{if(location.hash==='#secret'&&st&&!st.secret)enterSecret()});
 
-const start=data=>{
-  let d=data&&data.level?data:null;
-  if(!d){try{d=JSON.parse(localStorage.getItem('mizumichi-state')||'null')}catch(e){d=null}}
-  if(d&&d.level>0)load(d.level,d.variant|0,d);else load(1,0);
-};
-start({});
+let d=null;
+try{d=JSON.parse(localStorage.getItem('mizumichi-state')||'null')}catch(e){d=null}
+if(forceSecret){forceSecret=false;load(d&&d.level>0?d.level:1,0);enterSecret()}
+else if(d&&d.secret&&d.level>0&&d.seed)loadSecret(d.level,d.seed,d);
+else if(d&&d.level>0)load(d.level,d.variant|0,d);
+else load(1,0);
 }
 </script>
 </body>
