@@ -100,6 +100,14 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .stamp-note{margin:12px 0 0;font-size:14px;color:var(--soft);letter-spacing:.06em}
 .stamp-act{margin:4px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;font-size:14px;letter-spacing:.1em}
 .stamp-act a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;border-bottom:1px solid var(--ink);text-decoration:none}
+.zen{margin:26px auto 0;max-width:26em}
+.zen[hidden]{display:none}
+.zen-h{margin:0;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.zen-form{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:14px;color:var(--soft)}
+.zen-form label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.zen-form input{width:10em;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:6px 2px;min-height:40px}
+.zen-form button{margin:0!important;font-size:14px!important}
+.zen-res{margin:6px 0 0;min-height:1.9em;font-size:14px;color:var(--ink)}
 .uranai{margin:40px auto 0;max-width:28em;padding:32px 0 0;border-top:1px solid var(--rule);text-align:center}
 .uranai[hidden]{display:none}
 .u-h{margin:0 0 18px;font-size:13px;letter-spacing:.24em;color:var(--soft)}
@@ -188,6 +196,11 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
       <p class="stamp-note" id="snote"></p>
       <p class="stamp-act"><button id="ssave" type="button" class="alt">印を保存する</button><a href="cho.html">月の帖を見る</a></p>
     </div>
+    <div class="zen" id="zen" hidden>
+      <p class="zen-h">全国ランキングに載せる</p>
+      <form class="zen-form" id="zenf"><label>名前 <input name="nm" maxlength="12" placeholder="名無しの庭師" autocomplete="nickname" enterkeyhint="send"></label><button type="submit">載せる</button></form>
+      <p class="zen-res" id="zenr" aria-live="polite"></p>
+    </div>
     <div class="uranai" id="ura" hidden></div>
     <p class="call" id="call" hidden>……庭の奥で、月が出た。<br>今夜だけの、秘密の庭がある。<small>制限時間あり・一度きり</small></p>
     <div class="wbtns"><button id="wn" type="button">次の庭へ</button><button id="wn2" class="alt" type="button" hidden>次の庭へ</button></div>
@@ -202,7 +215,7 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
   <p class="cho-link" id="cholink"><a href="kiroku.html">記録</a><span id="chowrap" hidden><a href="cho.html">月の帖</a><span id="chon"></span></span></p>
   <details class="how">
     <summary>遊び方</summary>
-    <p>成績と、この端末の中のランキングは「記録」で見られます。</p>
+    <p>成績と、この端末の中のランキングは「記録」で見られます。ヒントを使わずに満開にすると、全国ランキングにも載せられます（名前は12文字まで。載せるのは名前と記録だけです）。</p>
     <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
     <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
@@ -211,6 +224,7 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 </main>
 <script src="moon-words.js"></script>
 <script src="tsuki-uranai.js"></script>
+<script src="rank-config.js"></script>
 <script src="kiroku-data.js"></script>
 <script>
 {
@@ -607,6 +621,8 @@ function update(){
   }
   const show=st.won||st.lost;$('win').hidden=!show;
   $('call').hidden=true;$('wn2').hidden=true;$('stamp').hidden=true;$('ura').hidden=true;
+  $('zen').hidden=!(st.won&&!st.hints&&st.hist.length===st.moves&&st.moves>0&&REC&&REC.online());
+  if($('zen').hidden){$('zenr').textContent=''}else if(!$('zenf').elements.nm.value&&REC)$('zenf').elements.nm.value=REC.nameGet();
   if(MOON){const c=MOON.count();$('chowrap').hidden=!c;$('chon').textContent=`${c} / ${MOON.WORDS.length}`}
   if(st.moon&&st.won){
     const wi=st.word!=null?st.word:0,q=MOON?MOON.WORDS[wi]:{t:'月の下でも、水は流れる。',b:''};
@@ -722,6 +738,17 @@ $('next').onclick=()=>{if(!st.moon)load(st.level+1,0)};
 $('wn').onclick=()=>{if(st.moon)load(st.level+1,0);else if(st.offer)enterMoon();else load(st.level+1,0)};
 $('wn2').onclick=()=>load(st.level+1,0);
 $('snd').onclick=()=>AU.setOn(!AU.on);
+$('zenf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,btn=f.querySelector('button'),out=$('zenr'),nm=f.elements.nm.value.trim();
+  if(!REC||!st.won)return;
+  REC.nameSet(nm);btn.disabled=true;out.textContent='送っています…';
+  const base={level:st.level,moves:st.moves,secs:Math.max(1,st.time),hist:st.hist,name:nm};
+  const body=st.moon?Object.assign({board:'moon',seed:st.seed},base):Object.assign({board:'n'+P.n,variant:st.variant},base);
+  const MSG={too_fast:'この記録は、速すぎて受け取れなかった。',not_solved:'盤と手の並びが合わず、受け取れなかった。',bad_name:'その名前は使えない。12文字以内で、別の名前にしてほしい。',slow_down:'送るのが続いたので、少し時間をおいてから。',over_limit:'時間切れのあとの記録は、載せられない。'};
+  try{const r=await REC.send(body);out.textContent=`全国で ${r.place} 位（${r.total}人中）。`;btn.textContent='載せた';}
+  catch(err){out.textContent=MSG[err.code]||'いまは送れなかった。少し時間をおいて、もう一度。';btn.disabled=false}
+});
 $('ssave').onclick=()=>{if(MOON&&st.word!=null)MOON.savePNG(st.word,st.stampDate||MOON.today())};
 setInterval(()=>{
   if(!st||document.hidden)return;

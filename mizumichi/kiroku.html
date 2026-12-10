@@ -56,6 +56,10 @@ ol.rank .d{font-size:13px;color:var(--soft)}
 .note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--soft);line-height:2}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px;font-size:14px;letter-spacing:.1em}
 .links a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);text-decoration:none}
+.zen-opts{display:flex;justify-content:center;gap:0 24px;margin:0 0 12px;font-size:13px;color:var(--soft)}
+.zen-opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.zen-opts select{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:6px 2px;min-height:40px}
+#zen[hidden]{display:none}
 .wipe{display:block;margin:28px auto 0;border:0;background:none;font:inherit;font-size:13px;letter-spacing:.1em;color:var(--soft);min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--rule)}
 button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 </style>
@@ -81,7 +85,13 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   <section aria-labelledby="h-rank">
     <h2 id="h-rank">ランキング（この端末）</h2>
     <div class="boards" id="boards"></div>
-    <p class="note">ヒントを使った満開は、手数と時間の順位に入れていません。<br>みんなと比べる全国のランキングは、準備しています。</p>
+    <p class="note" id="rnote">ヒントを使った満開は、手数と時間の順位に入れていません。<br>みんなと比べる全国のランキングは、準備しています。</p>
+  </section>
+  <section aria-labelledby="h-zen" id="zen" hidden>
+    <h2 id="h-zen">全国ランキング</h2>
+    <div class="zen-opts"><label>盤 <select id="zb"><option value="n4">4 × 4</option><option value="n5">5 × 5</option><option value="n6">6 × 6</option><option value="n7">7 × 7</option><option value="n8">8 × 8</option><option value="n9">9 × 9</option><option value="moon">秘密の庭</option></select></label><label>順 <select id="zby"><option value="moves">手数</option><option value="time">時間</option></select></label></div>
+    <ol class="rank" id="zl"></ol>
+    <p class="note">ヒントを使わずに満開にした記録だけが載ります。一人につき、盤ごとにいちばんよい記録を一つ。</p>
   </section>
   <section aria-labelledby="h-recent">
     <h2 id="h-recent">最近の満開</h2>
@@ -91,6 +101,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   <button class="wipe" id="wipe" type="button">この端末の記録を消す</button>
 </main>
 <script src="moon-words.js"></script>
+<script src="rank-config.js"></script>
 <script src="kiroku-data.js"></script>
 <script>
 {
@@ -121,6 +132,20 @@ function draw(){
   const ul=$('recent');ul.replaceChildren();
   if(!S.recent.length){const li=document.createElement('li');li.innerHTML='<span class="k">まだ記録がない</span>';ul.appendChild(li)}
   for(const r of S.recent){const li=document.createElement('li');const k=document.createElement('span');k.className='k';k.textContent=`${r.d}　${r.s?'秘密の庭':'ステージ '+r.lv}`;const v=document.createElement('span');v.textContent=`${r.n}×${r.n}・${r.m}手・${fmt(r.t)}`+(r.h?`・ヒント${r.h}`:'');li.append(k,v);ul.appendChild(li)}
+}
+if(R.online()){
+  $('zen').hidden=false;$('rnote').lastChild.textContent='';$('rnote').querySelector('br').remove();
+  const load=async()=>{const zl=$('zl'),b=$('zb').value,by=$('zby').value;$('zby').disabled=b==='moon';
+    zl.replaceChildren(Object.assign(document.createElement('li'),{textContent:'読み込んでいます…'}));
+    try{const list=await R.top(b,by);
+      zl.replaceChildren(...(list.length?list:[null]).map((r,i)=>{const li=document.createElement('li');
+        if(!r){li.innerHTML='<span class="p">—</span><span class="d">まだ記録がない</span><span></span>';return li}
+        const p=document.createElement('span');p.className='p';p.textContent=i+1;
+        const v=document.createElement('span');v.className='v';v.textContent=`${r.name}　`+(b==='moon'?`残り ${fmt(r.remain)}・${r.moves}手`:by==='time'?`${fmt(r.secs)}・${r.moves}手`:`${r.moves}手・${fmt(r.secs)}`);
+        const d=document.createElement('span');d.className='d';const t=new Date(r.created_at*1000);d.textContent=`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`;
+        li.append(p,v,d);return li}));
+    }catch(e){zl.replaceChildren(Object.assign(document.createElement('li'),{textContent:'いまは読み込めなかった。'}))}};
+  $('zb').addEventListener('change',load);$('zby').addEventListener('change',load);load();
 }
 $('wipe').addEventListener('click',()=>{if(confirm('この端末の、みずみちの記録（成績とランキング）を消します。月の帖とベストは残ります。よろしいですか？')){R.clear();draw()}});
 draw();
