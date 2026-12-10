@@ -100,27 +100,12 @@ export const ads = AdMob && adUnit ? {
   available: () => nativeAds.ready,
   showRewarded: () => nativeAds.show(),
 } : {
+  // Web version: no ads. 2026-12-10 オーナー「広告の見本は必要ない」 — the
+  // prototype "ここに広告が流れます" screen is gone, and with available() false
+  // every ad offer (広告で+1, ウール2倍, 群れ+5) stays hidden.
   prepare() {},
-  available: () => true,
-  // Stand-in for a rewarded ad: a three-second screen that says it is a test.
-  // Resolves true only when it was watched to the end.
-  showRewarded(host) {
-    return new Promise(resolve => {
-      const el = document.createElement('div');
-      el.className = 'ad-mock';
-      el.setAttribute('role', 'dialog');
-      el.setAttribute('aria-label', '試作の広告');
-      el.innerHTML = '<p class="ad-mock-tag">試作版</p><p class="ad-mock-text">ここに広告が流れます</p><p class="ad-mock-time" aria-live="polite"></p><button type="button" class="ad-mock-close">閉じる</button>';
-      host.append(el);
-      const time = el.querySelector('.ad-mock-time');
-      let left = 3;
-      const done = ok => { clearInterval(timer); el.remove(); resolve(ok); };
-      const tick = () => { time.textContent = left > 0 ? `あと${left}秒` : '見終わりました'; if (left-- < 0) done(true); };
-      const timer = setInterval(tick, 1000);
-      tick();
-      el.querySelector('.ad-mock-close').addEventListener('click', () => done(false));
-    });
-  },
+  available: () => false,
+  showRewarded: () => Promise.resolve(false),
 };
 
 const SCORES = 'mouton.sheep.scores';
