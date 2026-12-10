@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>みずみち — ムートン</title>
+<meta name="description" content="枯山水の石を回して、泉の水をすべての花へ届けるパズル。正解の道は、ひとつではない。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=m1">
+<link rel="canonical" href="https://moutonarchive.com/mizumichi/">
+<meta property="og:title" content="みずみち — ムートン">
+<meta property="og:description" content="枯山水の石を回して、泉の水をすべての花へ届けるパズル。正解の道は、ひとつではない。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ムートン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://moutonarchive.com/mizumichi/">
+<meta property="og:image" content="https://moutonarchive.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@moutonarchive">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLF0SMB36X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CLF0SMB36X');</script>
+<style>
+/* みずみち（2026-12-10、オーナーが別の会話で作ったゲーム。棚は shelf-play.html）
+   上から見た枯山水：砂紋の上の石、溝を通る水、咲く梅。
+   2026-12-10 オーナー「右の縦文字が読みづらい」「大人っぽい構造に変更してください」：
+   縦書きをやめ、一列に。庭を主役にして、まわりは小さな文字と余白だけ。枠のボタン・進み具合の棒・数字の箱・花びらの雨を外し、
+   遊び方は畳んで置く（docs/adult-site-20261206.md「全部を見せない」）。藍は水、朱は花芯の絵にだけ使う。 */
+:root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--water:#2a4166;--red:#b0413e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+a{color:inherit}
+.top{max-width:640px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(36px,6vh,56px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+.bw{width:min(100%,max(300px,calc(100svh - 200px)));margin:0 auto}
+.bw svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:3px}
+.fxp{transform-box:fill-box;transform-origin:center}
+.status{margin:28px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.06em}
+.status b{color:var(--ink);font-weight:500;font-size:15px;letter-spacing:.12em}
+.status .sep{opacity:.5}
+.arrow{border:0;background:none;color:var(--soft);font:inherit;font-size:18px;min-width:44px;min-height:44px;cursor:pointer;padding:0}
+.arrow:hover{color:var(--ink)}
+.arrow:disabled{opacity:.25;cursor:default}
+.nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.nums span+span::before{content:"　·　";opacity:.5}
+.tools{margin:22px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
+.tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.tools button:hover{text-decoration-color:var(--ink)}
+.tools button:disabled{color:var(--soft);opacity:.45;cursor:default;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.win{margin:48px auto 0;max-width:30em;text-align:center}
+.win[hidden]{display:none}
+.win .wl{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.win b{display:block;margin:14px 0 0;font-size:clamp(22px,3vw,26px);line-height:1.6;letter-spacing:.12em}
+.win p{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.win .ws{display:block;margin:16px 0 0;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.win button{margin:20px 0 0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.how{margin:56px auto 0;max-width:30em;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;line-height:2;color:var(--soft)}
+.how summary{cursor:pointer;list-style:none;text-align:center;letter-spacing:.2em;min-height:44px;display:flex;align-items:center;justify-content:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary:hover{color:var(--ink)}
+.how p{margin:8px 0 0}
+.t{cursor:pointer;outline:none}
+.t:focus-visible .edge{stroke:var(--ink);stroke-width:3}
+.edge{fill:none;stroke:#ffffff90;stroke-width:1.5}
+.r{transition:transform .28s cubic-bezier(.3,1.1,.6,1);transform-box:fill-box;transform-origin:center}
+.g1{stroke:#a39b8c;stroke-width:26}
+.g2{stroke:#bab3a5;stroke-width:21}
+.w{stroke:#cbc4b6;stroke-width:12;transition:stroke .6s}
+.wc{fill:#cbc4b6;transition:fill .6s}
+.sh{stroke:#41598a;stroke-width:4;opacity:0;transition:opacity .6s}
+.gl{stroke:#b4cdea;stroke-width:2;stroke-linecap:round;stroke-dasharray:12 38;opacity:0;transition:opacity .6s}
+.wet .w{stroke:var(--water)}
+.wet .wc{fill:var(--water)}
+.wet .sh{opacity:.9}
+.wet .gl{opacity:.35;animation:flow 4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-50}}
+.lock .edge{stroke:#8f887a;stroke-dasharray:3 4}
+.lock{cursor:default}
+.rip{fill:none;stroke:#cfe0f3;stroke-width:1.5;animation:rip 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rip{from{transform:scale(.3);opacity:.7}to{transform:scale(1);opacity:0}}
+.bud,.pe,.sta{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .7s}
+.pe,.sta{transform:scale(.2);opacity:0}
+.wet .pe,.wet .sta{transform:scale(1);opacity:1}
+.wet .bud{transform:scale(.3);opacity:0}
+@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
+  <header>
+    <h1 class="serif">みずみち</h1>
+    <p class="lead">石を回して、泉の水をすべての花へ。<br>正解の道は、ひとつではない。</p>
+  </header>
+  <div class="bw">
+    <svg id="bd" role="group" aria-label="パズルの盤面"></svg>
+  </div>
+  <div class="status">
+    <button class="arrow" id="prev" type="button" aria-label="前のステージ">‹</button>
+    <b id="lv" class="serif">ステージ 1</b><span class="sep">·</span><span>咲いた花 <span id="fc">0 / 0</span></span>
+    <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
+  </div>
+  <p class="nums"><span id="sz">4 × 4</span><span>手数 <span id="mv">0</span></span><span>時間 <span id="tm">0:00</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <div class="win" id="win" hidden aria-live="polite">
+    <span class="wl" id="wt">ステージ 1・満開</span>
+    <b id="rt" class="serif">水は、争わない。</b>
+    <p id="rb"></p>
+    <span class="ws" id="ws"></span>
+    <button id="wn" type="button">次の庭へ</button>
+  </div>
+  <div class="tools">
+    <button id="undo" type="button">元に戻す</button>
+    <button id="hint" type="button">ヒント</button>
+    <button id="reset" type="button">最初から</button>
+    <button id="shuf" type="button">別の配置</button>
+  </div>
+  <details class="how">
+    <summary>遊び方</summary>
+    <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
+    <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
+  </details>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DIRS=[[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+const OPP={1:4,2:8,4:1,8:2};
+const rotm=(m,r)=>{r=((r%4)+4)%4;for(let k=0;k<r;k++)m=((m<<1)|(m>>3))&15;return m};
+const pop=m=>(m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1);
+const sizeOf=L=>Math.min(4+Math.floor((L-1)/2),9);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let seed=1;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const bd=$('bd');
+const REFL=[
+['水は、争わない。','水は石と戦わない。形を変えて、隙間を通っていくだけだ。'],
+['正解は、ひとつではない。','同じ庭に、水の通り道はいくつもある。あなたが見つけた道も、ちゃんと正しい。'],
+['回すのは、石のほうだ。','水の性質は変えられない。変えられるのは、自分の置き方だけだ。'],
+['つながりは、両側から。','片方だけが向いても、水は渡らない。互いが向き合って、はじめて流れる。'],
+['遠回りは、無駄ではない。','まっすぐ届く水路など、ほとんどない。曲がった分だけ、庭は広くなる。'],
+['余白が、庭をつくる。','枯山水は、置かない石で語る。何もない場所があるから、流れが見える。'],
+['眺めることも、一手のうち。','急いで回すほど、迷う。手を止めて見渡すと、道は向こうから現れる。'],
+['戻れることは、強さだ。','一手戻すのは、負けではない。引き返せる人だけが、遠くまで行ける。'],
+['咲くのは、花の都合だ。','水を届けるところまでが、こちらの仕事。咲くかどうかは、委ねるしかない。'],
+['源は、真ん中にある。','探しに出なくても、泉は最初からそこにあった。見失うのは、外ばかり見ているときだ。'],
+['小さな詰まりが、庭を止める。','九十九の石が正しくても、一枚の向きで水は止まる。大事なことは、たいてい小さい。'],
+['満ちたら、次へ。','咲いた庭に長居はしない。執着しないから、また次の庭を愛せる。']
+];
+let P=null,st=null,tiles=[],best={},fx=null,prevWet=null;
+try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
+
+const DEFS=`<defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset="1" stop-color="#cdc7bb"/></linearGradient>
+<pattern id="grain" width="23" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#9e978a" opacity=".45"/><circle cx="14" cy="2" r=".6" fill="#fff" opacity=".7"/><circle cx="18" cy="12" r="1.1" fill="#9e978a" opacity=".35"/><circle cx="8" cy="14" r=".7" fill="#fff" opacity=".6"/><circle cx="21" cy="17" r=".6" fill="#7f796d" opacity=".4"/></pattern>
+<radialGradient id="pg" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fdf6f4"/><stop offset="1" stop-color="#efd2cc"/></radialGradient>
+<radialGradient id="rim"><stop offset=".6" stop-color="#d9d3c7"/><stop offset="1" stop-color="#a8a092"/></radialGradient>
+<radialGradient id="deep" cx=".42" cy=".38"><stop offset="0" stop-color="#4a6894"/><stop offset="1" stop-color="#152238"/></radialGradient>
+<radialGradient id="pk" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbe4df"/><stop offset="1" stop-color="#eab3a9"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff8ec" stop-opacity=".95"/><stop offset=".5" stop-color="#fbe3dc" stop-opacity=".5"/><stop offset="1" stop-color="#fbe3dc" stop-opacity="0"/></radialGradient>
+<circle id="pt" cx="0" cy="-11" r="10.5" fill="url(#pg)" stroke="#d8b3ac" stroke-width=".8"/>
+</defs>`;
+
+function gen(n,sd){
+  seed=(sd%2147483646)+1;
+  for(let k=0;k<6;k++)rnd();
+  let p;
+  for(let tries=0;tries<40;tries++){p=grow1(n);if(p.flowers.length>=Math.ceil(n*n/4.5))break}
+  return p;
+}
+function grow1(n){
+  const N=n*n,base=new Array(N).fill(0),seen=new Array(N).fill(false);
+  const sp=Math.floor(n/2)*n+Math.floor((n-1)/2);
+  const fr=[];
+  const grow=i=>{seen[i]=true;const x=i%n,y=(i/n)|0;for(const[dx,dy,b]of DIRS){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<n&&Y<n&&!seen[Y*n+X])fr.push([i,Y*n+X,b])}};
+  grow(sp);
+  while(fr.length){
+    const k=rnd()<.3?fr.length-1:Math.floor(rnd()*fr.length);
+    const[a,b,bit]=fr.splice(k,1)[0];
+    if(seen[b])continue;
+    base[a]|=bit;base[b]|=OPP[bit];grow(b);
+  }
+  const flowers=[];
+  base.forEach((m,i)=>{if(i!==sp&&pop(m)===1)flowers.push(i)});
+  return{n,base,sp,flowers};
+}
+
+function flow(rot){
+  const n=P.n,wet=new Set([P.sp]),q=[P.sp];
+  while(q.length){
+    const i=q.shift(),m=rotm(P.base[i],rot[i]),x=i%n,y=(i/n)|0;
+    for(const[dx,dy,b]of DIRS){
+      if(!(m&b))continue;
+      const X=x+dx,Y=y+dy;
+      if(X<0||Y<0||X>=n||Y>=n)continue;
+      const j=Y*n+X;
+      if(wet.has(j))continue;
+      if(rotm(P.base[j],rot[j])&OPP[b]){wet.add(j);q.push(j)}
+    }
+  }
+  return wet;
+}
+
+function scramble(){
+  const N=P.n*P.n;let rot;
+  do{rot=Array.from({length:N},()=>Math.floor(rnd()*4))}while(flow(rot).size===N);
+  return rot;
+}
+
+function moss(i){
+  const h=(i*2654435761>>>0)%100;
+  if(h>=30||i===P.sp)return'';
+  const c=[[-1,-1],[1,-1],[1,1],[-1,1]][h%4],cx=c[0]*31,cy=c[1]*31,cols=['#6f7f45','#8a9a58','#a3ae6c','#5f6e3a'];
+  let s='';
+  for(let k=0;k<7;k++){const a=(h*7+k*53)%360*Math.PI/180,r=(k*5+h)%11;s+=`<circle cx="${(cx+Math.cos(a)*r-c[0]*2).toFixed(1)}" cy="${(cy+Math.sin(a)*r-c[1]*2).toFixed(1)}" r="${3+(k*3+h)%5}" fill="${cols[(k+h)%4]}"/>`}
+  return `<g opacity=".92">${s}</g>`;
+}
+
+function tileSVG(i){
+  const n=P.n,x=(i%n)*100+50,y=((i/n)|0)*100+50,m=P.base[i];
+  let g1='',g2='',w='',gl='';
+  for(const[dx,dy,b]of DIRS)if(m&b){
+    const e=`x1="0" y1="0" x2="${dx*50}" y2="${dy*50}"`;
+    g1+=`<line class="g1" ${e}/>`;g2+=`<line class="g2" ${e}/>`;w+=`<line class="w" ${e}/>`;gl+=`<line class="sh" ${e}/>`;gl+=`<line class="gl" x1="${dx*50}" y1="${dy*50}" x2="0" y2="0"/>`;
+  }
+  let deco='';
+  if(i===P.sp)deco=`<circle r="28" fill="url(#rim)"/><circle r="20" fill="url(#deep)"/><circle class="rip" r="19"/><circle cx="-6" cy="-7" r="3" fill="#fff" opacity=".35"/>`;
+  else if(P.flowers.includes(i))deco=`<g class="bud"><circle r="8" fill="none"/><path d="M-5 3 Q0 -9 5 3 Z" fill="#7d8c4e"/><circle cy="-2" r="5.2" fill="#b9605a"/><circle cx="-1.6" cy="-3.6" r="1.6" fill="#e6a49d"/></g><g class="pe"><circle r="23" fill="none"/>${[0,72,144,216,288].map(a=>`<use href="#pt" transform="rotate(${a})"/>`).join('')}</g><g class="sta"><circle r="9" fill="none"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*6.5).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*6.5).toFixed(1)}" r="1.3" fill="#c8992c"/>`).join('')}<circle r="3.2" fill="var(--red)"/></g>`;
+  return `<g class="t" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="#5a4f3a" opacity=".14"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="#a39b8c"/>${g2}<circle r="10.5" fill="#bab3a5"/>${w}<circle class="wc" r="6"/>${gl}</g>${deco}</g>`;
+}
+
+function build(){
+  const n=P.n,M=18,W=n*100+M*2;
+  const sx=(P.sp%n)*100+50,sy=((P.sp/n)|0)*100+50;
+  const maxR=Math.hypot(Math.max(sx,W-sx),Math.max(sy,W-sy))+M;
+  let rings='';
+  for(let r=34;r<maxR;r+=9)rings+=`<circle cx="${sx}" cy="${sy}" r="${r}"/>`;
+  bd.setAttribute('viewBox',`${-M} ${-M} ${W} ${W}`);
+  bd.innerHTML=DEFS+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="#ece6d8"/><g clip-path="url(#cb)" fill="none" stroke="#d9d0bc" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="#d2c9b5" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="fx" pointer-events="none"></g>`;
+  tiles=[...bd.querySelectorAll('.t')];
+  fx=bd.querySelector('#fx');prevWet=null;
+}
+
+const NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function petal(g,s){const p=el('ellipse',{rx:6.5*s,ry:9*s,fill:'url(#pk)',stroke:'#d39a90','stroke-width':.8,class:'fxp'},g);return p}
+function bloomFx(i){
+  if(calm.matches||!fx||!fx.animate&&!Element.prototype.animate)return;
+  const n=P.n,g=el('g',{transform:`translate(${(i%n)*100+50} ${((i/n)|0)*100+50})`},fx);
+  const glow=el('circle',{r:46,fill:'url(#glow)',class:'fxp'},g);
+  glow.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.15)'}],{duration:1300,easing:'ease-out',fill:'forwards'});
+  const ring=el('circle',{r:18,fill:'none',stroke:'#dba397','stroke-width':3,class:'fxp'},g);
+  ring.animate([{transform:'scale(.5)',opacity:.9},{transform:'scale(2.8)',opacity:0}],{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  for(let k=0;k<9;k++){
+    const a=(k/9+Math.random()*.06)*Math.PI*2,d=36+Math.random()*30,p=petal(g,.7+Math.random()*.4);
+    const dx=Math.cos(a)*d,dy=Math.sin(a)*d+12,r=(Math.random()<.5?-1:1)*(160+Math.random()*200);
+    p.animate([{transform:`translate(0px,0px) rotate(${a*57.3}deg) scale(.3)`,opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${a*57.3+r}deg) scale(1)`,opacity:0}],{duration:1100+Math.random()*600,delay:80,easing:'cubic-bezier(.15,.6,.35,1)',fill:'both'});
+  }
+  setTimeout(()=>g.remove(),2000);
+}
+function update(){
+  const wet=flow(st.rot),N=P.n*P.n;
+  tiles.forEach((t,i)=>{
+    t.classList.toggle('wet',wet.has(i));
+    t.classList.toggle('lock',st.locked.includes(i));
+    t.querySelector('.r').style.transform=`rotate(${st.rot[i]*90}deg)`;
+  });
+  if(prevWet)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120)});
+  prevWet=wet;
+  const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
+  $('fc').textContent=`${f} / ${F}`;
+  $('lv').textContent=`ステージ ${st.level}`;
+  $('sz').textContent=`${P.n} × ${P.n}`;
+  $('mv').textContent=st.moves;
+  $('tm').textContent=fmt(st.time);
+  const b=best[st.level];
+  $('bs').textContent=b?b+'手':'—';
+  $('prev').disabled=st.level<=1;
+  $('undo').disabled=!st.hist.length||st.won;
+  $('hint').disabled=st.won;
+  if(!st.won&&wet.size===N){
+    st.won=true;
+    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
+    $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+    $('undo').disabled=true;$('hint').disabled=true;
+  }
+  $('win').hidden=!st.won;
+  if(st.won){
+    const q=REFL[(st.level-1)%REFL.length];
+    $('wt').textContent=`ステージ ${st.level}・満開`;
+    $('rt').textContent=q[0];$('rb').textContent=q[1];
+    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'');
+  }
+  save();
+}
+
+function save(){try{localStorage.setItem('mizumichi-state',JSON.stringify(st))}catch(e){}}
+
+function load(level,variant,saved){
+  P=gen(sizeOf(level),level*7919+variant*104729+13);
+  const N=P.n*P.n;
+  if(saved&&Array.isArray(saved.rot)&&saved.rot.length===N){
+    st={level,variant,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,started:!!saved.moves};
+  }else{
+    const rot=scramble();
+    st={level,variant,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,started:false};
+  }
+  build();update();
+}
+
+function turn(i,d){
+  if(st.won||st.locked.includes(i))return;
+  st.rot[i]+=d;st.hist.push([i,-d]);st.moves++;st.started=true;
+  update();
+}
+
+function hint(){
+  if(st.won)return;
+  const wet=flow(st.rot),n=P.n;
+  const bad=[];
+  for(let i=0;i<n*n;i++)if(!st.locked.includes(i)&&rotm(P.base[i],st.rot[i])!==P.base[i])bad.push(i);
+  if(!bad.length)return;
+  const near=bad.filter(i=>{const x=i%n,y=(i/n)|0;return DIRS.some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&Y>=0&&X<n&&Y<n&&wet.has(Y*n+X)})});
+  const pool=near.length?near:bad,i=pool[Math.floor(Math.random()*pool.length)];
+  let k=1;while(k<4&&rotm(P.base[i],st.rot[i]+k)!==P.base[i])k++;
+  st.rot[i]+=k;st.locked.push(i);st.hints++;st.started=true;
+  st.hist=st.hist.filter(h=>h[0]!==i);
+  update();
+}
+
+bd.addEventListener('click',e=>{const t=e.target.closest('.t');if(t)turn(+t.dataset.i,e.shiftKey?-1:1)});
+bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.t');if(t){e.preventDefault();turn(+t.dataset.i,-1)}});
+bd.addEventListener('keydown',e=>{
+  const t=e.target.closest('.t');if(!t)return;
+  const i=+t.dataset.i,n=P.n,x=i%n,y=(i/n)|0;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(i,e.shiftKey?-1:1);return}
+  const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(mv){e.preventDefault();const X=Math.max(0,Math.min(n-1,x+mv[0])),Y=Math.max(0,Math.min(n-1,y+mv[1]));tiles[Y*n+X].focus()}
+});
+$('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()};
+$('hint').onclick=hint;
+$('reset').onclick=()=>{st.rot=st.init.slice();st.moves=0;st.time=0;st.hints=0;st.locked=[];st.hist=[];st.won=false;st.started=false;update()};
+$('shuf').onclick=()=>load(st.level,st.variant+1);
+$('prev').onclick=()=>{if(st.level>1)load(st.level-1,0)};
+$('next').onclick=()=>load(st.level+1,0);
+$('wn').onclick=()=>load(st.level+1,0);
+setInterval(()=>{if(st&&st.started&&!st.won&&!document.hidden){st.time++;$('tm').textContent=fmt(st.time)}},1000);
+setInterval(save,5000);
+
+const start=data=>{
+  let d=data&&data.level?data:null;
+  if(!d){try{d=JSON.parse(localStorage.getItem('mizumichi-state')||'null')}catch(e){d=null}}
+  if(d&&d.level>0)load(d.level,d.variant|0,d);else load(1,0);
+};
+start({});
+}
+</script>
+</body>
+</html>
