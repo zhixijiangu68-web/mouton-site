@@ -47,6 +47,8 @@ header{text-align:center;margin-bottom:clamp(36px,6vh,56px)}
 h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
 .lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
 .bw{width:min(100%,max(300px,calc(100svh - 200px)));margin:0 auto}
+/* 2026-12-10 オーナー「パソコンの画面のみずみちが小さくて、操作しづらい」：広い画面では、庭だけ本文の幅（640px）からはみ出して、画面の高さいっぱい（最大 880px）まで大きくする */
+@media(min-width:700px){.bw{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 48px),max(300px,calc(100svh - 120px)),880px)}}
 .bw svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:3px}
 .fxp{transform-box:fill-box;transform-origin:center}
 .status{margin:28px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.06em}
