@@ -62,6 +62,10 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .win{margin:48px auto 0;max-width:30em;text-align:center}
 .win[hidden]{display:none}
+.win.rise{animation:rise 1.4s cubic-bezier(.2,.6,.3,1) 1.6s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.done .wet .gl{opacity:.75;transition:opacity 1.2s}
+.done .wet .sh{stroke:#6f8cbd;transition:stroke 1.2s}
 .win .wl{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
 .win b{display:block;margin:14px 0 0;font-size:clamp(22px,3vw,26px);line-height:1.6;letter-spacing:.12em}
 .win p{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
@@ -95,7 +99,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
-@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}}
+@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}.win.rise{animation:none}}
 </style>
 </head>
 <body>
@@ -174,6 +178,7 @@ const DEFS=`<defs>
 <radialGradient id="pk" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbe4df"/><stop offset="1" stop-color="#eab3a9"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff8ec" stop-opacity=".95"/><stop offset=".5" stop-color="#fbe3dc" stop-opacity=".5"/><stop offset="1" stop-color="#fbe3dc" stop-opacity="0"/></radialGradient>
 <circle id="pt" cx="0" cy="-11" r="10.5" fill="url(#pg)" stroke="#d8b3ac" stroke-width=".8"/>
+<radialGradient id="wash"><stop offset=".6" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".93" stop-color="#fffaf0" stop-opacity=".6"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
 </defs>`;
 
 function gen(n,sd){
@@ -254,6 +259,7 @@ function build(){
   bd.innerHTML=DEFS+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="#ece6d8"/><g clip-path="url(#cb)" fill="none" stroke="#d9d0bc" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="#d2c9b5" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
   fx=bd.querySelector('#fx');prevWet=null;
+  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done');$('win').classList.remove('rise');
 }
 
 const NS='http://www.w3.org/2000/svg';
@@ -274,6 +280,37 @@ function bloomFx(i){
   }
   setTimeout(()=>g.remove(),2000);
 }
+/* 揃えたとき（2026-12-10 オーナー「揃えたときにエフェクトが欲しい」）。
+   泉から光の輪が庭に広がり、輪が通った順に花が光る。水がひときわ明るくなり、花びらが数枚、ゆっくり流れる。
+   派手にはしない（大人版「ほぼ動かない」）。動きを減らす設定では出さない。 */
+function finishFx(){
+  bd.classList.add('done');
+  if(calm.matches||!fx||!Element.prototype.animate)return;
+  const n=P.n,sx=P.sx,sy=P.sy,R=P.maxR,DUR=2400;
+  const wash=el('circle',{cx:sx,cy:sy,r:R,fill:'url(#wash)',class:'fxp'},fx);
+  wash.animate([{transform:'scale(.06)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:DUR,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
+  for(const[d,w]of[[0,2.2],[380,1.2]]){
+    const ring=el('circle',{cx:sx,cy:sy,r:R,fill:'none',stroke:'#fffdf8','stroke-width':w,class:'fxp'},fx);
+    ring.animate([{transform:'scale(.06)',opacity:.95},{transform:'scale(1)',opacity:0}],{duration:DUR,delay:d,easing:'cubic-bezier(.25,.6,.35,1)',fill:'both'});
+  }
+  P.flowers.forEach(i=>{
+    const x=(i%n)*100+50,y=((i/n)|0)*100+50,t=Math.hypot(x-sx,y-sy)/R*DUR*.85;
+    setTimeout(()=>{
+      const g=el('g',{transform:`translate(${x} ${y})`},fx);
+      el('circle',{r:44,fill:'url(#glow)',class:'fxp'},g).animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.2)'}],{duration:1800,easing:'ease-out',fill:'forwards'});
+      el('circle',{r:16,fill:'none',stroke:'#e2b3a9','stroke-width':1.5,class:'fxp'},g).animate([{transform:'scale(.8)',opacity:.8},{transform:'scale(2.6)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      setTimeout(()=>g.remove(),2000);
+    },t);
+  });
+  const W=n*100,count=Math.min(6+n*2,22);
+  for(let k=0;k<count;k++){
+    const g=el('g',{transform:`translate(${-40+Math.random()*W*.7} ${-30+Math.random()*W*.5})`},fx),p=petal(g,.7+Math.random()*.5);
+    const dx=W*(.35+Math.random()*.45),dy=W*(.3+Math.random()*.5),r=200+Math.random()*360,t=6500+Math.random()*3500,dl=900+Math.random()*2600;
+    p.animate([{transform:'translate(0px,0px) rotate(0deg)',opacity:0},{opacity:.85,offset:.12},{opacity:.85,offset:.7},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}],{duration:t,delay:dl,easing:'cubic-bezier(.35,.15,.6,.95)',fill:'both'});
+    setTimeout(()=>g.remove(),t+dl+200);
+  }
+}
+
 function update(){
   const wet=flow(st.rot),N=P.n*P.n;
   tiles.forEach((t,i)=>{
@@ -299,6 +336,7 @@ function update(){
     if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
     $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
     $('undo').disabled=true;$('hint').disabled=true;
+    if(prevWet&&st.started){setTimeout(finishFx,250);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2800)}
   }
   $('win').hidden=!st.won;
   if(st.won){
