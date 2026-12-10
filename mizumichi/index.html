@@ -93,9 +93,10 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .win .alt{border-bottom-color:var(--rule);color:var(--soft)}
 .stamp{margin:26px 0 0}
 .stamp[hidden]{display:none}
-.stamp .seal{width:112px;height:auto;filter:drop-shadow(0 8px 18px #0007)}
-.stamp.rise-seal .seal{animation:press .9s cubic-bezier(.2,1.4,.4,1) 1.9s both}
-@keyframes press{from{transform:scale(1.6) rotate(-8deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.stamp .seal{width:104px;height:auto}
+.stamp-date{display:block;margin:6px 0 0;font-family:"Noto Serif JP",serif;font-size:13px;color:var(--soft);letter-spacing:.14em}
+.stamp.rise-seal .seal{animation:press .7s ease-out 2s both}
+@keyframes press{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
 .stamp-note{margin:12px 0 0;font-size:14px;color:var(--soft);letter-spacing:.06em}
 .stamp-act{margin:4px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;font-size:14px;letter-spacing:.1em}
 .stamp-act a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;border-bottom:1px solid var(--ink);text-decoration:none}
@@ -576,9 +577,9 @@ function update(){
     const wi=st.word!=null?st.word:0,q=MOON?MOON.WORDS[wi]:{t:'月の下でも、水は流れる。',b:''};
     $('wt').textContent='秘密の庭・満開';$('rt').textContent=q.t;$('rb').textContent=q.b;
     if(MOON){
-      $('stamp').hidden=false;$('sealbox').innerHTML=MOON.sealSVG(wi,st.stampDate||MOON.today());
+      $('stamp').hidden=false;$('sealbox').innerHTML=MOON.sealSVG(wi,st.stampDate||MOON.today())+'<span class="stamp-date"></span>';$('sealbox').querySelector('.stamp-date').textContent=MOON.kanjiDate(st.stampDate||MOON.today());
       const all=MOON.WORDS.length,c=st.stampCount||MOON.count();
-      $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all?`月の帖に、最後の印を押した。帖が、満ちた。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
+      $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all&&st.stampNew?`最後の印を押した。帖が、満ちた。月の帖を、開いてみてほしい。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
     }
     $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
     $('wn').textContent='表の庭へ戻る';

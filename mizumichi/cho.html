@@ -37,8 +37,8 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .slot{text-align:center}
 .slot button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:12px}
 .slot button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.slot .seal{display:block;width:100%;max-width:120px;height:auto;margin:0 auto;filter:drop-shadow(0 6px 14px #0008)}
-.empty{display:grid;place-items:center;width:100%;max-width:120px;aspect-ratio:1;margin:0 auto;border:1px dashed #3a4156;border-radius:14px;color:#4d5570;font-family:"Noto Serif JP",serif;font-size:22px}
+.slot .seal{display:block;width:100%;max-width:120px;height:auto;margin:0 auto}
+.empty{display:grid;place-items:center;width:80%;max-width:96px;aspect-ratio:1;margin:10% auto;border:1px solid #2c3243;border-radius:2px;color:#4d5570;font-family:"Noto Serif JP",serif;font-size:22px}
 .slot small{display:block;margin-top:8px;font-size:13px;color:var(--soft);letter-spacing:.06em}
 .read{margin:44px auto 0;max-width:30em;text-align:center;border-top:1px solid var(--rule);padding-top:32px}
 .read[hidden]{display:none}
@@ -50,6 +50,14 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .back{margin:56px 0 0;text-align:center;font-size:14px;letter-spacing:.1em}
 .back a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);text-decoration:none}
 .none{text-align:center;color:var(--soft);font-size:14px;line-height:2.1}
+.hint{margin:14px 0 0;color:var(--soft);font-size:13px;letter-spacing:.1em}
+.hint[hidden],.reveal[hidden]{display:none}
+.reveal{margin:0 auto 56px;text-align:center;padding:40px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rv-h{margin:0;font-size:13px;font-weight:400;letter-spacing:.24em;color:var(--soft)}
+.rv-text{display:inline-block;margin:28px 0 0;writing-mode:vertical-rl;font-size:clamp(26px,5vw,34px);line-height:2.2;letter-spacing:.32em;color:#f4ead0;text-align:start}
+.rv-read{margin:24px 0 0;font-family:"Noto Serif JP",serif;font-size:16px;line-height:2.1;letter-spacing:.08em}
+.rv-from{margin:6px 0 0;font-size:13px;color:var(--soft);letter-spacing:.12em}
+.rv-note{margin:24px auto 0;max-width:26em;font-size:14px;line-height:2.1;color:var(--soft);text-wrap:balance}
 </style>
 </head>
 <body>
@@ -60,10 +68,18 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 <main>
   <header>
     <h1 class="serif">月の帖</h1>
-    <p class="lead">秘密の庭を満開にした夜ごとに、印を一つ。<br>言葉は、十二。</p>
+    <p class="lead">秘密の庭を満開にした夜ごとに、印を一つ。<br>言葉は、十二。一年に昇る、満月の数ほど。</p>
     <p class="count" id="count"></p>
     <p class="full" id="full" hidden>帖が、満ちた。</p>
+    <p class="hint" id="hint" hidden>十二の字は、順に並べると、ひとつの言葉になるらしい。</p>
   </header>
+  <section class="reveal" id="reveal" hidden aria-labelledby="rv-h">
+    <h2 class="rv-h" id="rv-h">十二の字が、言っていたこと</h2>
+    <p class="rv-text serif" id="rvt"></p>
+    <p class="rv-read" id="rvr"></p>
+    <p class="rv-from" id="rvf"></p>
+    <p class="rv-note">みずみちの最初の庭で届いた言葉、「水は、争わない。」は、ここから来ていた。</p>
+  </section>
   <ul class="grid" id="grid"></ul>
   <section class="read" id="read" hidden aria-live="polite">
     <div id="rseal"></div>
@@ -81,6 +97,12 @@ const M=window.MZ_MOON,$=id=>document.getElementById(id);
 const got=M.read(),n=M.count();
 $('count').textContent=`${n} / ${M.WORDS.length}`;
 $('full').hidden=n<M.WORDS.length;
+$('hint').hidden=!(n>=6&&n<M.WORDS.length);
+if(n>=M.WORDS.length){
+  const [a,b]=M.SOURCE.text.split('。').filter(Boolean);
+  $('rvt').replaceChildren(document.createTextNode(a+'。'),document.createElement('br'),document.createTextNode(b+'。'));
+  $('rvr').textContent=M.SOURCE.read;$('rvf').textContent=M.SOURCE.from;$('reveal').hidden=false;
+}
 let cur=-1;
 const grid=$('grid');
 M.WORDS.forEach((w,i)=>{
@@ -101,7 +123,7 @@ if(!n){const p=document.createElement('p');p.className='none';p.textContent='ま
 function open(i){
   cur=i;const w=M.WORDS[i],g=got[i];
   $('rseal').innerHTML=M.sealSVG(i,g.d);$('rt').textContent=w.t;$('rb').textContent=w.b;
-  $('rw').textContent=`はじめて押した夜 ${g.d}`+(g.n>1?`・この印は ${g.n} 回`:'');
+  $('rw').textContent=`はじめて押した夜 ${M.kanjiDate(g.d)}`+(g.n>1?`・この印は ${g.n} 回`:'');
   $('read').hidden=false;$('read').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
 $('save').addEventListener('click',()=>{if(cur>=0)M.savePNG(cur,got[cur].d)});
