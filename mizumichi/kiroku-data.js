@@ -81,5 +81,35 @@ window.MZ_REC = (() => {
     };
   }
   function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* なし */ } }
-  return { add, moonTry, moonFail, summary, read, clear };
+
+  // 全国ランキング（ranking-worker）。送り先（rank-config.js）が空なら使わない
+  const endpoint = () => String(window.MZ_RANK_ENDPOINT || '').replace(/\/$/, '');
+  // この端末の番号（でたらめな文字列。名前や生年月日とは結びつかない）
+  function playerId() {
+    try {
+      let id = localStorage.getItem('mizumichi-player');
+      if (!id || !/^[a-z0-9-]{8,40}$/.test(id)) {
+        const b = new Uint8Array(12); crypto.getRandomValues(b);
+        id = 'p-' + [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('mizumichi-player', id);
+      }
+      return id;
+    } catch (e) { return ''; }
+  }
+  const nameGet = () => { try { return localStorage.getItem('mizumichi-name') || ''; } catch (e) { return ''; } };
+  const nameSet = v => { try { localStorage.setItem('mizumichi-name', v); } catch (e) { /* なし */ } };
+  async function send(payload) {
+    const url = endpoint(); if (!url) throw new Error('off');
+    const r = await fetch(url + '/scores', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ player: playerId() }, payload)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(j.error || String(r.status)), { code: j.error || r.status });
+    return j;
+  }
+  async function top(board, by) {
+    const url = endpoint(); if (!url) throw new Error('off');
+    const r = await fetch(`${url}/scores?board=${encodeURIComponent(board)}&by=${by === 'time' ? 'time' : 'moves'}`);
+    if (!r.ok) throw new Error(String(r.status));
+    return (await r.json()).top || [];
+  }
+  return { add, moonTry, moonFail, summary, read, clear, online: () => Boolean(endpoint()), send, top, nameGet, nameSet };
 })();
