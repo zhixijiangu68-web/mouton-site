@@ -27,54 +27,55 @@
 <style>
 /* みずみち（2026-12-10、オーナーが別の会話で作ったゲーム。棚は shelf-play.html）
    上から見た枯山水：砂紋の上の石、溝を通る水、咲く梅。
-   色は紙・墨・砂と石の灰・水の藍・苔・朱の花芯。藍は水にだけ使い、ボタンやラベルは墨（大人版の決まり）。 */
+   2026-12-10 オーナー「右の縦文字が読みづらい」「大人っぽい構造に変更してください」：
+   縦書きをやめ、一列に。庭を主役にして、まわりは小さな文字と余白だけ。枠のボタン・進み具合の棒・数字の箱・花びらの雨を外し、
+   遊び方は畳んで置く（docs/adult-site-20261206.md「全部を見せない」）。藍は水、朱は花芯の絵にだけ使う。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--water:#2a4166;--red:#b0413e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
 .serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
-.wrap{display:grid;grid-template-columns:auto minmax(0,620px) 272px;justify-content:center;align-items:start;gap:24px clamp(24px,3.5vw,52px);padding:clamp(20px,3vw,44px) max(4vw,16px)}
-header{writing-mode:vertical-rl;display:flex;gap:14px;padding-top:6px}
-h1{margin:0;font-size:44px;line-height:1.1;letter-spacing:.38em}
-header p{margin:0;color:var(--soft);font-size:14px;letter-spacing:.28em;line-height:1.6}
-.bw{width:min(100%,max(320px,calc(100svh - 90px)))}
-.bw svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:5px;box-shadow:0 12px 28px #5a4f3a24}
+a{color:inherit}
+.top{max-width:640px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(36px,6vh,56px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+.bw{width:min(100%,max(300px,calc(100svh - 200px)));margin:0 auto}
+.bw svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:3px}
 .fxp{transform-box:fill-box;transform-origin:center}
-aside{display:grid;gap:22px;align-content:start}
-.stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;padding-bottom:18px;border-bottom:1px solid var(--rule)}
-.stage b{display:block;font-size:22px;line-height:1.3;letter-spacing:.08em}
-.stage span{color:var(--soft);font-size:13px;letter-spacing:.04em}
-.meter .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft);margin-bottom:8px}
-.meter .mh b{color:var(--ink);font-size:18px}
-.bar{height:2px;background:var(--rule)}
-.bar i{display:block;height:100%;width:0;background:var(--water);transition:width .6s}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.stats div{padding:10px 0 8px}
-.stats div+div{border-left:1px solid var(--rule);padding-left:14px}
-.stats dt{font-size:13px;color:var(--soft)}
-.stats dd{margin:0;font-size:24px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
-.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-button{font:inherit;font-size:15px;letter-spacing:.04em;min-height:44px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;padding:8px 12px;transition:background .2s,color .2s}
-button:hover{background:var(--ink);color:var(--bg)}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-button:disabled{opacity:.35;cursor:default;background:transparent;color:var(--ink)}
-.stage button{border:0;font-size:22px;padding:0}
-.stage button:hover{background:#efebe3;color:var(--ink)}
-.back{font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
-.back:hover{color:var(--ink);border-color:var(--ink)}
-.how{margin:0;font-size:13px;line-height:1.8;color:var(--soft)}
-.win{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.status{margin:28px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.06em}
+.status b{color:var(--ink);font-weight:500;font-size:15px;letter-spacing:.12em}
+.status .sep{opacity:.5}
+.arrow{border:0;background:none;color:var(--soft);font:inherit;font-size:18px;min-width:44px;min-height:44px;cursor:pointer;padding:0}
+.arrow:hover{color:var(--ink)}
+.arrow:disabled{opacity:.25;cursor:default}
+.nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.nums span+span::before{content:"　·　";opacity:.5}
+.tools{margin:22px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
+.tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.tools button:hover{text-decoration-color:var(--ink)}
+.tools button:disabled{color:var(--soft);opacity:.45;cursor:default;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.win{margin:48px auto 0;max-width:30em;text-align:center}
 .win[hidden]{display:none}
-.win .wl{font-size:13px;letter-spacing:.12em;color:var(--soft)}
-.win b{font-size:24px;line-height:1.4;letter-spacing:.06em}
-.win p{margin:0;font-size:15px;line-height:1.9}
-.win span{font-size:13px;color:var(--soft)}
-.win button{background:var(--ink);color:var(--bg)}
-.win button:hover{background:#3e3c38;border-color:#3e3c38}
+.win .wl{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.win b{display:block;margin:14px 0 0;font-size:clamp(22px,3vw,26px);line-height:1.6;letter-spacing:.12em}
+.win p{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.win .ws{display:block;margin:16px 0 0;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.win button{margin:20px 0 0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.how{margin:56px auto 0;max-width:30em;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;line-height:2;color:var(--soft)}
+.how summary{cursor:pointer;list-style:none;text-align:center;letter-spacing:.2em;min-height:44px;display:flex;align-items:center;justify-content:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary:hover{color:var(--ink)}
+.how p{margin:8px 0 0}
 .t{cursor:pointer;outline:none}
 .t:focus-visible .edge{stroke:var(--ink);stroke-width:3}
 .edge{fill:none;stroke:#ffffff90;stroke-width:1.5}
-.r{transition:transform .28s cubic-bezier(.3,1.25,.6,1);transform-box:fill-box;transform-origin:center}
+.r{transition:transform .28s cubic-bezier(.3,1.1,.6,1);transform-box:fill-box;transform-origin:center}
 .g1{stroke:#a39b8c;stroke-width:26}
 .g2{stroke:#bab3a5;stroke-width:21}
 .w{stroke:#cbc4b6;stroke-width:12;transition:stroke .6s}
@@ -84,62 +85,57 @@ button:disabled{opacity:.35;cursor:default;background:transparent;color:var(--in
 .wet .w{stroke:var(--water)}
 .wet .wc{fill:var(--water)}
 .wet .sh{opacity:.9}
-.wet .gl{opacity:.4;animation:flow 2.6s linear infinite}
+.wet .gl{opacity:.35;animation:flow 4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-50}}
 .lock .edge{stroke:#8f887a;stroke-dasharray:3 4}
 .lock{cursor:default}
-.rip{fill:none;stroke:#cfe0f3;stroke-width:1.5;animation:rip 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes rip{from{transform:scale(.3);opacity:.9}to{transform:scale(1);opacity:0}}
-.bud,.pe,.sta{transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.rip{fill:none;stroke:#cfe0f3;stroke-width:1.5;animation:rip 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rip{from{transform:scale(.3);opacity:.7}to{transform:scale(1);opacity:0}}
+.bud,.pe,.sta{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .7s}
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
-@media(max-width:1080px){.wrap{grid-template-columns:minmax(0,620px) 272px}header{grid-column:1/-1;writing-mode:horizontal-tb;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding:0 0 14px;border-bottom:1px solid var(--rule)}h1{font-size:clamp(30px,4vw,38px);letter-spacing:.16em}header p{letter-spacing:.08em}.bw{width:min(100%,max(320px,calc(100svh - 150px)))}}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,620px)}.bw{width:100%}aside{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}}
-@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud,.bar i{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}}
+@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
   <header>
     <h1 class="serif">みずみち</h1>
-    <p>石を回して、泉の水をすべての花へ。正解の道は、ひとつではない。</p>
+    <p class="lead">石を回して、泉の水をすべての花へ。<br>正解の道は、ひとつではない。</p>
   </header>
   <div class="bw">
     <svg id="bd" role="group" aria-label="パズルの盤面"></svg>
   </div>
-  <aside>
-    <div class="win" id="win" hidden>
-      <span class="wl" id="wt">ステージ 1・満開</span>
-      <b id="rt" class="serif">水は、争わない。</b>
-      <p id="rb"></p>
-      <span id="ws"></span>
-      <button id="wn" type="button">次の庭へ</button>
-    </div>
-    <div class="stage">
-      <button id="prev" type="button" aria-label="前のステージ">‹</button>
-      <div><b id="lv" class="serif">ステージ 1</b><span id="sz">4 × 4</span></div>
-      <button id="next" type="button" aria-label="次のステージ">›</button>
-    </div>
-    <div class="meter">
-      <div class="mh"><span>咲いた花</span><b id="fc" class="serif">0 / 0</b></div>
-      <div class="bar"><i id="fb"></i></div>
-    </div>
-    <dl class="stats">
-      <div><dt>手数</dt><dd id="mv" class="serif">0</dd></div>
-      <div><dt>時間</dt><dd id="tm" class="serif">0:00</dd></div>
-      <div><dt>ベスト</dt><dd id="bs" class="serif">—</dd></div>
-    </dl>
-    <div class="btns">
-      <button id="undo" type="button">元に戻す</button>
-      <button id="hint" type="button">ヒント</button>
-      <button id="reset" type="button">最初から</button>
-      <button id="shuf" type="button">別の配置</button>
-    </div>
-    <p class="how">石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。ヒントは1枚を正しい向きにして固定します。</p>
-    <p class="how"><a class="back" href="../shelf-play.html">← あそびの棚へ戻る</a></p>
-  </aside>
-</div>
+  <div class="status">
+    <button class="arrow" id="prev" type="button" aria-label="前のステージ">‹</button>
+    <b id="lv" class="serif">ステージ 1</b><span class="sep">·</span><span>咲いた花 <span id="fc">0 / 0</span></span>
+    <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
+  </div>
+  <p class="nums"><span id="sz">4 × 4</span><span>手数 <span id="mv">0</span></span><span>時間 <span id="tm">0:00</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <div class="win" id="win" hidden aria-live="polite">
+    <span class="wl" id="wt">ステージ 1・満開</span>
+    <b id="rt" class="serif">水は、争わない。</b>
+    <p id="rb"></p>
+    <span class="ws" id="ws"></span>
+    <button id="wn" type="button">次の庭へ</button>
+  </div>
+  <div class="tools">
+    <button id="undo" type="button">元に戻す</button>
+    <button id="hint" type="button">ヒント</button>
+    <button id="reset" type="button">最初から</button>
+    <button id="shuf" type="button">別の配置</button>
+  </div>
+  <details class="how">
+    <summary>遊び方</summary>
+    <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
+    <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
+  </details>
+</main>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -278,17 +274,6 @@ function bloomFx(i){
   }
   setTimeout(()=>g.remove(),2000);
 }
-function shower(){
-  if(calm.matches||!fx)return;
-  const W=P.n*100;
-  for(let k=0;k<Math.min(24+P.n*4,60);k++){
-    const g=el('g',{transform:`translate(${(Math.random()*1.2-.1)*W} ${-20+Math.random()*W*.35})`},fx),p=petal(g,.8+Math.random()*.6);
-    const dx=-30+Math.random()*140,dy=W*.45+Math.random()*W*.6,r=Math.random()*900-450,t=3400+Math.random()*2400;
-    p.animate([{transform:'translate(0px,0px) rotate(0deg)',opacity:0},{transform:`translate(${dx*.15}px,${dy*.15}px) rotate(${r*.15}deg)`,opacity:.95,offset:.15},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}],{duration:t,delay:Math.random()*1600,easing:'cubic-bezier(.3,.1,.6,1)',fill:'both'});
-    setTimeout(()=>g.remove(),t+1800);
-  }
-}
-
 function update(){
   const wet=flow(st.rot),N=P.n*P.n;
   tiles.forEach((t,i)=>{
@@ -300,9 +285,8 @@ function update(){
   prevWet=wet;
   const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
   $('fc').textContent=`${f} / ${F}`;
-  $('fb').style.width=(F?f/F*100:0)+'%';
   $('lv').textContent=`ステージ ${st.level}`;
-  $('sz').textContent=`${P.n} × ${P.n}・花 ${F}輪`;
+  $('sz').textContent=`${P.n} × ${P.n}`;
   $('mv').textContent=st.moves;
   $('tm').textContent=fmt(st.time);
   const b=best[st.level];
@@ -315,7 +299,6 @@ function update(){
     if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
     $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
     $('undo').disabled=true;$('hint').disabled=true;
-    if(prevWet&&st.started)setTimeout(shower,500);
   }
   $('win').hidden=!st.won;
   if(st.won){

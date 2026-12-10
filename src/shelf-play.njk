@@ -5,7 +5,8 @@ title: "あそび — ムートン"
 description: "少しだけ、現実から逃げるための棚。どのゲームにも、ひとつだけ問いを置いてある。"
 ---
 {#- 2026-12-10 オーナーが別の会話で作った「あそび」の棚と、ゲーム「みずみち」（mizumichi/index.html、静的なページ）を足した。
-    色はサイトの変数に合わせた（暗い表示でも読めるように。大人版の決まりで、藍・朱をラベルやリンクに使わない）。 #}
+    色はサイトの変数に合わせた（暗い表示でも読めるように。大人版の決まりで、藍・朱をラベルやリンクに使わない）。
+    2026-12-10 オーナー「大人っぽい構造に変更してください」：絵の影と浮き上がり、点線の「準備中」の箱を外した（言葉は残す）。 #}
 <section class="rn-wrap rn-home">
   <h1 class="rn-page-title">あそび</h1>
   <p class="rn-lead">現実から、少しだけ逃げる。</p>
@@ -19,9 +20,8 @@ description: "少しだけ、現実から逃げるための棚。どのゲーム
 .mt-asobi h2{margin:0;font-size:clamp(28px,4vw,36px);line-height:1.4;letter-spacing:.08em}
 .mt-asobi .intro{margin:20px 0 0;font-size:16px;line-height:2.1;max-width:34em}
 .mt-asobi .intro p{margin:0 0 1em}
-.mt-asobi .game,.mt-asobi .soon{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:36px 0;border-bottom:1px solid var(--line)}
-.mt-asobi .thumb{display:block;border-radius:4px;overflow:hidden;box-shadow:0 10px 24px #5a4f3a24;transition:transform .3s}
-.mt-asobi .thumb:hover{transform:translateY(-3px)}
+.mt-asobi .game{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:36px 0;border-bottom:1px solid var(--line)}
+.mt-asobi .thumb{display:block;border-radius:2px;overflow:hidden}
 .mt-asobi .thumb svg{display:block;width:100%;height:auto}
 .mt-asobi .q{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--text3)}
 .mt-asobi h3{margin:0 0 4px;font-size:clamp(26px,3.4vw,32px);line-height:1.3;letter-spacing:.14em}
@@ -31,13 +31,11 @@ description: "少しだけ、現実から逃げるための棚。どのゲーム
 .mt-asobi .play{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 24px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.12em;transition:background .2s,color .2s}
 .mt-asobi .play:hover{background:var(--ink);color:var(--paper)}
 .mt-asobi .play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.mt-asobi .soon{color:var(--text3)}
-.mt-asobi .soon .box{aspect-ratio:2/1;border:1px dashed var(--line);border-radius:4px;display:grid;place-items:center;font-size:14px;letter-spacing:.3em}
+.mt-asobi .soon{padding:36px 0;border-bottom:1px solid var(--line);color:var(--text3)}
 .mt-asobi .soon p{margin:0;font-size:15px;line-height:1.9}
 .mt-asobi .soon b{display:block;margin-bottom:6px;font-size:20px;color:var(--ink);letter-spacing:.08em}
 .mt-asobi .close{margin:28px 0 0;font-size:14px;color:var(--text3);line-height:2}
-@media(max-width:600px){.mt-asobi .game,.mt-asobi .soon{grid-template-columns:minmax(0,1fr)}.mt-asobi .thumb,.mt-asobi .soon .box{max-width:320px}.mt-asobi .soon .box{aspect-ratio:3/1}}
-@media(prefers-reduced-motion:reduce){.mt-asobi .thumb{transition:none}.mt-asobi .thumb:hover{transform:none}}
+@media(max-width:600px){.mt-asobi .game{grid-template-columns:minmax(0,1fr)}.mt-asobi .thumb{max-width:320px}}
 </style>
 
 <div class="head">
@@ -90,7 +88,6 @@ description: "少しだけ、現実から逃げるための棚。どのゲーム
 </article>
 
 <div class="soon">
-  <div class="box serif">準備中</div>
   <p><b class="serif">次のあそびを、育てています。</b>問いがひとつ決まったら、ここに並べます。</p>
 </div>
 
