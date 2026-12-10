@@ -46,6 +46,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter('isoDate', d => ymd(new Date(d)).join('-'));
   eleventyConfig.addFilter('dotDate', d => ymd(new Date(d)).join('.'));
+  eleventyConfig.addFilter('ym', d => ymd(new Date(d)).slice(0, 2).join('-'));
   eleventyConfig.addFilter('jaDate', d => { const [y, m, day] = ymd(new Date(d)); return `${y}年${Number(m)}月${Number(day)}日`; });
 
   // 2026-10-21 作り直し：記事の判定表。front matter の claims（claim・verdict・certainty・basis・refs）から作る。
@@ -436,6 +437,29 @@ export default function (eleventyConfig) {
   });
 
   const newestFirst = (a, b) => b.date - a.date || (a.data.journal?.order ?? 999) - (b.data.journal?.order ?? 999);
+  // すべての記事のページ（journal.html）の検索用の索引（search.json）。2026-12-10 オーナー「すべての記事のページでは細かく過去の記事を検索できるようにしたい」。
+  // 本文は元のファイルから、front matter・テンプレートの記法・HTML のタグを外した文字だけを入れる。外のサービスは使わない。
+  const plainText = inputPath => {
+    let t = readFileSync(inputPath, 'utf8').replace(/^---[\s\S]*?\n---\n/, '');
+    t = t.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/\{#[\s\S]*?#\}/g, ' ').replace(/\{%[\s\S]*?%\}/g, ' ').replace(/\{\{[\s\S]*?\}\}/g, ' ');
+    t = t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    return t.replace(/\s+/g, ' ').trim();
+  };
+  eleventyConfig.addFilter('searchIndex', items => JSON.stringify(items.filter(a => !a.data.draft).map(a => {
+    const d = a.data, cur = currentArticles.includes(a.page.fileSlug);
+    const shelf = d.pillar || (d.journal && d.journal.category) || d.category || '';
+    const claims = Array.isArray(d.claims) ? d.claims.map(c => [c.claim, c.basis].filter(Boolean).join(' ')).join(' ') : '';
+    return {
+      h: a.page.fileSlug + '.html',
+      t: d.headline || String(d.title || '').replace(/ — ムートン$/, ''),
+      d: ymd(new Date(a.date)).join('.'),
+      c: shelf,
+      a: cur ? 0 : 1,
+      s: [d.subtitle, d.description || d.excerpt].filter(Boolean).join(' '),
+      x: [claims, plainText(a.inputPath)].filter(Boolean).join(' '),
+    };
+  })));
+
   eleventyConfig.addCollection('articles', api => api.getFilteredByGlob('src/articles/*.html').sort(newestFirst));
   // いまの中心に置く記事と、アーカイブに移した記事（src/_data/currentArticles.js）。
   const isCurrent = a => currentArticles.includes(a.page.fileSlug);

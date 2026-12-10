@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add('js')</script>
-<title>記事 — ムートン</title>
-<meta name="description" content="ムートンの記事の一覧。食・身体・お金・生き方で「よく言われていること」を、研究や公的な資料まで遡って確かめ、判定と出典をつけて書いている。">
+<title>すべての記事 — ムートン</title>
+<meta name="description" content="ムートンの記事をすべて、言葉・棚・時期で探せるページ。今の記事に加えて、これまでの記事（アーカイブ）も本文まで探せる。">
 <link rel="canonical" href="https://moutonarchive.com/journal.html">
-<meta property="og:title" content="記事 — ムートン">
-<meta property="og:description" content="ムートンの記事の一覧。食・身体・お金・生き方で「よく言われていること」を、研究や公的な資料まで遡って確かめ、判定と出典をつけて書いている。">
+<meta property="og:title" content="すべての記事 — ムートン">
+<meta property="og:description" content="ムートンの記事をすべて、言葉・棚・時期で探せるページ。今の記事に加えて、これまでの記事（アーカイブ）も本文まで探せる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ムートン">
 <meta property="og:locale" content="ja_JP">
@@ -51,7 +51,42 @@
 <main id="main">
 
 <section class="rn-wrap rn-home">
-  <h1 class="rn-page-title">記事</h1>
+  <h1 class="rn-page-title">すべての<wbr>記事</h1>
+  <form class="rn-seek" role="search" aria-label="記事を探す" action="journal.html" method="get">
+    <input class="rn-seek-q" type="search" name="q" placeholder="言葉で探す（例：睡眠　習慣）" aria-label="探す言葉" autocomplete="off" enterkeyhint="search">
+    <div class="rn-seek-opts">
+      <label>棚
+        <select name="shelf">
+          <option value="">すべて</option>
+          <option value="thought">考え</option>
+          <option value="life">生き方・哲学</option>
+          <option value="body">身体・食</option>
+          <option value="money">お金・仕事</option>
+          <option value="hobby">暮らし・趣味</option>
+          <option value="security">セキュリティ</option>
+          <option value="books">本</option>
+        </select>
+      </label>
+      <label>時期
+        <select name="month">
+          <option value="">すべて</option>
+          <option value="2026-12">2026年12月</option>
+          <option value="2026-11">2026年11月</option>
+          <option value="2026-10">2026年10月</option>
+          <option value="2026-09">2026年9月</option>
+        </select>
+      </label>
+      <label>並び
+        <select name="sort">
+          <option value="match">合う順</option>
+          <option value="new">新しい順</option>
+          <option value="old">古い順</option>
+        </select>
+      </label>
+      <label><input type="checkbox" name="arc" checked> これまでの記事も探す</label>
+    </div>
+    <p class="rn-seek-count" aria-live="polite"></p>
+  </form>
   
 <ul class="rn-list rn-current">
   <li class="rn-item" data-new="0" data-pick="44" data-views="0" data-text="反応は、天気 同じことをしたのに、昨日は褒められて、今日は誰も気づかない。変わったのは、自分のほうではなかった。 周りは変わる。自分のすることは変わらない 自分次第のもの、そうでないもの 合格の日、不合格の日 変わらないことと、変えないこと それでも、揺れる 考え">
@@ -234,8 +269,11 @@
 
 <script src="renewal.js" defer></script>
 
+  <ul class="rn-list rn-results" hidden></ul>
+  <p class="rn-more-wrap" hidden><button class="rn-more" type="button">さらに表示</button></p>
   <p class="rn-archive-link"><a href="archive.html">これまでの記事（アーカイブ・108本）</a></p>
 </section>
+<script src="journal-search.js" defer></script>
 
 </main>
 <footer class="rn-footer">

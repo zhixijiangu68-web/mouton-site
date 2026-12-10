@@ -306,3 +306,24 @@ body.rn { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 
 /* 2026-12-09 オーナー「内容を読みたければ、日本語を勉強してくださいと英語で記載したい」：トップのいちばん上に小さく置く英語の一文（英語版は中止） */
 .rn-home-en { margin: 0 0 1.6em; font-family: var(--mincho); font-size: 13px; line-height: 1.9; letter-spacing: .04em; color: var(--text3); }
+
+/* すべての記事のページの検索（2026-12-10 オーナー「すべての記事のページでは細かく過去の記事を検索できるようにしたい」。journal-search.js）
+   JS があるときだけ出す。下線だけの静かな入力欄と、小さな文字の絞り込み。見つかった言葉は、色ではなく下線で示す。 */
+.rn-seek { display: none; margin: 36px 0 32px; }
+.js .rn-seek { display: block; }
+.rn-seek-q { width: 100%; min-height: 48px; padding: 10px 2px; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; }
+.rn-seek-q::placeholder { color: var(--text3); }
+.rn-seek-q:focus-visible { border-bottom-width: 2px; }
+.rn-seek-opts { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 12px 0 0; font-size: 13px; color: var(--text3); letter-spacing: .06em; }
+.rn-seek-opts label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.rn-seek-opts select { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 6px 2px; min-height: 40px; max-width: 12em; }
+.rn-seek-opts select:focus-visible, .rn-seek-opts input:focus-visible, .rn-more:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.rn-seek-opts input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.rn-seek-count { margin: 10px 0 0; min-height: 1.9em; font-size: 13px; color: var(--text3); letter-spacing: .04em; }
+.rn-results li { display: block; padding: 16px 0; }
+.rn-hit-meta { margin: 2px 0 0; font-size: 13px; color: var(--text3); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.rn-hit-snip { margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: var(--text2); overflow-wrap: anywhere; }
+.rn-results mark { background: none; color: inherit; border-bottom: 1px solid var(--ink); }
+.rn-more-wrap { margin: 20px 0 0; text-align: center; }
+.rn-more { min-height: 44px; padding: 0 8px; font: inherit; font-size: 14px; letter-spacing: .1em; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink); cursor: pointer; }
+.rn-seek-q::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; cursor: pointer; }
