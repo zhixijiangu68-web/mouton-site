@@ -129,7 +129,8 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .u-have{color:var(--soft)}
 .u-foot{margin:24px 0 0;font-size:13px;color:var(--soft);letter-spacing:.1em}
 .cho-link{margin:10px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
-.cho-link[hidden]{display:none}
+.cho-link [hidden]{display:none}
+#chowrap{margin-left:18px}
 .cho-link a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);margin-right:10px}
 .fxcanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .t{cursor:pointer;outline:none}
@@ -198,9 +199,10 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
     <button id="shuf" type="button">別の配置</button>
     <button id="snd" type="button" hidden>音 オン</button>
   </div>
-  <p class="cho-link" id="cholink" hidden><a href="cho.html">月の帖</a><span id="chon"></span></p>
+  <p class="cho-link" id="cholink"><a href="kiroku.html">記録</a><span id="chowrap" hidden><a href="cho.html">月の帖</a><span id="chon"></span></span></p>
   <details class="how">
     <summary>遊び方</summary>
+    <p>成績と、この端末の中のランキングは「記録」で見られます。</p>
     <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
     <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
@@ -209,6 +211,7 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 </main>
 <script src="moon-words.js"></script>
 <script src="tsuki-uranai.js"></script>
+<script src="kiroku-data.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -241,7 +244,7 @@ const REFL=[
    ステージ2以降の満開のあと、4回に1回くらい「秘密の庭」が開く。夜の庭で、時間内にすべての花へ水を届ける。一度きり。
    秘密の庭でだけ、その場で作る音楽（都節の音階の琴の音と、低い持続音）が流れる。残り15秒で速くなり、拍子木が鳴る。
    URL の末尾に #secret を付けると、すぐ秘密の庭に入れる（確かめる用）。 */
-const MOON=window.MZ_MOON;
+const MOON=window.MZ_MOON,REC=window.MZ_REC;
 const MOON_CHANCE=.25;
 let forceMoon=location.hash==='#secret';
 let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,moonLog={clears:0};
@@ -590,19 +593,21 @@ function update(){
       moonLog.clears=(moonLog.clears|0)+1;try{localStorage.setItem('mizumichi-moon',JSON.stringify(moonLog))}catch(e){}
       $('bs').textContent=`${moonLog.clears}回`;showTime();
       if(MOON){st.word=MOON.pick(st.seed);const r=MOON.stamp(st.word);st.stampNew=r.isNew;st.stampDate=r.date;st.stampCount=r.count}
+      if(REC&&st.started)st.rank=REC.add({s:1,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints,r:Math.max(0,st.limit-st.time)});
       if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
     }else{
       if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
       $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
       if(prevWet&&st.started){
         setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        if(REC)st.rank=REC.add({s:0,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints});
         st.offer=forceMoon||(st.level>=2&&Math.random()<MOON_CHANCE);forceMoon=false;
       }
     }
   }
   const show=st.won||st.lost;$('win').hidden=!show;
   $('call').hidden=true;$('wn2').hidden=true;$('stamp').hidden=true;$('ura').hidden=true;
-  if(MOON){const c=MOON.count();$('cholink').hidden=!c;$('chon').textContent=`${c} / ${MOON.WORDS.length}`}
+  if(MOON){const c=MOON.count();$('chowrap').hidden=!c;$('chon').textContent=`${c} / ${MOON.WORDS.length}`}
   if(st.moon&&st.won){
     const wi=st.word!=null?st.word:0,q=MOON?MOON.WORDS[wi]:{t:'月の下でも、水は流れる。',b:''};
     $('wt').textContent='秘密の庭・満開';$('rt').textContent=q.t;$('rb').textContent=q.b;
@@ -613,7 +618,7 @@ function update(){
       if(U){ub.hidden=false;if(ub.dataset.seed!==String(st.seed)){ub.dataset.seed=String(st.seed);U.render(ub,MOON)}}
       $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all&&st.stampNew?`最後の印を押した。帖が、満ちた。月の帖を、開いてみてほしい。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
     }
-    $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
+    $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'')+rankText(st.rank);
     $('wn').textContent='表の庭へ戻る';
   }else if(st.moon&&st.lost){
     $('wt').textContent='秘密の庭・時間切れ';$('rt').textContent='水が、引いていった。';$('rb').textContent='間に合わなかった夜も、庭は覚えている。また、月の出る夜に。';
@@ -621,12 +626,14 @@ function update(){
   }else if(st.won){
     const q=REFL[(st.level-1)%REFL.length];
     $('wt').textContent=`ステージ ${st.level}・満開`;$('rt').textContent=q[0];$('rb').textContent=q[1];
-    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'');
+    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'')+rankText(st.rank);
     if(st.offer){$('call').hidden=false;$('wn').textContent='秘密の庭へ';$('wn2').hidden=false}
     else $('wn').textContent='次の庭へ';
   }
   save();
 }
+
+function rankText(r){if(!r||!r.place)return'';if(r.of<=1)return'・はじめての記録';return r.place===1?(r.kind==='moon'?'・この端末で1位':'・この端末で最短'):r.place<=3?`・この端末で${r.place}位`:''}
 
 function save(){try{localStorage.setItem('mizumichi-state',JSON.stringify(st))}catch(e){}}
 
@@ -662,6 +669,7 @@ function loadMoon(level,sd,saved){
 function enterMoon(){
   const level=st.level;
   loadMoon(level,1+Math.floor(Math.random()*2147480000),null);
+  if(REC)REC.moonTry();
   AU.start();
   const top=bd.getBoundingClientRect().top+scrollY-24;
   if(Math.abs(scrollY-top)>40)scrollTo({top,behavior:calm.matches?'auto':'smooth'});
@@ -670,6 +678,7 @@ function enterMoon(){
 function lose(){
   if(st.won||st.lost)return;
   st.lost=true;bd.classList.add('dry');AU.lose();
+  if(REC)REC.moonFail({m:st.moves,t:st.time});
   update();$('win').classList.add('rise');scrollToWin(1600);
 }
 
