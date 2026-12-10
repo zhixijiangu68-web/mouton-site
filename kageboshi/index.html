@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>かげぼうし — ムートン</title>
+<meta name="description" content="積み木を置いて、二つの壁に映る影を、お題の影に重ねるパズル。見えているのは、一面だけだ。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=m1">
+<link rel="canonical" href="https://moutonarchive.com/kageboshi/">
+<meta property="og:title" content="かげぼうし — ムートン">
+<meta property="og:description" content="積み木を置いて、二つの壁に映る影を、お題の影に重ねるパズル。見えているのは、一面だけだ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ムートン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://moutonarchive.com/kageboshi/">
+<meta property="og:image" content="https://moutonarchive.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@moutonarchive">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLF0SMB36X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CLF0SMB36X');</script>
+<style>
+/* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
+   夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
+   影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   見た目はみずみちと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・木。 */
+:root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+a{color:inherit}
+.top{max-width:640px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(28px,5vh,48px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+.scene{width:min(100%,560px);margin:0 auto}
+.scene svg,.plan svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.status{margin:20px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.06em}
+.status b{color:var(--ink);font-weight:500;font-size:15px;letter-spacing:.12em}
+.status .sep{opacity:.5}
+.arrow{border:0;background:none;color:var(--soft);font:inherit;font-size:18px;min-width:44px;min-height:44px;cursor:pointer;padding:0}
+.arrow:hover{color:var(--ink)}
+.arrow:disabled{opacity:.25;cursor:default}
+.nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.nums span+span::before{content:"　·　";opacity:.5}
+.plan{width:min(100%,340px);margin:26px auto 0}
+.plan-cap{margin:0 0 6px;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.2em}
+.tools{margin:18px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
+.tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.tools button:hover{text-decoration-color:var(--ink)}
+.tools button:disabled{color:var(--soft);opacity:.45;cursor:default;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.win{margin:40px auto 0;max-width:30em;text-align:center}
+.win[hidden]{display:none}
+.win.rise{animation:rise 1.4s cubic-bezier(.2,.6,.3,1) 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.win .wl{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.win b{display:block;margin:14px 0 0;font-size:clamp(22px,3vw,26px);line-height:1.6;letter-spacing:.12em}
+.win p{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.win .ws{display:block;margin:16px 0 0;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.win button{margin:20px 0 0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.how{margin:56px auto 0;max-width:30em;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;line-height:2;color:var(--soft)}
+.how summary{cursor:pointer;list-style:none;text-align:center;letter-spacing:.2em;min-height:44px;display:flex;align-items:center;justify-content:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary:hover{color:var(--ink)}
+.how p{margin:8px 0 0}
+/* 盤の絵 */
+.col{cursor:pointer}
+.col .hit{fill:transparent}
+.cube-t{fill:#f1ebdf}
+.cube-r{fill:#ddd4c3}
+.cube-l{fill:#cbc1ae}
+.cube-e{fill:none;stroke:#9e9483;stroke-width:.9;stroke-linejoin:round}
+.lock .cube-t{fill:#e7dccb}
+.shadow{fill:#2a2723;opacity:.72;transition:opacity .6s}
+.target{fill:none;stroke:#1a1a1a;stroke-width:1.4;stroke-dasharray:5 4;stroke-linejoin:round;transition:opacity .8s}
+.target-halo{fill:none;stroke:#fffdf8;stroke-width:3.4;opacity:.7;stroke-linejoin:round;transition:opacity .8s}
+.ok .target,.ok .target-halo{opacity:0}
+.ok .shadow{opacity:.82}
+.pc{cursor:pointer;outline:none}
+.pc .tile{fill:#ece5d7;stroke:#c9bfad;stroke-width:1}
+.pc:hover .tile{fill:#e4dccb}
+.pc:focus-visible .tile{stroke:#1a1a1a;stroke-width:2}
+.pc.lock .tile{fill:#e0d6c4}
+.pc text{font-family:"Noto Serif JP",serif;font-size:17px;fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pc text.zero{fill:#a59c8c;font-size:13px}
+.sweep{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.win.rise{animation:none}.shadow,.target,.target-halo{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
+  <header>
+    <h1 class="serif">かげぼうし</h1>
+    <p class="lead">積み木を置いて、二つの壁の影を、点線に重ねる。<br>見えているのは、一面だけだ。</p>
+  </header>
+  <div class="scene">
+    <svg id="sc" role="img" aria-label="部屋の隅。床の積み木と、左右の壁に映る影"></svg>
+  </div>
+  <div class="status">
+    <button class="arrow" id="prev" type="button" aria-label="前のステージ">‹</button>
+    <b id="lv" class="serif">ステージ 1</b><span class="sep">·</span><span>そろった壁 <span id="wc">0 / 2</span></span>
+    <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
+  </div>
+  <p class="nums"><span id="sz">3 × 3</span><span>手数 <span id="mv">0</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <div class="win" id="win" hidden aria-live="polite">
+    <span class="wl" id="wt">ステージ 1・影がそろった</span>
+    <b id="rt" class="serif"></b>
+    <p id="rb"></p>
+    <span class="ws" id="ws"></span>
+    <button id="wn" type="button">次の部屋へ</button>
+  </div>
+  <div class="plan">
+    <p class="plan-cap">床の見取り図</p>
+    <svg id="pl" role="group" aria-label="床の見取り図。升目を押すと積み木が一つ増える"></svg>
+  </div>
+  <div class="tools">
+    <button id="undo" type="button">元に戻す</button>
+    <button id="hint" type="button">ヒント</button>
+    <button id="reset" type="button">最初から</button>
+    <button id="shuf" type="button">別の影</button>
+  </div>
+  <details class="how">
+    <summary>遊び方</summary>
+    <p>床の升目を押すと、積み木が一つ増えます。いちばん高くなったら、次に押すと空に戻ります。右クリックか Shift+クリックで一つ減ります。上の部屋の絵でも、下の見取り図でも置けます。</p>
+    <p>左の壁には、手前から見た影。右の壁には、横から見た影が映ります。二つの壁の影が、どちらも点線とぴったり重なったら完成です。合った壁から、点線が消えます。</p>
+    <p>片方の壁だけなら、合わせ方は何通りもあります。両方そろう置き方を探してください。ヒントは、升目を一つ正しい高さにして固定します。ヒントを使った面は、ベストに残りません。</p>
+  </details>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const U=46,C=U*.866,S=U*.5,Z=U*.8;
+const iso=(x,y,z)=>[(x-y)*C,(x+y)*S-z*Z];
+const pts=a=>a.map(p=>{const[q,r]=iso(...p);return q.toFixed(1)+','+r.toFixed(1)}).join(' ');
+let seed=1;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sizeOf=L=>L<=2?3:L<=5?4:5;
+const hmaxOf=n=>n<=3?2:n===4?3:4;
+const REFL=[
+['見えているのは、一面だけだ。','影は形の一部しか映さない。もう一つの壁を見て、はじめて輪郭がそろう。'],
+['同じ影は、違う形からも生まれる。','影が重なっても、置いた積み木は人によって違う。答えは、ひとつではない。'],
+['光の向きで、形は変わる。','同じものでも、照らし方で別の顔を見せる。人も、たぶん同じだ。'],
+['ちょうどよさは、両側から決まる。','一つを高く積むと、もう一方の影がはみ出す。片側だけでは、決められない。'],
+['影は、光があるから生まれる。','暗さだけでは、影はできない。影が濃いのは、光が強いということだ。'],
+['何もない場所も、形の一部だ。','積まない升目があるから、影に切れ目ができる。空白も、置いたものと同じくらい語る。'],
+['一面だけでは、まだ終わらない。','片方の壁がそろっても、もう片方がずれていれば、影は本当の形を語らない。'],
+['見る場所を変えれば、迷いはほどける。','正面から見て分からなければ、横から見ればいい。'],
+['低く置くことも、選ぶことだ。','高く積むほうが目立つ。けれど、影を合わせるのは、低い一つであることも多い。'],
+['影は、本物より大きく映る。','不安も、たぶん影に似ている。光の位置で、実物より大きく見える。'],
+['輪郭は、外から決まる。','自分の形は、自分からは見えない。壁に映って、はじめて分かる。'],
+['そろったら、手を止める。','影が重なったら、それ以上は積まない。足りたところで、やめる。']
+];
+const sc=$('sc'),pl=$('pl');
+let P=null,st=null,best={};
+try{best=JSON.parse(localStorage.getItem('kageboshi-best')||'{}')||{}}catch(e){best={}}
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* 左の壁（x=0 の面）には、y ごとの最大の高さ。右の壁（y=0 の面）には、x ごとの最大の高さ。 */
+function profiles(H,n){
+  const L=[],R=[];
+  for(let y=0;y<n;y++){let m=0;for(let x=0;x<n;x++)m=Math.max(m,H[x*n+y]);L.push(m)}
+  for(let x=0;x<n;x++){let m=0;for(let y=0;y<n;y++)m=Math.max(m,H[x*n+y]);R.push(m)}
+  return{L,R};
+}
+const same=(a,b)=>a.every((v,i)=>v===b[i]);
+
+function gen(level,variant){
+  const n=sizeOf(level),hm=hmaxOf(n);
+  seed=((level*7919+variant*104729+31)%2147483646)+1;
+  for(let k=0;k<6;k++)rnd();
+  let H,pr;
+  for(let t=0;t<200;t++){
+    H=Array.from({length:n*n},()=>rnd()<.38?0:1+Math.floor(rnd()*hm));
+    pr=profiles(H,n);
+    const vary=a=>new Set(a).size>=2;
+    const blocks=H.reduce((s,v)=>s+v,0);
+    if(vary(pr.L)&&vary(pr.R)&&pr.L.concat(pr.R).includes(hm)&&blocks>=n+1)break;
+  }
+  return{n,hm,sol:H,L:pr.L,R:pr.R};
+}
+
+/* 壁の影は、段々の多角形一つで描く（升目ごとの継ぎ目を出さない） */
+function wallPath(prof,side){
+  const n=prof.length,a=[];
+  if(side==='L'){a.push([0,0,0]);prof.forEach((h,y)=>{a.push([0,y,h],[0,y+1,h])});a.push([0,n,0])}
+  else{a.push([0,0,0]);prof.forEach((h,x)=>{a.push([x,0,h],[x+1,0,h])});a.push([n,0,0])}
+  return a;
+}
+
+function buildScene(){
+  const n=P.n,WH=P.hm+.8,M=14;
+  const x0=-n*C-M,x1=n*C+M,y0=-WH*Z-M,y1=n*U+M;
+  sc.setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`);
+  sc.innerHTML=`<defs>
+<linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe8db"/><stop offset="1" stop-color="#f6f1e7"/></linearGradient>
+<linearGradient id="wr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ede2"/><stop offset="1" stop-color="#e6dece"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d8c4"/><stop offset="1" stop-color="#d9cdb6"/></linearGradient>
+<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0" stop-opacity=".75"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></linearGradient>
+</defs>`;
+  el('polygon',{points:pts([[0,0,0],[0,n,0],[0,n,WH],[0,0,WH]]),fill:'url(#wl)'},sc);
+  el('polygon',{points:pts([[0,0,0],[n,0,0],[n,0,WH],[0,0,WH]]),fill:'url(#wr)'},sc);
+  el('polygon',{points:pts([[0,0,0],[n,0,0],[n,n,0],[0,n,0]]),fill:'url(#fl)'},sc);
+  const gl=el('g',{stroke:'#cfc4ae','stroke-width':.8},sc);
+  for(let i=1;i<n;i++){el('polyline',{points:pts([[i,0,0],[i,n,0]]),fill:'none'},gl);el('polyline',{points:pts([[0,i,0],[n,i,0]]),fill:'none'},gl)}
+  el('polyline',{points:pts([[0,n,0],[0,0,0],[n,0,0]]),fill:'none',stroke:'#b9ad97','stroke-width':1},sc);
+  el('polyline',{points:pts([[0,0,0],[0,0,WH]]),fill:'none',stroke:'#d8cfbe','stroke-width':1},sc);
+  const wL=el('g',{id:'wL'},sc),wR=el('g',{id:'wR'},sc);
+  el('polygon',{class:'shadow',id:'sL',filter:'url(#soft)'},wL);
+  el('polygon',{class:'shadow',id:'sR',filter:'url(#soft)'},wR);
+  const tl=pts(wallPath(P.L,'L')),tr=pts(wallPath(P.R,'R'));
+  el('polyline',{class:'target-halo',points:tl},wL);el('polyline',{class:'target',points:tl},wL);
+  el('polyline',{class:'target-halo',points:tr},wR);el('polyline',{class:'target',points:tr},wR);
+  el('g',{id:'cols'},sc);
+  el('g',{id:'fx','pointer-events':'none'},sc);
+}
+
+function drawCols(){
+  const n=P.n,g=$('cols');g.innerHTML='';
+  const order=[];for(let x=0;x<n;x++)for(let y=0;y<n;y++)order.push([x,y]);
+  order.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
+  for(const[x,y]of order){
+    const i=x*n+y,h=st.H[i];
+    const c=el('g',{class:'col'+(st.locked.includes(i)?' lock':''),'data-i':i},g);
+    el('polygon',{class:'hit',points:pts([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]])},c);
+    for(let z=0;z<h;z++){
+      el('polygon',{class:'cube-l',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},c);
+      el('polygon',{class:'cube-r',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},c);
+      el('polygon',{class:'cube-e',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},c);
+      el('polygon',{class:'cube-e',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},c);
+    }
+    if(h>0){el('polygon',{class:'cube-t',points:pts([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]])},c);el('polygon',{class:'cube-e',points:pts([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]])},c)}
+  }
+}
+
+/* 見取り図：部屋と同じ向きの、上から見た床 */
+const PU=40,PC=PU*.866,PS=PU*.5;
+const piso=(x,y)=>[(x-y)*PC,(x+y)*PS];
+const ppts=a=>a.map(([x,y])=>piso(x,y).map(v=>v.toFixed(1)).join(',')).join(' ');
+function buildPlan(){
+  const n=P.n,M=6;
+  pl.setAttribute('viewBox',`${(-n*PC-M).toFixed(1)} ${-M} ${(2*n*PC+2*M).toFixed(1)} ${(n*PU+2*M).toFixed(1)}`);
+  pl.innerHTML='';
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+    const i=x*n+y,[cx,cy]=piso(x+.5,y+.5);
+    const g=el('g',{class:'pc','data-i':i,tabindex:0,role:'button'},pl);
+    el('polygon',{class:'tile',points:ppts([[x,y],[x+1,y],[x+1,y+1],[x,y+1]])},g);
+    el('text',{x:cx.toFixed(1),y:cy.toFixed(1)},g);
+  }
+}
+function drawPlan(){
+  const n=P.n;
+  pl.querySelectorAll('.pc').forEach(g=>{
+    const i=+g.dataset.i,h=st.H[i],t=g.querySelector('text');
+    t.textContent=h?String(h):'・';t.setAttribute('class',h?'':'zero');
+    g.classList.toggle('lock',st.locked.includes(i));
+    g.setAttribute('aria-label',`升目 ${Math.floor(i/n)+1}・${i%n+1}、高さ ${h}`+(st.locked.includes(i)?'（固定）':''));
+  });
+}
+
+function update(){
+  const n=P.n,pr=profiles(st.H,n);
+  $('sL').setAttribute('points',pts(wallPath(pr.L,'L')));
+  $('sR').setAttribute('points',pts(wallPath(pr.R,'R')));
+  const okL=same(pr.L,P.L),okR=same(pr.R,P.R);
+  $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
+  drawCols();drawPlan();
+  $('wc').textContent=`${(okL?1:0)+(okR?1:0)} / 2`;
+  $('lv').textContent=`ステージ ${st.level}`;
+  $('sz').textContent=`${n} × ${n}`;
+  $('mv').textContent=st.moves;
+  const b=best[st.level];$('bs').textContent=b?b+'手':'—';
+  $('prev').disabled=st.level<=1;
+  $('undo').disabled=!st.hist.length||st.won;
+  $('hint').disabled=st.won;
+  if(!st.won&&okL&&okR){
+    st.won=true;
+    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('kageboshi-best',JSON.stringify(best))}catch(e){}}
+    $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+    $('undo').disabled=true;$('hint').disabled=true;
+    if(st.started){setTimeout(finishFx,200);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2600)}
+  }
+  $('win').hidden=!st.won;
+  if(st.won){
+    const q=REFL[(st.level-1)%REFL.length];
+    $('wt').textContent=`ステージ ${st.level}・影がそろった`;
+    $('rt').textContent=q[0];$('rb').textContent=q[1];
+    $('ws').textContent=`${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
+  }
+  save();
+}
+
+/* そろったとき：夕方の光が壁をゆっくり横切り、影の輪郭が締まる。動きを減らす設定では出さない。 */
+function finishFx(){
+  if(calm.matches||!Element.prototype.animate)return;
+  const n=P.n,WH=P.hm+.8,fx=$('fx');
+  for(const[side,dl]of[['L',0],['R',500]]){
+    const wall=side==='L'?[[0,0,0],[0,n,0],[0,n,WH],[0,0,WH]]:[[0,0,0],[n,0,0],[n,0,WH],[0,0,WH]];
+    const cp=el('clipPath',{id:'cp'+side},fx);el('polygon',{points:pts(wall)},cp);
+    const g=el('g',{'clip-path':`url(#cp${side})`},fx);
+    const [ax,ay]=iso(...wall[0]),[bx]=iso(...wall[1]),w=Math.abs(bx-ax);
+    const minx=Math.min(ax,bx),top=iso(0,0,WH)[1]-40,h=n*U+WH*Z+80;
+    const r=el('rect',{class:'sweep',x:(minx-w*.6).toFixed(1),y:top.toFixed(1),width:(w*.6).toFixed(1),height:h.toFixed(1),fill:'url(#sw)'},g);
+    r.animate([{transform:'translateX(0px)',opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{transform:`translateX(${(w*1.6).toFixed(1)}px)`,opacity:0}],{duration:2200,delay:dl,easing:'cubic-bezier(.4,.1,.4,1)',fill:'both'});
+    setTimeout(()=>{g.remove();cp.remove()},2200+dl+100);
+  }
+  for(const id of['sL','sR']){const s=$(id);s.animate([{opacity:.72},{opacity:.95,offset:.5},{opacity:.82}],{duration:2400,delay:300,easing:'ease-in-out'})}
+}
+
+function save(){try{localStorage.setItem('kageboshi-state',JSON.stringify(st))}catch(e){}}
+
+function load(level,variant,saved){
+  P=gen(level,variant);
+  const N=P.n*P.n;
+  if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant){
+    st={level,variant,H:saved.H.map(v=>Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+  }else{
+    st={level,variant,H:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
+  }
+  buildScene();buildPlan();update();
+}
+
+function bump(i,d){
+  if(st.won||st.locked.includes(i))return;
+  const hm=P.hm,prev=st.H[i];
+  st.H[i]=((prev+d)%(hm+1)+hm+1)%(hm+1);
+  st.hist.push([i,prev]);st.moves++;st.started=true;
+  update();
+}
+
+function hint(){
+  if(st.won)return;
+  const n=P.n,bad=[];
+  for(let i=0;i<n*n;i++)if(!st.locked.includes(i)&&st.H[i]!==P.sol[i])bad.push(i);
+  if(!bad.length)return;
+  const i=bad[Math.floor(Math.random()*bad.length)];
+  st.H[i]=P.sol[i];st.locked.push(i);st.hints++;st.started=true;
+  st.hist=st.hist.filter(h=>h[0]!==i);
+  update();
+}
+
+const onPick=(e,sel)=>{const t=e.target.closest(sel);if(t){bump(+t.dataset.i,e.shiftKey?-1:1)}};
+sc.addEventListener('click',e=>onPick(e,'.col'));
+pl.addEventListener('click',e=>onPick(e,'.pc'));
+for(const[root,sel]of[[sc,'.col'],[pl,'.pc']])root.addEventListener('contextmenu',e=>{const t=e.target.closest(sel);if(t){e.preventDefault();bump(+t.dataset.i,-1)}});
+pl.addEventListener('keydown',e=>{
+  const t=e.target.closest('.pc');if(!t)return;
+  const n=P.n,i=+t.dataset.i,x=Math.floor(i/n),y=i%n;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();bump(i,e.shiftKey?-1:1);return}
+  const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,1],ArrowRight:[0,-1]}[e.key];
+  if(mv){e.preventDefault();const X=Math.max(0,Math.min(n-1,x+mv[0])),Y=Math.max(0,Math.min(n-1,y+mv[1]));pl.querySelector(`.pc[data-i="${X*n+Y}"]`).focus()}
+});
+$('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won)return;st.H[h[0]]=h[1];st.moves=Math.max(0,st.moves-1);update()};
+$('hint').onclick=hint;
+$('reset').onclick=()=>{st.H=st.H.fill(0);st.moves=0;st.hints=0;st.locked=[];st.hist=[];st.won=false;st.started=false;$('win').classList.remove('rise');update()};
+$('shuf').onclick=()=>{$('win').classList.remove('rise');load(st.level,st.variant+1)};
+$('prev').onclick=()=>{if(st.level>1){$('win').classList.remove('rise');load(st.level-1,0)}};
+$('next').onclick=()=>{$('win').classList.remove('rise');load(st.level+1,0)};
+$('wn').onclick=()=>{$('win').classList.remove('rise');load(st.level+1,0)};
+
+let d=null;
+try{d=JSON.parse(localStorage.getItem('kageboshi-state')||'null')}catch(e){d=null}
+if(d&&d.level>0)load(d.level,d.variant|0,d);else load(1,0);
+}
+</script>
+</body>
+</html>
