@@ -89,6 +89,17 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .call small{display:block;margin-top:4px;font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--soft);letter-spacing:.1em}
 .wbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px}
 .win .alt{border-bottom-color:var(--rule);color:var(--soft)}
+.stamp{margin:26px 0 0}
+.stamp[hidden]{display:none}
+.stamp .seal{width:112px;height:auto;filter:drop-shadow(0 8px 18px #0007)}
+.stamp.rise-seal .seal{animation:press .9s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes press{from{transform:scale(1.6) rotate(-8deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.stamp-note{margin:12px 0 0;font-size:14px;color:var(--soft);letter-spacing:.06em}
+.stamp-act{margin:4px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;font-size:14px;letter-spacing:.1em}
+.stamp-act a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;border-bottom:1px solid var(--ink);text-decoration:none}
+.cho-link{margin:10px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.cho-link[hidden]{display:none}
+.cho-link a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);margin-right:10px}
 .fxcanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .t{cursor:pointer;outline:none}
 .t:focus-visible .edge{stroke:var(--ink);stroke-width:3}
@@ -113,7 +124,7 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
-@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}.win.rise{animation:none}body{transition:none}#tm.hurry{animation:none}}
+@media(prefers-reduced-motion:reduce){.r,.pe,.sta,.bud{transition:none}.rip,.wet .gl{animation:none}.rip{opacity:0}.win.rise{animation:none}body{transition:none}#tm.hurry{animation:none}.stamp.rise-seal .seal{animation:none}}
 </style>
 </head>
 <body>
@@ -140,6 +151,11 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
     <b id="rt" class="serif">水は、争わない。</b>
     <p id="rb"></p>
     <span class="ws" id="ws"></span>
+    <div class="stamp" id="stamp" hidden>
+      <div id="sealbox"></div>
+      <p class="stamp-note" id="snote"></p>
+      <p class="stamp-act"><button id="ssave" type="button" class="alt">印を保存する</button><a href="cho.html">月の帖を見る</a></p>
+    </div>
     <p class="call" id="call" hidden>……庭の奥で、月が出た。<br>今夜だけの、秘密の庭がある。<small>制限時間あり・一度きり</small></p>
     <div class="wbtns"><button id="wn" type="button">次の庭へ</button><button id="wn2" class="alt" type="button" hidden>次の庭へ</button></div>
   </div>
@@ -150,13 +166,16 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
     <button id="shuf" type="button">別の配置</button>
     <button id="snd" type="button" hidden>音 オン</button>
   </div>
+  <p class="cho-link" id="cholink" hidden><a href="cho.html">月の帖</a><span id="chon"></span></p>
   <details class="how">
     <summary>遊び方</summary>
     <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
     <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
+    <p>秘密の庭を満開にすると、その夜の日付の「月の印」を一つ、月の帖に押します。言葉は十二。印は画像で保存できます。</p>
   </details>
 </main>
+<script src="moon-words.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -189,14 +208,7 @@ const REFL=[
    ステージ2以降の満開のあと、4回に1回くらい「秘密の庭」が開く。夜の庭で、時間内にすべての花へ水を届ける。一度きり。
    秘密の庭でだけ、その場で作る音楽（都節の音階の琴の音と、低い持続音）が流れる。残り15秒で速くなり、拍子木が鳴る。
    URL の末尾に #secret を付けると、すぐ秘密の庭に入れる（確かめる用）。 */
-const SREFL=[
-['月の下でも、水は流れる。','見えにくい夜にも、道はある。急がなくていい。止まらなければいい。'],
-['限りがあるから、庭は美しい。','時間がなければ、人は選ばない。選ぶから、咲く。'],
-['偶然の扉は、二度は開かない。','今夜の庭は、今夜だけのものだ。'],
-['焦りは、石を余計に回す。','急ぐほど、手数が増える。一度だけ、深く息をする。'],
-['月は、咲かせ続けた人の前に出る。','秘密は探して見つかるものではない。いつもの庭を咲かせていた人に、ふいに来る。'],
-['夜の花は、誰のためでもなく咲く。','見ている人がいなくても、咲く。それで、いい。']
-];
+const MOON=window.MZ_MOON;
 const MOON_CHANCE=.25;
 let forceMoon=location.hash==='#secret';
 let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,moonLog={clears:0};
@@ -296,7 +308,7 @@ function build(){
   bd.innerHTML=defs(nt)+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="${nt?'#1b2030':'#ece6d8'}"/><g clip-path="url(#cb)" fill="none" stroke="${nt?'#262d40':'#d9d0bc'}" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="${nt?'#39415a':'#d2c9b5'}" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="amb" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
   fx=bd.querySelector('#fx');amb=bd.querySelector('#amb');prevWet=null;
-  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');
+  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');$('stamp').classList.remove('rise-seal');
   if(nt)fireflies();
 }
 
@@ -544,7 +556,8 @@ function update(){
     if(st.moon){
       moonLog.clears=(moonLog.clears|0)+1;try{localStorage.setItem('mizumichi-moon',JSON.stringify(moonLog))}catch(e){}
       $('bs').textContent=`${moonLog.clears}回`;showTime();
-      if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');scrollToWin(3000)}
+      if(MOON){st.word=MOON.pick(st.seed);const r=MOON.stamp(st.word);st.stampNew=r.isNew;st.stampDate=r.date;st.stampCount=r.count}
+      if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
     }else{
       if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
       $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
@@ -555,10 +568,16 @@ function update(){
     }
   }
   const show=st.won||st.lost;$('win').hidden=!show;
-  $('call').hidden=true;$('wn2').hidden=true;
+  $('call').hidden=true;$('wn2').hidden=true;$('stamp').hidden=true;
+  if(MOON){const c=MOON.count();$('cholink').hidden=!c;$('chon').textContent=`${c} / ${MOON.WORDS.length}`}
   if(st.moon&&st.won){
-    const q=SREFL[st.seed%SREFL.length];
-    $('wt').textContent='秘密の庭・満開';$('rt').textContent=q[0];$('rb').textContent=q[1];
+    const wi=st.word!=null?st.word:0,q=MOON?MOON.WORDS[wi]:{t:'月の下でも、水は流れる。',b:''};
+    $('wt').textContent='秘密の庭・満開';$('rt').textContent=q.t;$('rb').textContent=q.b;
+    if(MOON){
+      $('stamp').hidden=false;$('sealbox').innerHTML=MOON.sealSVG(wi,st.stampDate||MOON.today());
+      const all=MOON.WORDS.length,c=st.stampCount||MOON.count();
+      $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all?`月の帖に、最後の印を押した。帖が、満ちた。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
+    }
     $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
     $('wn').textContent='表の庭へ戻る';
   }else if(st.moon&&st.lost){
@@ -595,7 +614,7 @@ function loadMoon(level,sd,saved){
   P=gen(n,sd);
   const N=n*n,limit=n*n*3;
   if(saved&&Array.isArray(saved.rot)&&saved.rot.length===N){
-    st={moon:true,level,variant:0,seed:sd,limit,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,lost:!!saved.lost,started:true};
+    st={moon:true,level,variant:0,seed:sd,limit,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:!!saved.won,lost:!!saved.lost,started:true,word:saved.word,stampNew:saved.stampNew,stampDate:saved.stampDate,stampCount:saved.stampCount};
     build();if(st.lost)bd.classList.add('dry');update();
   }else{
     const rot=scramble();
@@ -659,6 +678,7 @@ $('next').onclick=()=>{if(!st.moon)load(st.level+1,0)};
 $('wn').onclick=()=>{if(st.moon)load(st.level+1,0);else if(st.offer)enterMoon();else load(st.level+1,0)};
 $('wn2').onclick=()=>load(st.level+1,0);
 $('snd').onclick=()=>AU.setOn(!AU.on);
+$('ssave').onclick=()=>{if(MOON&&st.word!=null)MOON.savePNG(st.word,st.stampDate||MOON.today())};
 setInterval(()=>{
   if(!st||document.hidden)return;
   if(st.moon){
