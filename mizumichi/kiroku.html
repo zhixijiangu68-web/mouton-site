@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>記録 — みずみち — ムートン</title>
+<meta name="description" content="みずみちの成績と戦績。満開した庭、秘密の庭、この端末の中のランキング。">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=m1">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* みずみち・記録（2026-12-10 オーナー「戦績、成績を閲覧できる機能が欲しい。また、ランキング機能も欲しい」）。
+   みずみちと同じ紙と墨。数字は明朝、見出しは小さく。中身はこの端末の記録（kiroku-data.js）から作るので、検索には出さない。 */
+:root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+a{color:inherit}
+.top{max-width:720px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(36px,6vh,56px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+section{margin:0 0 56px}
+h2{margin:0 0 18px;font-size:13px;font-weight:400;letter-spacing:.24em;color:var(--soft);text-align:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--rule)}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats div{padding:14px 4px;border-bottom:1px solid var(--rule);text-align:center}
+.stats dt{font-size:13px;color:var(--soft);letter-spacing:.06em}
+.stats dd{margin:2px 0 0;font-family:"Noto Serif JP",serif;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}
+.stats dd small{font-size:13px;margin-left:2px;color:var(--soft)}
+.boards{display:grid;gap:36px}
+.board h3{margin:0 0 6px;font-family:"Noto Serif JP",serif;font-weight:500;font-size:18px;letter-spacing:.12em;text-align:center}
+.board .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.board h4{margin:8px 0 4px;font-size:13px;font-weight:400;letter-spacing:.14em;color:var(--soft)}
+ol.rank{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.rank li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:baseline;gap:6px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;font-variant-numeric:tabular-nums}
+ol.rank .p{font-family:"Noto Serif JP",serif;color:var(--soft)}
+ol.rank li:first-child .p{color:var(--ink)}
+ol.rank .v{font-family:"Noto Serif JP",serif;font-size:16px}
+ol.rank .d{font-size:13px;color:var(--soft)}
+@media(max-width:480px){.board .cols{grid-template-columns:minmax(0,1fr)}}
+.recent{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.recent li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;font-variant-numeric:tabular-nums}
+.recent .k{color:var(--soft)}
+.none{text-align:center;color:var(--soft);font-size:14px;line-height:2.1}
+.note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--soft);line-height:2}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px;font-size:14px;letter-spacing:.1em}
+.links a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);text-decoration:none}
+.wipe{display:block;margin:28px auto 0;border:0;background:none;font:inherit;font-size:13px;letter-spacing:.1em;color:var(--soft);min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--rule)}
+button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
+  <header>
+    <h1 class="serif">記録</h1>
+    <p class="lead">みずみちの成績と戦績。<br>この端末の中だけに残る記録です。</p>
+  </header>
+  <section aria-labelledby="h-all">
+    <h2 id="h-all">これまで</h2>
+    <dl class="stats" id="all"></dl>
+  </section>
+  <section aria-labelledby="h-moon">
+    <h2 id="h-moon">秘密の庭</h2>
+    <dl class="stats" id="moon"></dl>
+  </section>
+  <section aria-labelledby="h-rank">
+    <h2 id="h-rank">ランキング（この端末）</h2>
+    <div class="boards" id="boards"></div>
+    <p class="note">ヒントを使った満開は、手数と時間の順位に入れていません。<br>みんなと比べる全国のランキングは、準備しています。</p>
+  </section>
+  <section aria-labelledby="h-recent">
+    <h2 id="h-recent">最近の満開</h2>
+    <ul class="recent" id="recent"></ul>
+  </section>
+  <p class="links"><a href="./">← みずみちへ戻る</a><a href="cho.html">月の帖</a></p>
+  <button class="wipe" id="wipe" type="button">この端末の記録を消す</button>
+</main>
+<script src="moon-words.js"></script>
+<script src="kiroku-data.js"></script>
+<script>
+{
+const R=window.MZ_REC,M=window.MZ_MOON,$=id=>document.getElementById(id);
+const fmt=s=>{s=s|0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`:`${m}:${String(x).padStart(2,'0')}`};
+function stats(el,rows){el.replaceChildren(...rows.map(([k,v,u])=>{const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;if(u){const s=document.createElement('small');s.textContent=u;dd.appendChild(s)}d.append(dt,dd);return d}))}
+function rank(list,val){const ol=document.createElement('ol');ol.className='rank';
+  if(!list.length){const li=document.createElement('li');li.innerHTML='<span class="p">—</span><span class="d">まだ記録がない</span><span></span>';ol.appendChild(li);return ol}
+  list.forEach((r,i)=>{const li=document.createElement('li');const p=document.createElement('span');p.className='p';p.textContent=i+1;const v=document.createElement('span');v.className='v';v.textContent=val(r);const d=document.createElement('span');d.className='d';d.textContent=r.d||'';li.append(p,v,d);ol.appendChild(li)});return ol}
+function draw(){
+  const S=R.summary();
+  let best={};try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
+  const highest=Math.max(S.highest,...Object.keys(best).map(Number).filter(Number.isFinite),0);
+  stats($('all'),[['満開した庭',S.normal,'面'],['いちばん先',highest?`ステージ ${highest}`:'—'],['遊んだ日',S.days,'日'],['続けて遊んだ日',S.streak,'日'],['回した石',S.moves,'手'],['遊んだ時間',fmt(S.time)],['使ったヒント',S.hints,'回'],['はじめた日',S.first||'—']]);
+  const rate=S.moon.tries?Math.round(S.moon.clears/S.moon.tries*100)+'%':'—';
+  stats($('moon'),[['開いた',S.moon.tries,'回'],['満開',S.moon.clears,'回'],['時間切れ',S.moon.fails,'回'],['満開の割合',rate],['月の帖',M?`${M.count()} / ${M.WORDS.length}`:'—']]);
+  const b=$('boards');b.replaceChildren();
+  for(const g of S.boards.bySize){
+    const box=document.createElement('div');box.className='board';
+    const h=document.createElement('h3');h.textContent=`${g.n} × ${g.n}`;box.appendChild(h);
+    const cols=document.createElement('div');cols.className='cols';
+    for(const [title,list,val] of [['最短手数',g.moves,r=>`${r.m}手・${fmt(r.t)}`],['最短時間',g.time,r=>`${fmt(r.t)}・${r.m}手`]]){const c=document.createElement('div');const h4=document.createElement('h4');h4.textContent=title;c.append(h4,rank(list,val));cols.appendChild(c)}
+    box.appendChild(cols);b.appendChild(box);
+  }
+  const mb=document.createElement('div');mb.className='board';const mh=document.createElement('h3');mh.textContent='秘密の庭';const mh4=document.createElement('h4');mh4.textContent='残り時間の多い順';
+  mb.append(mh,mh4,rank(S.boards.moon,r=>`残り ${fmt(r.r)}・${r.n}×${r.n}・${r.m}手`));b.appendChild(mb);
+  if(!S.boards.bySize.length){const p=document.createElement('p');p.className='none';p.textContent='まだ、順位に入る満開がない。ヒントを使わずに満開にすると、ここに並ぶ。';b.prepend(p)}
+  const ul=$('recent');ul.replaceChildren();
+  if(!S.recent.length){const li=document.createElement('li');li.innerHTML='<span class="k">まだ記録がない</span>';ul.appendChild(li)}
+  for(const r of S.recent){const li=document.createElement('li');const k=document.createElement('span');k.className='k';k.textContent=`${r.d}　${r.s?'秘密の庭':'ステージ '+r.lv}`;const v=document.createElement('span');v.textContent=`${r.n}×${r.n}・${r.m}手・${fmt(r.t)}`+(r.h?`・ヒント${r.h}`:'');li.append(k,v);ul.appendChild(li)}
+}
+$('wipe').addEventListener('click',()=>{if(confirm('この端末の、みずみちの記録（成績とランキング）を消します。月の帖とベストは残ります。よろしいですか？')){R.clear();draw()}});
+draw();
+}
+</script>
+</body>
+</html>
