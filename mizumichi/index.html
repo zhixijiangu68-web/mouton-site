@@ -100,6 +100,34 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .stamp-note{margin:12px 0 0;font-size:14px;color:var(--soft);letter-spacing:.06em}
 .stamp-act{margin:4px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;font-size:14px;letter-spacing:.1em}
 .stamp-act a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;border-bottom:1px solid var(--ink);text-decoration:none}
+.uranai{margin:40px auto 0;max-width:28em;padding:32px 0 0;border-top:1px solid var(--rule);text-align:center}
+.uranai[hidden]{display:none}
+.u-h{margin:0 0 18px;font-size:13px;letter-spacing:.24em;color:var(--soft)}
+.u-moon{display:block;margin:0 auto}
+.u-name{display:block;margin:12px 0 0;font-family:"Noto Serif JP",serif;font-weight:500;font-size:22px;letter-spacing:.16em}
+.u-age{display:block;font-size:13px;color:var(--soft);letter-spacing:.08em}
+.u-msg{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.u-color{margin:12px 0 0;font-size:14px;letter-spacing:.08em;color:var(--soft)}
+.u-color i{display:inline-block;width:14px;height:14px;margin:0 8px -2px 0;border-radius:50%;border:1px solid #ffffff33}
+.u-q{margin:16px 0 0;font-family:"Noto Serif JP",serif;font-size:16px;line-height:2;letter-spacing:.06em}
+.u-more{margin:26px 0 0;text-align:center}
+.u-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.1em;border-bottom:1px solid var(--rule)}
+.u-more summary::-webkit-details-marker{display:none}
+.u-form{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;font-size:14px;color:var(--soft)}
+.u-form label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.u-form input{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:6px 2px;min-height:40px;color-scheme:inherit}
+.u-form button{margin:0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.u-note{margin:8px 0 0;font-size:13px;line-height:1.9;color:var(--soft)}
+.u-detail{margin:22px 0 0;text-align:center}
+.u-detail[hidden]{display:none}
+.u-row{padding:18px 0;border-top:1px solid var(--rule)}
+.u-row .u-moon{margin:8px auto 0}
+.u-k{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.u-row b{display:block;margin:6px 0 0;font-family:"Noto Serif JP",serif;font-weight:500;font-size:18px;letter-spacing:.1em}
+.u-row b.u-char{font-size:34px}
+.u-row p{margin:6px 0 0;font-size:14px;line-height:2}
+.u-have{color:var(--soft)}
+.u-foot{margin:24px 0 0;font-size:13px;color:var(--soft);letter-spacing:.1em}
 .cho-link{margin:10px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
 .cho-link[hidden]{display:none}
 .cho-link a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid var(--rule);margin-right:10px}
@@ -159,6 +187,7 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
       <p class="stamp-note" id="snote"></p>
       <p class="stamp-act"><button id="ssave" type="button" class="alt">印を保存する</button><a href="cho.html">月の帖を見る</a></p>
     </div>
+    <div class="uranai" id="ura" hidden></div>
     <p class="call" id="call" hidden>……庭の奥で、月が出た。<br>今夜だけの、秘密の庭がある。<small>制限時間あり・一度きり</small></p>
     <div class="wbtns"><button id="wn" type="button">次の庭へ</button><button id="wn2" class="alt" type="button" hidden>次の庭へ</button></div>
   </div>
@@ -175,10 +204,11 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
     <p>石をタップすると右に90°回ります。右クリックか Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
     <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
-    <p>秘密の庭を満開にすると、その夜の日付の「月の印」を一つ、月の帖に押します。言葉は十二。印は画像で保存できます。</p>
+    <p>秘密の庭を満開にすると、その夜の日付の「月の印」を一つ、月の帖に押します。言葉は十二。印は画像で保存できます。印のあとには、今夜の月の形から占う「今夜の月占い」が出ます。生年月日を入れると、生まれた夜の月と、あなたの字も占えます（生年月日は、この端末の中で計算に使うだけで、送りも保存もしません）。</p>
   </details>
 </main>
 <script src="moon-words.js"></script>
+<script src="tsuki-uranai.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -311,7 +341,7 @@ function build(){
   bd.innerHTML=defs(nt)+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="${nt?'#1b2030':'#ece6d8'}"/><g clip-path="url(#cb)" fill="none" stroke="${nt?'#262d40':'#d9d0bc'}" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="${nt?'#39415a':'#d2c9b5'}" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="amb" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
   fx=bd.querySelector('#fx');amb=bd.querySelector('#amb');prevWet=null;
-  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');$('stamp').classList.remove('rise-seal');
+  P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');$('stamp').classList.remove('rise-seal');$('ura').dataset.seed='';
   if(nt)fireflies();
 }
 
@@ -571,7 +601,7 @@ function update(){
     }
   }
   const show=st.won||st.lost;$('win').hidden=!show;
-  $('call').hidden=true;$('wn2').hidden=true;$('stamp').hidden=true;
+  $('call').hidden=true;$('wn2').hidden=true;$('stamp').hidden=true;$('ura').hidden=true;
   if(MOON){const c=MOON.count();$('cholink').hidden=!c;$('chon').textContent=`${c} / ${MOON.WORDS.length}`}
   if(st.moon&&st.won){
     const wi=st.word!=null?st.word:0,q=MOON?MOON.WORDS[wi]:{t:'月の下でも、水は流れる。',b:''};
@@ -579,6 +609,8 @@ function update(){
     if(MOON){
       $('stamp').hidden=false;$('sealbox').innerHTML=MOON.sealSVG(wi,st.stampDate||MOON.today())+'<span class="stamp-date"></span>';$('sealbox').querySelector('.stamp-date').textContent=MOON.kanjiDate(st.stampDate||MOON.today());
       const all=MOON.WORDS.length,c=st.stampCount||MOON.count();
+      const U=window.MZ_URA,ub=$('ura');
+      if(U){ub.hidden=false;if(ub.dataset.seed!==String(st.seed)){ub.dataset.seed=String(st.seed);U.render(ub,MOON)}}
       $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all&&st.stampNew?`最後の印を押した。帖が、満ちた。月の帖を、開いてみてほしい。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
     }
     $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
