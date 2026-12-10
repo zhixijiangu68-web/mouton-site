@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>月の帖 — みずみち — ムートン</title>
+<meta name="description" content="みずみちの秘密の庭を満開にした夜ごとに押される、月の印の帖。言葉は12。">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=m1">
+<meta name="theme-color" content="#12151d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 月の帖（2026-12-10）。秘密の庭と同じ夜の色。印は朱の角印。まだの印は、輪郭だけ。
+   中身はこの端末の記録（moon-words.js）から作るので、検索には出さない（noindex）。 */
+:root{color-scheme:dark;--bg:#12151d;--ink:#ece9e2;--soft:#a6a299;--rule:#2c3140}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+a{color:inherit}
+.top{max-width:720px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(36px,6vh,56px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+.count{margin:18px 0 0;font-family:"Noto Serif JP",serif;font-size:18px;letter-spacing:.16em}
+.full{margin:10px 0 0;color:#f4ead0;font-family:"Noto Serif JP",serif;font-size:16px;letter-spacing:.12em}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{text-align:center}
+.slot button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:12px}
+.slot button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.slot .seal{display:block;width:100%;max-width:120px;height:auto;margin:0 auto}
+.empty{display:grid;place-items:center;width:80%;max-width:96px;aspect-ratio:1;margin:10% auto;border:1px solid #2c3243;border-radius:2px;color:#4d5570;font-family:"Noto Serif JP",serif;font-size:22px}
+.slot small{display:block;margin-top:8px;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.read{margin:44px auto 0;max-width:30em;text-align:center;border-top:1px solid var(--rule);padding-top:32px}
+.read[hidden]{display:none}
+.read .seal{width:120px;height:auto}
+.read b{display:block;margin:18px 0 0;font-size:clamp(20px,3vw,24px);line-height:1.6;letter-spacing:.1em}
+.read p{margin:12px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.read .when{display:block;margin:12px 0 0;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.read button{margin:20px 0 0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.back{margin:56px 0 0;text-align:center;font-size:14px;letter-spacing:.1em}
+.back a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);text-decoration:none}
+.none{text-align:center;color:var(--soft);font-size:14px;line-height:2.1}
+.hint{margin:14px 0 0;color:var(--soft);font-size:13px;letter-spacing:.1em}
+.hint[hidden],.reveal[hidden]{display:none}
+.reveal{margin:0 auto 56px;text-align:center;padding:40px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rv-h{margin:0;font-size:13px;font-weight:400;letter-spacing:.24em;color:var(--soft)}
+.rv-text{display:inline-block;margin:28px 0 0;writing-mode:vertical-rl;font-size:clamp(26px,5vw,34px);line-height:2.2;letter-spacing:.32em;color:#f4ead0;text-align:start}
+.rv-read{margin:24px 0 0;font-family:"Noto Serif JP",serif;font-size:16px;line-height:2.1;letter-spacing:.08em}
+.rv-from{margin:6px 0 0;font-size:13px;color:var(--soft);letter-spacing:.12em}
+.rv-note{margin:24px auto 0;max-width:26em;font-size:14px;line-height:2.1;color:var(--soft);text-wrap:balance}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
+  <header>
+    <h1 class="serif">月の帖</h1>
+    <p class="lead">秘密の庭を満開にした夜ごとに、印を一つ。<br>言葉は、十二。一年に昇る、満月の数ほど。</p>
+    <p class="count" id="count"></p>
+    <p class="full" id="full" hidden>帖が、満ちた。</p>
+    <p class="hint" id="hint" hidden>十二の字は、順に並べると、ひとつの言葉になるらしい。</p>
+  </header>
+  <section class="reveal" id="reveal" hidden aria-labelledby="rv-h">
+    <h2 class="rv-h" id="rv-h">十二の字が、言っていたこと</h2>
+    <p class="rv-text serif" id="rvt"></p>
+    <p class="rv-read" id="rvr"></p>
+    <p class="rv-from" id="rvf"></p>
+    <p class="rv-note">みずみちの最初の庭で届いた言葉、「水は、争わない。」は、ここから来ていた。</p>
+  </section>
+  <ul class="grid" id="grid"></ul>
+  <section class="read" id="read" hidden aria-live="polite">
+    <div id="rseal"></div>
+    <b class="serif" id="rt"></b>
+    <p id="rb"></p>
+    <span class="when" id="rw"></span>
+    <button id="save" type="button">印を保存する</button>
+  </section>
+  <p class="back"><a href="./">← みずみちへ戻る</a></p>
+</main>
+<script src="moon-words.js"></script>
+<script>
+{
+const M=window.MZ_MOON,$=id=>document.getElementById(id);
+const got=M.read(),n=M.count();
+$('count').textContent=`${n} / ${M.WORDS.length}`;
+$('full').hidden=n<M.WORDS.length;
+$('hint').hidden=!(n>=6&&n<M.WORDS.length);
+if(n>=M.WORDS.length){
+  const [a,b]=M.SOURCE.text.split('。').filter(Boolean);
+  $('rvt').replaceChildren(document.createTextNode(a+'。'),document.createElement('br'),document.createTextNode(b+'。'));
+  $('rvr').textContent=M.SOURCE.read;$('rvf').textContent=M.SOURCE.from;$('reveal').hidden=false;
+}
+let cur=-1;
+const grid=$('grid');
+M.WORDS.forEach((w,i)=>{
+  const li=document.createElement('li');li.className='slot';
+  const g=got[i];
+  if(g){
+    const b=document.createElement('button');b.type='button';b.innerHTML=M.sealSVG(i,g.d);b.setAttribute('aria-label',`月の印「${w.k}」を読む`);
+    b.addEventListener('click',()=>open(i));
+    li.appendChild(b);
+    const s=document.createElement('small');s.textContent=g.d;li.appendChild(s);
+  }else{
+    const e=document.createElement('div');e.className='empty';e.textContent=String(i+1);e.setAttribute('aria-label',`まだの印 ${i+1}`);li.appendChild(e);
+    const s=document.createElement('small');s.textContent='まだ';li.appendChild(s);
+  }
+  grid.appendChild(li);
+});
+if(!n){const p=document.createElement('p');p.className='none';p.textContent='まだ、印はひとつもない。みずみちで満開を重ねると、ときどき月が出る。';grid.after(p)}
+function open(i){
+  cur=i;const w=M.WORDS[i],g=got[i];
+  $('rseal').innerHTML=M.sealSVG(i,g.d);$('rt').textContent=w.t;$('rb').textContent=w.b;
+  $('rw').textContent=`はじめて押した夜 ${M.kanjiDate(g.d)}`+(g.n>1?`・この印は ${g.n} 回`:'');
+  $('read').hidden=false;$('read').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+$('save').addEventListener('click',()=>{if(cur>=0)M.savePNG(cur,got[cur].d)});
+}
+</script>
+</body>
+</html>
