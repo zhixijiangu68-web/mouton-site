@@ -6239,6 +6239,92 @@ Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は�
 ```
 根拠：一言から：「「なぜ」から、すべてが始まる」の節（記事 src/articles/camus-sisyphus.html 72行目：カミュが目を向けたのは、岩が転がり落ちたあとシーシュポスが山を下りていく時間、自分の運命がどれだけ報われないかをいちばんはっきり分かっている時間、そこで岩を神々に押しつけられた罰ではなく自分のものとして引き受ける [1]。56行目：1942年刊）。問いは81行目（夜にふと指が止まる時間は、山を下りていく時間に似ているという僕の考え）から
 
+### XC-36｜kierkegaard
+棚：哲学　つなぐ先：https://moutonarchive.com/kierkegaard.html
+```
+どちらにも進める。
+だから、足がすくむ。
+
+キルケゴールは、それを「自由のめまい」と呼んだ。
+```
+リプライ（自分の投稿に返信）
+```
+記事「決められないのは、弱いからだろうか。キルケゴールの『自由のめまい』」→ https://moutonarchive.com/kierkegaard.html?utm_source=x&utm_medium=social&utm_campaign=kierkegaard&utm_content=reply
+```
+根拠：余白の型（2026-12-10、オーナー「哲学的なツイートがいい。余白を残すツイート」）。37行目『不安の概念』第2章（要約・僕の訳）[1]
+
+### XC-37｜camus-sisyphus
+棚：哲学　つなぐ先：https://moutonarchive.com/camus-sisyphus.html
+```
+岩を押しているときより、
+山を下りていくときのほうが、
+考えてしまう。
+
+カミュが見ていたのは、その時間だった。
+```
+リプライ（自分の投稿に返信）
+```
+記事「同じ毎日の繰り返しに『何のために』と思ったら。カミュの『シーシュポスの神話』」→ https://moutonarchive.com/camus-sisyphus.html?utm_source=x&utm_medium=social&utm_campaign=camus-sisyphus&utm_content=reply
+```
+根拠：余白の型。72行目（カミュが目を向けたのは、シーシュポスが山を下りていく時間）[1]
+
+### XC-38｜stoicism
+棚：哲学　つなぐ先：https://moutonarchive.com/stoicism.html
+```
+あの一言を、また思い出している。
+
+言ったのは、向こう。
+思い出しているのは、こっち。
+```
+リプライ（自分の投稿に返信）
+```
+記事「あの一言が、一日じゅう頭から離れない。エピクテトスが引いた一本の線」→ https://moutonarchive.com/stoicism.html?utm_source=x&utm_medium=social&utm_campaign=stoicism&utm_content=reply
+```
+根拠：余白の型。72行目『提要』第1章の要約（判断は自分次第、評判は自分次第ではない）[1] を、引用せずに場面だけで
+
+### XC-39｜spinoza
+棚：哲学　つなぐ先：https://moutonarchive.com/spinoza.html
+```
+「謙遜は徳ではない」
+——スピノザ『エチカ』
+
+反省のつもりで、
+何を小さくしていたんだろう。
+```
+リプライ（自分の投稿に返信）
+```
+記事「反省するほど、動けなくなるのはなぜだろう。スピノザ『謙遜は徳ではない』」→ https://moutonarchive.com/spinoza.html?utm_source=x&utm_medium=social&utm_campaign=spinoza&utm_content=reply
+```
+根拠：余白の型。44行目『エチカ』第4部定理53（僕の訳）[1]
+
+### XC-40｜nietzsche
+棚：哲学　つなぐ先：https://moutonarchive.com/nietzsche.html
+```
+「すべき」の一枚一枚が、
+鱗のように光っている。
+
+ニーチェは、それを竜と呼んだ。
+```
+リプライ（自分の投稿に返信）
+```
+記事「その『すべき』は、誰の声なのか。」→ https://moutonarchive.com/nietzsche.html?utm_source=x&utm_medium=social&utm_campaign=nietzsche&utm_content=reply
+```
+根拠：余白の型。40行目『ツァラトゥストラはこう語った』第1部「三つの変化」の竜「汝なすべし」
+
+### XC-41｜sartre
+棚：哲学　つなぐ先：https://moutonarchive.com/sartre.html
+```
+何でも選べる。
+なのに、何も選べない。
+
+サルトルは、それを「刑」と呼んだ。
+```
+リプライ（自分の投稿に返信）
+```
+記事「自由すぎて、何を選べばいいか分からない。サルトルの『自由の刑』」→ https://moutonarchive.com/sartre.html?utm_source=x&utm_medium=social&utm_campaign=sartre&utm_content=reply
+```
+根拠：余白の型。70行目、1945年の講演『実存主義とは何か』の「人間は自由の刑に処されている」
+
 ### 順番表（2026-12-03〜）
 
 行の形（`scripts/x-posts-lib.mjs` の `scheduled()` が読む）：`| 12/4（金） | 朝 | XC-1 | セキュリティ | <slug> |  | メモ |`。1日1本なので枠は「朝」で固定（投稿の時間はオーナーの都合でよい）。投稿したら「投稿」の欄に ✓。
@@ -6252,7 +6338,7 @@ Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は�
 | 12/8（火） | 朝 | XC-19 | 哲学 | camus-sisyphus |  |  |
 | 12/9（水） | 朝 | XC-20 | 哲学 | sartre |  |  |
 | 12/10（木） | 朝 | XC-21 | 哲学 | action-bias |  |  |
-| 12/11（金） | 朝 | XC-22 | 哲学 | kierkegaard |  |  |
+| 12/11（金） | 朝 | XC-36 | 哲学 | kierkegaard |  | 余白の型（XC-22 から差し替え） |
 | 12/12（土） | 朝 | XC-23 | 哲学 | nietzsche |  |  |
 | 12/13（日） | 朝 | XC-24 | 哲学 | stoicism |  |  |
 | 12/14（月） | 朝 | XC-25 | 哲学 | absorption-freedom-action |  |  |
@@ -6266,3 +6352,4 @@ Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は�
 | 12/22（火） | 朝 | XC-33 | 哲学 | absorption-freedom-action |  |  |
 | 12/23（水） | 朝 | XC-34 | 哲学 | spinoza |  |  |
 | 12/24（木） | 朝 | XC-35 | 哲学 | camus-sisyphus |  |  |
+| 12/25（金） | 朝 | XC-41 | 哲学 | sartre |  | 余白の型 |
