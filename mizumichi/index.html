@@ -197,12 +197,12 @@ const SREFL=[
 ['月は、咲かせ続けた人の前に出る。','秘密は探して見つかるものではない。いつもの庭を咲かせていた人に、ふいに来る。'],
 ['夜の花は、誰のためでもなく咲く。','見ている人がいなくても、咲く。それで、いい。']
 ];
-const SECRET_CHANCE=.25;
-let forceSecret=location.hash==='#secret';
-let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,secretInfo={clears:0};
+const MOON_CHANCE=.25;
+let forceMoon=location.hash==='#secret';
+let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,moonLog={clears:0};
 try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
-try{secretInfo=JSON.parse(localStorage.getItem('mizumichi-secret')||'{"clears":0}')||{clears:0}}catch(e){secretInfo={clears:0}}
-const isNight=()=>!!(st&&st.secret);
+try{moonLog=JSON.parse(localStorage.getItem('mizumichi-moon')||'{"clears":0}')||{clears:0}}catch(e){moonLog={clears:0}}
+const isNight=()=>!!(st&&st.moon);
 
 function defs(nt){return `<defs>
 <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${nt?'#5d6680':'#e9e5dd'}"/><stop offset="1" stop-color="${nt?'#3a4158':'#cdc7bb'}"/></linearGradient>
@@ -503,15 +503,15 @@ AU.lose=function(){
 };
 AU.setOn=function(b){
   this.on=b;try{localStorage.setItem('mizumichi-sound',b?'on':'off')}catch(e){}
-  if(!b)this.stop(.4);else if(st&&st.secret&&!st.won&&!st.lost)this.start();
+  if(!b)this.stop(.4);else if(st&&st.moon&&!st.won&&!st.lost)this.start();
   $('snd').textContent=`音 ${b?'オン':'オフ'}`;
 };
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.run)AU.ctx.resume()});
-document.addEventListener('pointerdown',()=>{if(st&&st.secret&&!st.won&&!st.lost&&AU.on&&!AU.run)AU.start()});
+document.addEventListener('pointerdown',()=>{if(st&&st.moon&&!st.won&&!st.lost&&AU.on&&!AU.run)AU.start()});
 
 function showTime(){
   const t=$('tm');
-  if(st.secret){const r=Math.max(0,st.limit-st.time);$('tl').textContent='残り';t.textContent=fmt(r);t.classList.toggle('hurry',r<=10&&!st.won)}
+  if(st.moon){const r=Math.max(0,st.limit-st.time);$('tl').textContent='残り';t.textContent=fmt(r);t.classList.toggle('hurry',r<=10&&!st.won)}
   else{$('tl').textContent='時間';t.textContent=fmt(st.time);t.classList.remove('hurry')}
 }
 
@@ -528,40 +528,40 @@ function update(){
   prevWet=wet;
   const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
   $('fc').textContent=`${f} / ${F}`;
-  $('lv').textContent=st.secret?'秘密の庭':`ステージ ${st.level}`;
+  $('lv').textContent=st.moon?'秘密の庭':`ステージ ${st.level}`;
   $('sz').textContent=`${P.n} × ${P.n}`;
   $('mv').textContent=st.moves;
   showTime();
-  if(st.secret){$('bl').textContent='秘密の満開';$('bs').textContent=`${secretInfo.clears|0}回`}
+  if(st.moon){$('bl').textContent='秘密の満開';$('bs').textContent=`${moonLog.clears|0}回`}
   else{$('bl').textContent='ベスト';const b=best[st.level];$('bs').textContent=b?b+'手':'—'}
-  $('prev').disabled=st.secret||st.level<=1;$('next').disabled=!!st.secret;$('shuf').disabled=!!st.secret;
+  $('prev').disabled=st.moon||st.level<=1;$('next').disabled=!!st.moon;$('shuf').disabled=!!st.moon;
   $('undo').disabled=!st.hist.length||st.won||st.lost;
   $('hint').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
-  $('snd').hidden=!st.secret;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
+  $('snd').hidden=!st.moon;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
   if(!st.won&&!st.lost&&wet.size===N){
     st.won=true;
     $('undo').disabled=true;$('hint').disabled=true;
-    if(st.secret){
-      secretInfo.clears=(secretInfo.clears|0)+1;try{localStorage.setItem('mizumichi-secret',JSON.stringify(secretInfo))}catch(e){}
-      $('bs').textContent=`${secretInfo.clears}回`;showTime();
+    if(st.moon){
+      moonLog.clears=(moonLog.clears|0)+1;try{localStorage.setItem('mizumichi-moon',JSON.stringify(moonLog))}catch(e){}
+      $('bs').textContent=`${moonLog.clears}回`;showTime();
       if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');scrollToWin(3000)}
     }else{
       if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
       $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
       if(prevWet&&st.started){
         setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
-        st.offer=forceSecret||(st.level>=2&&Math.random()<SECRET_CHANCE);forceSecret=false;
+        st.offer=forceMoon||(st.level>=2&&Math.random()<MOON_CHANCE);forceMoon=false;
       }
     }
   }
   const show=st.won||st.lost;$('win').hidden=!show;
   $('call').hidden=true;$('wn2').hidden=true;
-  if(st.secret&&st.won){
+  if(st.moon&&st.won){
     const q=SREFL[st.seed%SREFL.length];
     $('wt').textContent='秘密の庭・満開';$('rt').textContent=q[0];$('rb').textContent=q[1];
     $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'');
     $('wn').textContent='表の庭へ戻る';
-  }else if(st.secret&&st.lost){
+  }else if(st.moon&&st.lost){
     $('wt').textContent='秘密の庭・時間切れ';$('rt').textContent='水が、引いていった。';$('rb').textContent='間に合わなかった夜も、庭は覚えている。また、月の出る夜に。';
     $('ws').textContent=`咲いた花 ${f} / ${F}`;$('wn').textContent='表の庭へ戻る';
   }else if(st.won){
@@ -580,7 +580,7 @@ function load(level,variant,saved){
   document.body.classList.remove('night');AU.stop(.8);
   P=gen(sizeOf(level),level*7919+variant*104729+13);
   const N=P.n*P.n;
-  if(saved&&!saved.secret&&Array.isArray(saved.rot)&&saved.rot.length===N){
+  if(saved&&!saved.moon&&Array.isArray(saved.rot)&&saved.rot.length===N){
     st={level,variant,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,started:!!saved.moves,offer:!!saved.offer};
   }else{
     const rot=scramble();
@@ -589,25 +589,25 @@ function load(level,variant,saved){
   build();update();
 }
 
-function loadSecret(level,sd,saved){
+function loadMoon(level,sd,saved){
   document.body.classList.add('night');
   const n=Math.max(5,Math.min(sizeOf(level)+1,9));
   P=gen(n,sd);
   const N=n*n,limit=n*n*3;
   if(saved&&Array.isArray(saved.rot)&&saved.rot.length===N){
-    st={secret:true,level,variant:0,seed:sd,limit,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,lost:!!saved.lost,started:true};
+    st={moon:true,level,variant:0,seed:sd,limit,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,lost:!!saved.lost,started:true};
     build();if(st.lost)bd.classList.add('dry');update();
   }else{
     const rot=scramble();
-    st={secret:true,level,variant:0,seed:sd,limit,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,lost:false,started:false};
+    st={moon:true,level,variant:0,seed:sd,limit,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,lost:false,started:false};
     build();update();introFx();
     const me=st;setTimeout(()=>{if(st===me)st.started=true},1800);
   }
 }
 
-function enterSecret(){
+function enterMoon(){
   const level=st.level;
-  loadSecret(level,1+Math.floor(Math.random()*2147480000),null);
+  loadMoon(level,1+Math.floor(Math.random()*2147480000),null);
   AU.start();
   const top=bd.getBoundingClientRect().top+scrollY-24;
   if(Math.abs(scrollY-top)>40)scrollTo({top,behavior:calm.matches?'auto':'smooth'});
@@ -635,10 +635,10 @@ function hint(){
   const pool=near.length?near:bad,i=pool[Math.floor(Math.random()*pool.length)];
   let k=1;while(k<4&&rotm(P.base[i],st.rot[i]+k)!==P.base[i])k++;
   st.rot[i]+=k;st.locked.push(i);st.hints++;st.started=true;
-  if(st.secret)st.time+=10;
+  if(st.moon)st.time+=10;
   st.hist=st.hist.filter(h=>h[0]!==i);
   update();
-  if(st.secret&&!st.won&&st.time>=st.limit)lose();
+  if(st.moon&&!st.won&&st.time>=st.limit)lose();
 }
 
 bd.addEventListener('click',e=>{const t=e.target.closest('.t');if(t)turn(+t.dataset.i,e.shiftKey?-1:1)});
@@ -652,28 +652,28 @@ bd.addEventListener('keydown',e=>{
 });
 $('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won||st.lost)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()};
 $('hint').onclick=hint;
-$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.secret?st.hints:0;st.locked=[];st.hist=[];if(!st.secret){st.time=0;st.started=false}st.won=false;update()};
-$('shuf').onclick=()=>{if(!st.secret)load(st.level,st.variant+1)};
-$('prev').onclick=()=>{if(!st.secret&&st.level>1)load(st.level-1,0)};
-$('next').onclick=()=>{if(!st.secret)load(st.level+1,0)};
-$('wn').onclick=()=>{if(st.secret)load(st.level+1,0);else if(st.offer)enterSecret();else load(st.level+1,0)};
+$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.moon?st.hints:0;st.locked=[];st.hist=[];if(!st.moon){st.time=0;st.started=false}st.won=false;update()};
+$('shuf').onclick=()=>{if(!st.moon)load(st.level,st.variant+1)};
+$('prev').onclick=()=>{if(!st.moon&&st.level>1)load(st.level-1,0)};
+$('next').onclick=()=>{if(!st.moon)load(st.level+1,0)};
+$('wn').onclick=()=>{if(st.moon)load(st.level+1,0);else if(st.offer)enterMoon();else load(st.level+1,0)};
 $('wn2').onclick=()=>load(st.level+1,0);
 $('snd').onclick=()=>AU.setOn(!AU.on);
 setInterval(()=>{
   if(!st||document.hidden)return;
-  if(st.secret){
+  if(st.moon){
     if(st.started&&!st.won&&!st.lost){st.time++;const r=st.limit-st.time;AU.hurry=r<=15;showTime();if(r<=0)lose()}
     return;
   }
   if(st.started&&!st.won){st.time++;showTime()}
 },1000);
 setInterval(save,5000);
-addEventListener('hashchange',()=>{if(location.hash==='#secret'&&st&&!st.secret)enterSecret()});
+addEventListener('hashchange',()=>{if(location.hash==='#secret'&&st&&!st.moon)enterMoon()});
 
 let d=null;
 try{d=JSON.parse(localStorage.getItem('mizumichi-state')||'null')}catch(e){d=null}
-if(forceSecret){forceSecret=false;load(d&&d.level>0?d.level:1,0);enterSecret()}
-else if(d&&d.secret&&d.level>0&&d.seed)loadSecret(d.level,d.seed,d);
+if(forceMoon){forceMoon=false;load(d&&d.level>0?d.level:1,0);enterMoon()}
+else if(d&&d.moon&&d.level>0&&d.seed)loadMoon(d.level,d.seed,d);
 else if(d&&d.level>0)load(d.level,d.variant|0,d);
 else load(1,0);
 }
