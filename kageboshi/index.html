@@ -82,6 +82,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .cube-r{fill:#ddd4c3}
 .cube-l{fill:#cbc1ae}
 .cube-e{fill:none;stroke:#9e9483;stroke-width:.9;stroke-linejoin:round}
+.cube{pointer-events:visiblePainted}
 .lock .cube-t{fill:#e7dccb}
 .shadow{fill:#2a2723;opacity:.72;transition:opacity .6s}
 .target{fill:none;stroke:#1a1a1a;stroke-width:1.4;stroke-dasharray:5 4;stroke-linejoin:round;transition:opacity .8s}
@@ -239,22 +240,58 @@ function buildScene(){
   el('g',{id:'fx','pointer-events':'none'},sc);
 }
 
+/* 滑らかな動き（2026-12-11 オーナー「滑らかな動きにしたい」）：増えた積み木は上から静かに降り、減った積み木は浮いて消える。
+   壁の影は、前の形から新しい形へ伸び縮みする。動きを減らす設定では、どれも出さない。 */
+let shownH=null,shownSh={L:null,R:null},shAnim=0;
+const moving=()=>!calm.matches&&!!Element.prototype.animate;
+function cube(c,x,y,z){
+  const g=el('g',{class:'cube'},c);
+  el('polygon',{class:'cube-l',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},g);
+  el('polygon',{class:'cube-r',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},g);
+  el('polygon',{class:'cube-e',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},g);
+  el('polygon',{class:'cube-e',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},g);
+  el('polygon',{class:'cube-t',points:pts([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]])},g);
+  el('polygon',{class:'cube-e',points:pts([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]])},g);
+  return g;
+}
 function drawCols(){
-  const n=P.n,g=$('cols');g.innerHTML='';
+  const n=P.n,g=$('cols'),was=shownH,anim=was&&moving();g.innerHTML='';
+  let k=0;
   const order=[];for(let x=0;x<n;x++)for(let y=0;y<n;y++)order.push([x,y]);
   order.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
   for(const[x,y]of order){
     const i=x*n+y,h=st.H[i];
     const c=el('g',{class:'col'+(st.locked.includes(i)?' lock':''),'data-i':i},g);
     el('polygon',{class:'hit',points:pts([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]])},c);
+    const h0=was?was[i]:h;
     for(let z=0;z<h;z++){
-      el('polygon',{class:'cube-l',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},c);
-      el('polygon',{class:'cube-r',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},c);
-      el('polygon',{class:'cube-e',points:pts([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]])},c);
-      el('polygon',{class:'cube-e',points:pts([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]])},c);
+      const q=cube(c,x,y,z);
+      if(anim&&z>=h0){const dl=(z-h0)*70+Math.min(k,6)*25;q.animate([{transform:`translateY(${(-Z*1.1).toFixed(1)}px)`,opacity:0},{transform:'translateY(2px)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:300,delay:dl,easing:'cubic-bezier(.25,.8,.35,1)',fill:'backwards'})}
     }
-    if(h>0){el('polygon',{class:'cube-t',points:pts([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]])},c);el('polygon',{class:'cube-e',points:pts([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]])},c)}
+    if(anim&&h0>h){
+      for(let z=h;z<h0;z++){
+        const q=cube(c,x,y,z);q.setAttribute('pointer-events','none');
+        q.animate([{transform:'none',opacity:1},{transform:`translateY(${(-Z*.45).toFixed(1)}px)`,opacity:0}],{duration:240,delay:(h0-1-z)*40+Math.min(k,8)*15,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=()=>q.remove();
+      }
+    }
+    if(anim&&h!==h0)k++;
   }
+  shownH=st.H.slice();
+}
+/* 影の形を、前の点の並びから新しい並びへ（点の数は盤の大きさで決まるので、そのまま補間できる） */
+function setShadows(L,R){
+  const to={L:wallPath(L,'L').map(p=>iso(...p)),R:wallPath(R,'R').map(p=>iso(...p))};
+  const from=shownSh;shownSh=to;
+  const put=(id,a)=>$(id).setAttribute('points',a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+  cancelAnimationFrame(shAnim);
+  if(!from.L||!moving()||from.L.length!==to.L.length){put('sL',to.L);put('sR',to.R);return}
+  const t0=performance.now(),D=320,ease=t=>1-Math.pow(1-t,3);
+  const step=now=>{
+    const t=Math.min(1,(now-t0)/D),e=ease(t),mix=(a,b)=>a.map((p,j)=>[p[0]+(b[j][0]-p[0])*e,p[1]+(b[j][1]-p[1])*e]);
+    put('sL',mix(from.L,to.L));put('sR',mix(from.R,to.R));
+    if(t<1)shAnim=requestAnimationFrame(step);
+  };
+  shAnim=requestAnimationFrame(step);
 }
 
 /* 見取り図：部屋と同じ向きの、上から見た床 */
@@ -293,8 +330,7 @@ function drawPlan(pr){
 
 function update(){
   const n=P.n,pr=profiles(st.H,n);
-  $('sL').setAttribute('points',pts(wallPath(pr.L,'L')));
-  $('sR').setAttribute('points',pts(wallPath(pr.R,'R')));
+  setShadows(pr.L,pr.R);
   const okL=same(pr.L,P.L),okR=same(pr.R,P.R);
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
   drawCols();drawPlan(pr);
@@ -343,7 +379,7 @@ function finishFx(){
 function save(){try{localStorage.setItem('kageboshi-state',JSON.stringify(st))}catch(e){}}
 
 function load(level,variant,saved){
-  P=gen(level,variant);
+  P=gen(level,variant);shownH=null;shownSh={L:null,R:null};
   const N=P.n*P.n;
   if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant){
     st={level,variant,H:saved.H.map(v=>Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
