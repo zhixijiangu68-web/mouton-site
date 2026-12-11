@@ -1,7 +1,7 @@
 // みずみち・全国ランキング（Cloudflare Worker + D1）。2026-12-10 オーナー「ランキング機能も欲しい」→「両方（端末→全国の順）」。
 // 記録を受け取ると、盤をページと同じ手順で作り直し、送られた手の並びで本当に満開になるかを確かめてから載せる。
 // 名前は12文字まで。URL・メールアドレス・不適切な言葉は断る。連続の投稿は、IP をハッシュにした値で数えて止め、1日で消す。
-import { makeBoard, replay, sizeOf, moonSizeOf, normalSeed } from './puzzle.js';
+import { makeBoard, replay, sizeOf, moonSizeOf, normalSeed, optOf } from './puzzle.js';
 
 const BOARDS = ['n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'moon'];
 const DEFAULT_NAME = '名無しの庭師';
@@ -44,7 +44,7 @@ export function checkScore(b) {
   if (!Number.isInteger(secs) || secs < 1 || secs > 86400) return { error: 'bad_secs' };
   if (!Array.isArray(hist) || hist.length !== moves) return { error: 'bad_hist' };
   if (secs * 1000 < moves * 120) return { error: 'too_fast' };
-  let n, sd, remain = null;
+  let n, sd, opt = {}, remain = null;
   if (board === 'moon') {
     n = moonSizeOf(level);
     sd = b.seed;
@@ -58,8 +58,9 @@ export function checkScore(b) {
     if (!Number.isInteger(variant) || variant < 0 || variant > 9999) return { error: 'bad_variant' };
     if (board !== 'n' + n) return { error: 'board_mismatch' };
     sd = normalSeed(level, variant);
+    opt = optOf(level);
   }
-  const P = makeBoard(n, sd);
+  const P = makeBoard(n, sd, opt);
   if (!replay(P, hist)) return { error: 'not_solved' };
   return { board, name, moves, secs, remain, level, player: b.player, n };
 }

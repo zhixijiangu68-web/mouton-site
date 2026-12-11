@@ -78,6 +78,10 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
     <h2 id="h-all">これまで</h2>
     <dl class="stats" id="all"></dl>
   </section>
+  <section aria-labelledby="h-day">
+    <h2 id="h-day">今日の庭</h2>
+    <dl class="stats" id="day"></dl>
+  </section>
   <section aria-labelledby="h-moon">
     <h2 id="h-moon">秘密の庭</h2>
     <dl class="stats" id="moon"></dl>
@@ -116,6 +120,11 @@ function draw(){
   let best={};try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
   const highest=Math.max(S.highest,...Object.keys(best).map(Number).filter(Number.isFinite),0);
   stats($('all'),[['満開した庭',S.normal,'面'],['いちばん先',highest?`ステージ ${highest}`:'—'],['遊んだ日',S.days,'日'],['続けて遊んだ日',S.streak,'日'],['回した石',S.moves,'手'],['遊んだ時間',fmt(S.time)],['使ったヒント',S.hints,'回'],['はじめた日',S.first||'—']]);
+  let dl={};try{dl=JSON.parse(localStorage.getItem('mizumichi-days')||'{}')||{}}catch(e){dl={}}
+  const dk=Object.keys(dl).sort(),jst=()=>new Date(Date.now()+9*36e5),key=d=>d.toISOString().slice(0,10);
+  let ds=0;{const d=jst();if(!dl[key(d)])d.setUTCDate(d.getUTCDate()-1);while(dl[key(d)]){ds++;d.setUTCDate(d.getUTCDate()-1)}}
+  const dbest=dk.filter(k=>!dl[k].h).reduce((a,k)=>Math.min(a,dl[k].m),Infinity);
+  stats($('day'),[['満開にした日',dk.length,'日'],['続けて満開',ds,'日'],['今日',dl[key(jst())]?`満開・${dl[key(jst())].m}手`:'まだ'],['いちばん少ない手数',Number.isFinite(dbest)?dbest:'—',Number.isFinite(dbest)?'手':'']]);
   const rate=S.moon.tries?Math.round(S.moon.clears/S.moon.tries*100)+'%':'—';
   stats($('moon'),[['開いた',S.moon.tries,'回'],['満開',S.moon.clears,'回'],['時間切れ',S.moon.fails,'回'],['満開の割合',rate],['月の帖',M?`${M.count()} / ${M.WORDS.length}`:'—']]);
   const b=$('boards');b.replaceChildren();
@@ -131,7 +140,7 @@ function draw(){
   if(!S.boards.bySize.length){const p=document.createElement('p');p.className='none';p.textContent='まだ、順位に入る満開がない。ヒントを使わずに満開にすると、ここに並ぶ。';b.prepend(p)}
   const ul=$('recent');ul.replaceChildren();
   if(!S.recent.length){const li=document.createElement('li');li.innerHTML='<span class="k">まだ記録がない</span>';ul.appendChild(li)}
-  for(const r of S.recent){const li=document.createElement('li');const k=document.createElement('span');k.className='k';k.textContent=`${r.d}　${r.s?'秘密の庭':'ステージ '+r.lv}`;const v=document.createElement('span');v.textContent=`${r.n}×${r.n}・${r.m}手・${fmt(r.t)}`+(r.h?`・ヒント${r.h}`:'');li.append(k,v);ul.appendChild(li)}
+  for(const r of S.recent){const li=document.createElement('li');const k=document.createElement('span');k.className='k';k.textContent=`${r.d}　${r.s?'秘密の庭':r.dy?'今日の庭':'ステージ '+r.lv}`;const v=document.createElement('span');v.textContent=`${r.n}×${r.n}・${r.m}手・${fmt(r.t)}`+(r.h?`・ヒント${r.h}`:'');li.append(k,v);ul.appendChild(li)}
 }
 if(R.online()){
   $('zen').hidden=false;$('rnote').lastChild.textContent='';$('rnote').querySelector('br').remove();
