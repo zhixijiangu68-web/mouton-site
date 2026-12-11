@@ -28,6 +28,7 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-11（ゲーム部長）：見取り図の縁に、壁ごとの影のお題の高さを数字で出した（どの列が合っていないかが分かるように）。
    見た目はみずみちと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・木。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc}
 *{box-sizing:border-box;min-width:0}
@@ -95,6 +96,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pc text{font-family:"Noto Serif JP",serif;font-size:17px;fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pc text.zero{fill:#a59c8c;font-size:13px}
 .sweep{pointer-events:none}
+/* 見取り図の縁の数字（2026-12-11）：その列が壁に落とす影の、お題の高さ。合うと薄く、高すぎると朱、足りないと墨 */
+.clue{font-family:"Noto Serif JP",serif;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1a1a1a;transition:fill .4s,opacity .4s}
+.clue.ok{fill:#a59c8c;opacity:.7}
+.clue.over{fill:#b0413e}
 @media(prefers-reduced-motion:reduce){.win.rise{animation:none}.shadow,.target,.target-halo{transition:none}}
 </style>
 </head>
@@ -126,7 +131,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
   </div>
   <div class="plan">
     <p class="plan-cap">床の見取り図</p>
-    <svg id="pl" role="group" aria-label="床の見取り図。升目を押すと積み木が一つ増える"></svg>
+    <svg id="pl" role="group" aria-label="床の見取り図。升目を押すと積み木が一つ増える。縁の数字は、壁の影のお題の高さ"></svg>
   </div>
   <div class="tools">
     <button id="undo" type="button">元に戻す</button>
@@ -137,6 +142,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
   <details class="how">
     <summary>遊び方</summary>
     <p>床の升目を押すと、積み木が一つ増えます。いちばん高くなったら、次に押すと空に戻ります。右クリックか Shift+クリックで一つ減ります。上の部屋の絵でも、下の見取り図でも置けます。</p>
+    <p>見取り図の縁の数字は、その列が壁に落とす影の、お題の高さです。左上の縁が左の壁、右上の縁が右の壁。合うと薄くなり、高すぎると朱になります。</p>
     <p>左の壁には、手前から見た影。右の壁には、横から見た影が映ります。二つの壁の影が、どちらも点線とぴったり重なったら完成です。合った壁から、点線が消えます。</p>
     <p>片方の壁だけなら、合わせ方は何通りもあります。両方そろう置き方を探してください。ヒントは、升目を一つ正しい高さにして固定します。ヒントを使った面は、ベストに残りません。</p>
   </details>
@@ -256,9 +262,15 @@ const PU=40,PC=PU*.866,PS=PU*.5;
 const piso=(x,y)=>[(x-y)*PC,(x+y)*PS];
 const ppts=a=>a.map(([x,y])=>piso(x,y).map(v=>v.toFixed(1)).join(',')).join(' ');
 function buildPlan(){
-  const n=P.n,M=6;
-  pl.setAttribute('viewBox',`${(-n*PC-M).toFixed(1)} ${-M} ${(2*n*PC+2*M).toFixed(1)} ${(n*PU+2*M).toFixed(1)}`);
+  const n=P.n,M=6,CM=30;
+  pl.setAttribute('viewBox',`${(-n*PC-M-CM).toFixed(1)} ${-M-CM*.6} ${(2*n*PC+2*M+2*CM).toFixed(1)} ${(n*PU+2*M+CM*.6).toFixed(1)}`);
   pl.innerHTML='';
+  /* 左の壁（x=0 の縁）には y ごと、右の壁（y=0 の縁）には x ごとの、お題の高さ */
+  for(let k=0;k<n;k++){
+    const[lx,ly]=piso(-.62,k+.5),[rx,ry]=piso(k+.5,-.62);
+    el('text',{class:'clue',id:'cL'+k,x:lx.toFixed(1),y:ly.toFixed(1)},pl).textContent=String(P.L[k]);
+    el('text',{class:'clue',id:'cR'+k,x:rx.toFixed(1),y:ry.toFixed(1)},pl).textContent=String(P.R[k]);
+  }
   for(let x=0;x<n;x++)for(let y=0;y<n;y++){
     const i=x*n+y,[cx,cy]=piso(x+.5,y+.5);
     const g=el('g',{class:'pc','data-i':i,tabindex:0,role:'button'},pl);
@@ -266,8 +278,11 @@ function buildPlan(){
     el('text',{x:cx.toFixed(1),y:cy.toFixed(1)},g);
   }
 }
-function drawPlan(){
+function drawPlan(pr){
   const n=P.n;
+  for(let k=0;k<n;k++)for(const[w,cur,goal]of[['L',pr.L[k],P.L[k]],['R',pr.R[k],P.R[k]]]){
+    const c=$('c'+w+k);c.setAttribute('class','clue'+(cur===goal?' ok':cur>goal?' over':''));
+  }
   pl.querySelectorAll('.pc').forEach(g=>{
     const i=+g.dataset.i,h=st.H[i],t=g.querySelector('text');
     t.textContent=h?String(h):'・';t.setAttribute('class',h?'':'zero');
@@ -282,7 +297,7 @@ function update(){
   $('sR').setAttribute('points',pts(wallPath(pr.R,'R')));
   const okL=same(pr.L,P.L),okR=same(pr.R,P.R);
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
-  drawCols();drawPlan();
+  drawCols();drawPlan(pr);
   $('wc').textContent=`${(okL?1:0)+(okR?1:0)} / 2`;
   $('lv').textContent=`ステージ ${st.level}`;
   $('sz').textContent=`${n} × ${n}`;
