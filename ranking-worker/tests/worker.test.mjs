@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import handler, { cleanName, checkScore } from '../src/index.js';
-import { makeBoard, replay, rotm, sizeOf, moonSizeOf, normalSeed } from '../src/puzzle.js';
+import { makeBoard, replay, rotm, sizeOf, moonSizeOf, normalSeed, optOf } from '../src/puzzle.js';
 
 // ページ（mizumichi/index.html）の盤づくりを取り出して、サーバーと同じ盤になるかを比べる
 const page = readFileSync(new URL('../../mizumichi/index.html', import.meta.url), 'utf8');
 const pick = re => page.match(re)[0];
 const lib = [pick(/const DIRS=.*\n/), pick(/const OPP=.*\n/), pick(/const rotm=.*\n/), pick(/const pop=.*\n/), 'let seed=1;\n', pick(/const rnd=.*\n/),
-  pick(/function gen\(n,sd\)\{[\s\S]*?\n\}\n/), pick(/function grow1\(n\)\{[\s\S]*?\n\}\n/), pick(/function flow\(rot\)\{[\s\S]*?\n\}\n/), pick(/function scramble\(\)\{[\s\S]*?\n\}\n/)].join('');
-const pageBoard = new Function(lib + ';return (n,sd)=>{P=gen(n,sd);const init=scramble();return {base:P.base,sp:P.sp,init}};var P;')();
+  pick(/const optOf=.*\n/), pick(/function gen\(n,sd,opt\)\{[\s\S]*?\n\}\n/), pick(/function grow1\(n,two\)\{[\s\S]*?\n\}\n/), pick(/function flow\(rot\)\{[\s\S]*?\n\}\n/), pick(/function scramble\(\)\{[\s\S]*?\n\}\n/)].join('');
+const pageBoard = new Function(lib + ';return (n,sd,opt)=>{P=gen(n,sd,opt);const init=scramble();return {base:P.base,sp:P.sp,sps:P.sps,fixed:P.fixed,init}};var P;')();
 
 // 満開にする手の並び（ページの st.hist と同じ形：[石, 戻すときの向き]）
 function solveHist(B) {
@@ -20,10 +20,13 @@ function solveHist(B) {
 }
 
 test('the server builds the same boards as the page', () => {
-  for (const [level, variant] of [[1, 0], [2, 0], [5, 3], [11, 1], [17, 0]]) {
-    const n = sizeOf(level), sd = normalSeed(level, variant);
-    const a = makeBoard(n, sd), b = pageBoard(n, sd);
-    assert.deepEqual(a.base, b.base); assert.equal(a.sp, b.sp); assert.deepEqual(a.init, b.init);
+  for (const [level, variant] of [[1, 0], [2, 0], [4, 2], [5, 3], [8, 0], [9, 0], [11, 1], [17, 0], [40, 7]]) {
+    const n = sizeOf(level), sd = normalSeed(level, variant), opt = optOf(level);
+    const a = makeBoard(n, sd, opt), b = pageBoard(n, sd, opt);
+    assert.deepEqual(a.base, b.base); assert.deepEqual(a.sps, b.sps); assert.deepEqual(a.fixed, b.fixed); assert.deepEqual(a.init, b.init);
+    assert.equal(a.sps.length, level >= 9 ? 2 : 1, 'springs at ' + level);
+    assert.equal(a.fixed.length, level >= 5 ? Math.floor(n * n / 8) : 0, 'fixed at ' + level);
+    for (const i of a.fixed) assert.equal(a.init[i], 0);
   }
   for (const sd of [1, 777, 123456789, 2147480000]) {
     const n = moonSizeOf(6), a = makeBoard(n, sd), b = pageBoard(n, sd);
@@ -38,6 +41,9 @@ test('replay accepts a real solution and rejects fakes', () => {
   assert.equal(replay(B, []), false);
   assert.equal(replay(B, [[99, -1]]), false);
   assert.equal(replay(B, [[0, 2]]), false);
+  const F = makeBoard(sizeOf(9), normalSeed(9, 0), optOf(9)), fh = solveHist(F);
+  assert.equal(replay(F, fh), true);
+  assert.equal(replay(F, [[F.fixed[0], -1], [F.fixed[0], -1], [F.fixed[0], -1], [F.fixed[0], -1], ...fh]), false);
 });
 
 test('names are cleaned and bad names refused', () => {

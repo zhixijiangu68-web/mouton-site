@@ -22,7 +22,7 @@ window.MZ_REC = (() => {
     o.last = d;
     if (!o.days.includes(d)) { o.days.push(d); if (o.days.length > 800) o.days = o.days.slice(-800); }
   }
-  // 満開を一つ残す。run = { s: 0|1（秘密の庭か）, lv, n（盤の大きさ）, m（手数）, t（秒）, h（ヒント）, r（秘密の庭の残り秒） }
+  // 満開を一つ残す。run = { s: 0|1（秘密の庭か）, dy: 1（今日の庭。lv は 0）, lv, n（盤の大きさ）, m（手数）, t（秒）, h（ヒント）, r（秘密の庭の残り秒） }
   function add(run) {
     const o = read(); touch(o);
     o.clears++; o.moves += run.m | 0; o.time += run.t | 0; o.hints += run.h | 0;
@@ -47,7 +47,7 @@ window.MZ_REC = (() => {
   // ランキング（この端末）。ヒントを使った満開は、手数と時間の順位に入れない
   function boards(o) {
     o = o || read();
-    const plain = o.runs.filter(r => !r.s && !r.h);
+    const plain = o.runs.filter(r => !r.s && !r.h && !r.dy);
     const sizes = [...new Set(plain.map(r => r.n))].sort((a, b) => a - b);
     const bySize = sizes.map(n => {
       const list = plain.filter(r => r.n === n);
@@ -66,7 +66,7 @@ window.MZ_REC = (() => {
       const list = o.runs.filter(r => r.s).map(r => r.r | 0).sort((a, b) => b - a);
       return { kind: 'moon', place: list.indexOf(run.r | 0) + 1, of: list.length };
     }
-    if (run.h) return null;
+    if (run.h || run.dy) return null;
     const list = o.runs.filter(r => !r.s && !r.h && r.n === run.n).map(r => r.m).sort((a, b) => a - b);
     return { kind: 'moves', place: list.indexOf(run.m) + 1, of: list.length };
   }
