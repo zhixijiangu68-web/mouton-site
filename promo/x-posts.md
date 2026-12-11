@@ -6339,7 +6339,7 @@ Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は�
 | 12/9（水） | 朝 | XC-20 | 哲学 | sartre |  |  |
 | 12/10（木） | 朝 | XC-21 | 哲学 | action-bias |  |  |
 | 12/11（金） | 朝 | XC-36 | 哲学 | kierkegaard |  | 余白の型（XC-22 から差し替え） |
-| 12/12（土） | 朝 | XC-23 | 哲学 | nietzsche |  |  |
+| 12/12（土） | 朝 | XC-40 | 哲学 | nietzsche |  | 余白の型（XC-23 から差し替え） |
 | 12/13（日） | 朝 | XC-24 | 哲学 | stoicism |  |  |
 | 12/14（月） | 朝 | XC-25 | 哲学 | absorption-freedom-action |  |  |
 | 12/15（火） | 朝 | XC-26 | 哲学 | spinoza |  |  |
@@ -6353,3 +6353,4 @@ Linux のログは、管理者の権限があれば消せる。MITRE ATT&CK は�
 | 12/23（水） | 朝 | XC-34 | 哲学 | spinoza |  |  |
 | 12/24（木） | 朝 | XC-35 | 哲学 | camus-sisyphus |  |  |
 | 12/25（金） | 朝 | XC-41 | 哲学 | sartre |  | 余白の型 |
+| 12/26（土） | 朝 | XC-38 | 哲学 | stoicism |  | 余白の型 |
