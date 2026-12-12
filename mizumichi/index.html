@@ -183,6 +183,8 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
 .rip{fill:none;stroke:#cfe0f3;stroke-width:1.5;animation:rip 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes rip{from{transform:scale(.3);opacity:.7}to{transform:scale(1);opacity:0}}
 .bud,.pe,.sta{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .7s}
+/* 水が泉から順に流れていく（2026-12-13 ゲーム部長。オーナー 12/11「滑らかな動きにしたい」）：新しく水の通る石に、泉からの近さで遅れ（--d）を付ける。引くときは遅らせない */
+.t .w,.t .wc,.t .sh,.t .gl,.t .bud,.t .pe,.t .sta{transition-delay:var(--d,0ms)}
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
@@ -636,14 +638,34 @@ function showTime(){
 
 function scrollToWin(delay){setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},delay)}
 
+/* 泉からの近さ（水が何枚目の石で届くか） */
+function depth(rot){
+  const n=P.n,d=new Map(P.sps.map(s=>[s,0])),q=P.sps.slice();
+  while(q.length){
+    const i=q.shift(),m=rotm(P.base[i],rot[i]),x=i%n,y=(i/n)|0;
+    for(const[dx,dy,b]of DIRS){
+      if(!(m&b))continue;
+      const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=n||Y>=n)continue;
+      const j=Y*n+X;if(d.has(j))continue;
+      if(rotm(P.base[j],rot[j])&OPP[b]){d.set(j,d.get(i)+1);q.push(j)}
+    }
+  }
+  return d;
+}
+let spread=0;
 function update(){
   const wet=flow(st.rot),N=P.n*P.n;
+  const dp=prevWet&&!calm.matches?depth(st.rot):null,fresh=dp?[...wet].filter(i=>!prevWet.has(i)):[];
+  let lo=Infinity,hi=-Infinity;for(const i of fresh){lo=Math.min(lo,dp.get(i));hi=Math.max(hi,dp.get(i))}
+  const stepMs=fresh.length?Math.min(70,1100/Math.max(1,hi-lo)):0,delayOf=i=>dp&&fresh.includes(i)?Math.round((dp.get(i)-lo)*stepMs):0;
+  spread=fresh.length?Math.round((hi-lo)*stepMs):0;
   tiles.forEach((t,i)=>{
+    t.style.setProperty('--d',delayOf(i)+'ms');
     t.classList.toggle('wet',wet.has(i));
     t.classList.toggle('lock',st.locked.includes(i));
     t.querySelector('.r').style.transform=`rotate(${st.rot[i]*90}deg)`;
   });
-  if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120)});
+  if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120+delayOf(i))});
   const was=prevWet;prevWet=wet;
   const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
   $('fc').textContent=`${f} / ${F}`;
@@ -668,13 +690,13 @@ function update(){
       $('bs').textContent=`${moonLog.clears}回`;showTime();
       if(MOON){st.word=MOON.pick(st.seed);const r=MOON.stamp(st.word);st.stampNew=r.isNew;st.stampDate=r.date;st.stampCount=r.count}
       if(REC&&st.started)st.rank=REC.add({s:1,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints,r:Math.max(0,st.limit-st.time)});
-      if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
+      if(st.started){setTimeout(()=>finishFx(true),250+spread);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
     }else if(st.day){
       if(was&&st.started){
         const o=dayLog[st.day];
         if(!o||(!st.hints&&(o.h||st.moves<o.m))){dayLog[st.day]={m:st.moves,t:st.time,h:st.hints};try{localStorage.setItem('mizumichi-days',JSON.stringify(dayLog))}catch(e){}}
         $('bs').textContent=dayLog[st.day].m+'手';
-        setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        setTimeout(()=>finishFx(false),250+spread);$('win').classList.add('rise');scrollToWin(2800);
         if(REC)st.rank=REC.add({s:0,dy:1,lv:0,n:P.n,m:st.moves,t:st.time,h:st.hints});
       }
     }else{
@@ -682,7 +704,7 @@ function update(){
       if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
       $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
       if(was&&st.started){
-        setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        setTimeout(()=>finishFx(false),250+spread);$('win').classList.add('rise');scrollToWin(2800);
         if(REC)st.rank=REC.add({s:0,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints});
         st.offer=forceMoon||(st.level>=2&&Math.random()<MOON_CHANCE);forceMoon=false;
       }
