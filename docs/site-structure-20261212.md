@@ -50,3 +50,4 @@
 ## 済んだこと
 
 - 2026-12-12：X 部長をサイト構成部に作り替え、この文書を書いた
+- 2026-12-14：英語版 1。いまの記事の英訳の1本目（棚「考え」の iroke-pressure → `src/en/articles/iroke-pressure.html`）。大人版の枠（`renewal.njk`・`renewal-article.njk`）を lang が en のとき英語の言葉にした（メニュー・フッター・棚の名前・更新日・目次・戻る）。英語のページは noindex のまま、入口もまだ出さない（1 / 5）

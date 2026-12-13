@@ -5,6 +5,18 @@ bodyClass: rn
 ---
 {#- 2026-10-21 作り直し（docs/site-renewal-20261021.md）。新しいページの枠：ヘッダー、本文、フッターだけ。演出は入れない。
     メニューは2つ（ムートンについて・アーカイブ。2026-11-04、セキュリティの個人研究サイトに変えたときに理解度テストを外した。test.html は残す）。記事の一覧と検索はトップにある（journal.html も同じ一覧を出す）。 #}
+{%- if lang == 'en' %}
+{#- 2026-12-14 英語版の大人版のページ（en/）。英語のページがある先だけにつなぐ。日本語版への入口は残す #}
+<a class="rn-skip" href="#main">Skip to content</a>
+<header class="rn-header">
+  <div class="rn-wrap rn-header-in">
+    <a class="rn-brand" href="index.html">MOUTON</a>
+    <nav class="rn-nav" aria-label="Menu">
+      <a href="../index.html" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+{%- else %}
 <a class="rn-skip" href="#main">本文へスキップ</a>
 <header class="rn-header">
   <div class="rn-wrap rn-header-in">
@@ -16,9 +28,22 @@ bodyClass: rn
     </nav>
   </div>
 </header>
+{%- endif %}
 <main id="main">
 {{ content | safe }}
 </main>
+{%- if lang == 'en' %}
+<footer class="rn-footer">
+  <div class="rn-wrap rn-footer-in">
+    <a class="rn-brand rn-brand--small" href="index.html">MOUTON</a>
+    <nav class="rn-footer-links" aria-label="About this site">
+      <a href="operator.html">About the operator</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+{%- else %}
 <footer class="rn-footer">
   <div class="rn-wrap rn-footer-in">
     <a class="rn-brand rn-brand--small" href="index.html">MOUTON</a>
@@ -30,3 +55,4 @@ bodyClass: rn
     </nav>
   </div>
 </footer>
+{%- endif %}

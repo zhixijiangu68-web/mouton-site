@@ -47,6 +47,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('isoDate', d => ymd(new Date(d)).join('-'));
   eleventyConfig.addFilter('dotDate', d => ymd(new Date(d)).join('.'));
   eleventyConfig.addFilter('ym', d => ymd(new Date(d)).slice(0, 2).join('-'));
+  // 英語版の大人版の記事（2026-12-14）：「December 5, 2026」
+  eleventyConfig.addFilter('enDate', d => { const [y, m, day] = ymd(new Date(d)); return `${['January','February','March','April','May','June','July','August','September','October','November','December'][Number(m) - 1]} ${Number(day)}, ${y}`; });
   eleventyConfig.addFilter('jaDate', d => { const [y, m, day] = ymd(new Date(d)); return `${y}年${Number(m)}月${Number(day)}日`; });
 
   // 2026-10-21 作り直し：記事の判定表。front matter の claims（claim・verdict・certainty・basis・refs）から作る。
@@ -128,7 +130,7 @@ export default function (eleventyConfig) {
   // 判定表がない記事では、最初の h2 の前に置く。見出しが3つ未満なら出さない。動きは足さない（<details> だけ）。
   const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // 2026-12-06 オーナー「サイトに載せるときは、目次を一番上に載せたい」（棚「考え」）：top のときは本文のいちばん上に、開いた状態で置く。
-  eleventyConfig.addFilter('withToc', (html, top = false) => {
+  eleventyConfig.addFilter('withToc', (html, top = false, en = false) => {
     html = String(html);
     // 置く場所：判定表のすぐ下。判定表がなければ最初の h2 の前。目次には、その場所より下の h2 だけを並べる
     const table = html.indexOf('<div class="rn-table-wrap"><table class="rn-verdicts">');
@@ -141,7 +143,7 @@ export default function (eleventyConfig) {
       return m;
     });
     if (items.length < 3) return html;
-    return `${html.slice(0, at)}<details class="rn-toc"${top ? ' open' : ''}><summary>目次（${items.length}）</summary><ol>${items.join('')}</ol></details>${html.slice(at)}`;
+    return `${html.slice(0, at)}<details class="rn-toc"${top ? ' open' : ''}><summary>${en ? `Contents (${items.length})` : `目次（${items.length}）`}</summary><ol>${items.join('')}</ol></details>${html.slice(at)}`;
   });
   // 問題のある今の記事（src/_data/understanding/<ファイル名>.json）を、collections.current の順に。
   // 各問の section（記事の h2 と同じ文字）を、記事の節へのリンク（<ファイル名>.html#s-N）にする。見出しは記事の本文（layout の前）から sectionIds と同じ数え方で探す。
