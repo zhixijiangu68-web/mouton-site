@@ -176,6 +176,9 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .lock .edge{stroke:#8f887a;stroke-dasharray:3 4}
 .lock{cursor:default}
 .fix{cursor:default}.fix .edge{stroke:#6f6552;stroke-width:2}
+/* 自分で固定した石（2026-12-13）：左上に墨の点。動きは付けない */
+.t .mk{fill:var(--ink);opacity:0}.mark .mk{opacity:.75}.mark{cursor:default}
+.tools button[aria-pressed="true"]{text-decoration-color:var(--ink)}
 .rope path{fill:none;stroke:#b49c63;stroke-width:3.2;stroke-linecap:round}.rope .z{stroke:#f4efe2;stroke-width:1.6}
 body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
 .nope .edge{stroke:var(--red);stroke-width:3;transition:none}
@@ -233,6 +236,7 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
   <div class="tools">
     <button id="undo" type="button">元に戻す</button>
     <button id="hint" type="button">ヒント</button>
+    <button id="mark" type="button" aria-pressed="false">固定 オフ</button>
     <button id="reset" type="button">最初から</button>
     <button id="shuf" type="button">別の配置</button>
     <button id="back" type="button" hidden>表の庭へ戻る</button>
@@ -247,6 +251,7 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
     <summary>遊び方</summary>
     <p>成績と、この端末の中のランキングは「記録」で見られます。ヒントを使わずに満開にすると、全国ランキングにも載せられます（名前は12文字まで。載せるのは名前と記録だけです）。</p>
     <p>石をタップすると右に90°回ります。長押し・右クリック・Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。Z で一手戻せます。</p>
+    <p>「固定」をオンにしてから石をタップすると、その石を固定できます（左上に点が付き、回らなくなります）。もう一度タップすると外れます。向きが合った石を押し間違えないための印で、記録には影響しません。キーボードでは F です。</p>
     <p>ステージ5から、注連縄を巻いた「動かない石」が出てきます。はじめから正しい向きで、回せません。ステージ9からは、泉がふたつになります。</p>
     <p>「今日の庭」は、日付ごとに変わる一面です。同じ日に遊ぶ人は、みんな同じ庭を解きます。満開にした日が続くと、続いた日数が出ます。</p>
     <p>「庭を選ぶ」から、満開にしたステージと、その次のステージへ戻れます。</p>
@@ -294,6 +299,7 @@ const REFL=[
 const MOON=window.MZ_MOON,REC=window.MZ_REC;
 const MOON_CHANCE=.25;
 let forceMoon=location.hash==='#secret';
+let marking=false;const marks=()=>st.mark||(st.mark=[]);
 let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,moonLog={clears:0};
 try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
 try{moonLog=JSON.parse(localStorage.getItem('mizumichi-moon')||'{"clears":0}')||{clears:0}}catch(e){moonLog={clears:0}}
@@ -404,7 +410,7 @@ function tileSVG(i){
   if(P.sps.includes(i))deco=`<circle r="28" fill="url(#rim)"/><circle r="20" fill="url(#deep)"/><circle class="rip" r="19"/>`+(nt?`<circle cx="-3" cy="-4" r="8" fill="#f6e7b0" opacity=".9"/><circle cx="1" cy="-7" r="7.5" fill="url(#deep)"/>`:`<circle cx="-6" cy="-7" r="3" fill="#fff" opacity=".35"/>`);
   else if(P.flowers.includes(i))deco=`<g class="bud"><circle r="8" fill="none"/><path d="M-5 3 Q0 -9 5 3 Z" fill="#7d8c4e"/><circle cy="-2" r="5.2" fill="#b9605a"/><circle cx="-1.6" cy="-3.6" r="1.6" fill="#e6a49d"/></g><g class="pe"><circle r="23" fill="none"/>${[0,72,144,216,288].map(a=>`<use href="#pt" transform="rotate(${a})"/>`).join('')}</g><g class="sta"><circle r="9" fill="none"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*6.5).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*6.5).toFixed(1)}" r="1.3" fill="#c8992c"/>`).join('')}<circle r="3.2" fill="var(--red)"/></g>`;
   const rope=fixd?`<g class="rope"><path d="M-36 -29 Q0 -21 36 -29"/><path class="z" d="M-14 -25 l2 9 l-4 0 l3 8"/><path class="z" d="M14 -25 l2 9 l-4 0 l3 8"/></g>`:'';
-  return `<g class="t${fixd?' fix':''}" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行${fixd?'（動かない石）':''}" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="${nt?'#000':'#5a4f3a'}" opacity="${nt?'.35':'.14'}"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="${nt?'#262b39':'#a39b8c'}"/>${g2}<circle r="10.5" fill="${nt?'#30364a':'#bab3a5'}"/>${w}<circle class="wc" r="6"/>${gl}</g>${rope}${deco}</g>`;
+  return `<g class="t${fixd?' fix':''}" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行${fixd?'（動かない石）':''}" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="${nt?'#000':'#5a4f3a'}" opacity="${nt?'.35':'.14'}"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<circle class="mk" cx="-30" cy="-30" r="4.5"/><g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="${nt?'#262b39':'#a39b8c'}"/>${g2}<circle r="10.5" fill="${nt?'#30364a':'#bab3a5'}"/>${w}<circle class="wc" r="6"/>${gl}</g>${rope}${deco}</g>`;
 }
 
 function build(){
@@ -416,6 +422,7 @@ function build(){
   bd.setAttribute('viewBox',`${-M} ${-M} ${W} ${W}`);
   bd.innerHTML=defs(nt)+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="${nt?'#1b2030':'#ece6d8'}"/><g clip-path="url(#cb)" fill="none" stroke="${nt?'#262d40':'#d9d0bc'}" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="${nt?'#39415a':'#d2c9b5'}" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="amb" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
+  marking=false;syncMark();
   fx=bd.querySelector('#fx');amb=bd.querySelector('#amb');prevWet=null;
   P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');$('stamp').classList.remove('rise-seal');$('ura').dataset.seed='';
   if(nt)fireflies();
@@ -663,6 +670,7 @@ function update(){
     t.style.setProperty('--d',delayOf(i)+'ms');
     t.classList.toggle('wet',wet.has(i));
     t.classList.toggle('lock',st.locked.includes(i));
+    t.classList.toggle('mark',marks().includes(i));
     t.querySelector('.r').style.transform=`rotate(${st.rot[i]*90}deg)`;
   });
   if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120+delayOf(i))});
@@ -680,7 +688,7 @@ function update(){
   $('shuf').hidden=!!st.day;$('back').hidden=!st.day||!!st.won;$('today').hidden=!!(st.moon||st.day);$('list').hidden=!!(st.moon&&!st.won&&!st.lost);
   const nm=$('newm');nm.hidden=!!(st.moon||st.day)||(st.level!==5&&st.level!==9);if(!nm.hidden)nm.textContent=st.level===5?'この庭から、注連縄を巻いた石が出てくる。はじめから正しい向きで、回せない。':'この庭から、泉がふたつになる。どちらの水も、花へ届けてほしい。';
   $('undo').disabled=!st.hist.length||st.won||st.lost;
-  $('hint').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
+  $('hint').disabled=st.won||st.lost;$('mark').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
   $('snd').hidden=!st.moon;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
   if(!st.won&&!st.lost&&wet.size===N){
     st.won=true;
@@ -837,7 +845,7 @@ function lose(){
 
 function turn(i,d){
   if(st.won||st.lost)return;
-  if(st.locked.includes(i)||P.fixed.includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
+  if(st.locked.includes(i)||P.fixed.includes(i)||marks().includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
   st.rot[i]+=d;st.hist.push([i,-d]);st.moves++;st.started=true;
   update();
 }
@@ -851,7 +859,7 @@ function hint(){
   const near=bad.filter(i=>{const x=i%n,y=(i/n)|0;return DIRS.some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&Y>=0&&X<n&&Y<n&&wet.has(Y*n+X)})});
   const pool=near.length?near:bad,i=pool[Math.floor(Math.random()*pool.length)];
   let k=1;while(k<4&&rotm(P.base[i],st.rot[i]+k)!==P.base[i])k++;
-  st.rot[i]+=k;st.locked.push(i);st.hints++;st.started=true;
+  st.rot[i]+=k;st.locked.push(i);st.mark=marks().filter(j=>j!==i);st.hints++;st.started=true;
   if(st.moon)st.time+=10;
   st.hist=st.hist.filter(h=>h[0]!==i);
   update();
@@ -863,27 +871,36 @@ const lp={timer:0,done:false,x:0,y:0};
 const lpClear=()=>{clearTimeout(lp.timer);lp.timer=0};
 bd.addEventListener('pointerdown',e=>{
   lp.done=false;lpClear();
-  if(e.pointerType==='mouse')return;
+  if(e.pointerType==='mouse'||marking)return;
   const t=e.target.closest('.t');if(!t)return;
   lp.x=e.clientX;lp.y=e.clientY;
   lp.timer=setTimeout(()=>{lp.timer=0;lp.done=true;turn(+t.dataset.i,-1);if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}},450);
 });
 bd.addEventListener('pointermove',e=>{if(lp.timer&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>12)lpClear()});
 bd.addEventListener('pointerup',lpClear);bd.addEventListener('pointercancel',lpClear);
-bd.addEventListener('click',e=>{if(lp.done){lp.done=false;return}const t=e.target.closest('.t');if(t)turn(+t.dataset.i,e.shiftKey?-1:1)});
-bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.t');if(!t)return;e.preventDefault();if(lp.done)return;if(lp.timer){lpClear();lp.done=true}turn(+t.dataset.i,-1)});
+bd.addEventListener('click',e=>{if(lp.done){lp.done=false;return}const t=e.target.closest('.t');if(!t)return;if(marking)toggleMark(+t.dataset.i);else turn(+t.dataset.i,e.shiftKey?-1:1)});
+bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.t');if(!t)return;e.preventDefault();if(lp.done||marking)return;if(lp.timer){lpClear();lp.done=true}turn(+t.dataset.i,-1)});
 bd.addEventListener('keydown',e=>{
   const t=e.target.closest('.t');if(!t)return;
   const i=+t.dataset.i,n=P.n,x=i%n,y=(i/n)|0;
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(i,e.shiftKey?-1:1);return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(marking)toggleMark(i);else turn(i,e.shiftKey?-1:1);return}
+  if((e.key==='f'||e.key==='F')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();toggleMark(i);return}
   const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(mv){e.preventDefault();const X=Math.max(0,Math.min(n-1,x+mv[0])),Y=Math.max(0,Math.min(n-1,y+mv[1]));tiles[Y*n+X].focus()}
 });
-function undo(){if(st.won||st.lost)return;const h=st.hist.pop();if(!h)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()}
+function undo(){if(st.won||st.lost)return;const h=st.hist.pop();if(!h)return;st.rot[h[0]]+=h[1];st.mark=marks().filter(j=>j!==h[0]);st.moves=Math.max(0,st.moves-1);update()}
+/* 自分で石を固定する（2026-12-13、9×9 で押し間違えないため）。印は手数・時間・記録に入れない（全国ランキングの手の並びも変わらない） */
+function toggleMark(i){
+  if(st.won||st.lost)return;
+  if(st.locked.includes(i)||P.fixed.includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
+  const m=marks();st.mark=m.includes(i)?m.filter(j=>j!==i):m.concat(i);update();
+}
+function syncMark(){const b=$('mark');b.textContent=`固定 ${marking?'オン':'オフ'}`;b.setAttribute('aria-pressed',String(marking));bd.classList.toggle('marking',marking)}
+$('mark').onclick=()=>{marking=!marking;syncMark()};
 $('undo').onclick=undo;
 document.addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();undo()}});
 $('hint').onclick=hint;
-$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.moon?st.hints:0;st.locked=[];st.hist=[];if(!st.moon){st.time=0;st.started=false}st.won=false;update()};
+$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.moon?st.hints:0;st.locked=[];st.mark=[];st.hist=[];if(!st.moon){st.time=0;st.started=false}st.won=false;update()};
 $('shuf').onclick=()=>{if(!st.moon&&!st.day)load(st.level,st.variant+1)};
 $('today').onclick=()=>{loadDay();toBoard()};
 $('back').onclick=()=>{backMain();toBoard()};
