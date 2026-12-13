@@ -17,8 +17,8 @@ const report = (page, message) => problems.push(`${page}: ${message}`);
 // Each page is read once, even when many pages link to it.
 const cache = new Map();
 const read = file => { if (!cache.has(file)) cache.set(file, readFileSync(file, 'utf8')); return cache.get(file); };
-// Third-party scripts we load on purpose (GA4 and AdSense). Anything else is a mistake.
-const scriptHosts = ['https://www.googletagmanager.com/', 'https://pagead2.googlesyndication.com/'];
+// Third-party scripts we load on purpose (GA4 only; AdSense was removed on 2026-12-13). Anything else is a mistake.
+const scriptHosts = ['https://www.googletagmanager.com/'];
 
 for (const page of pages) {
   const html = read(page);

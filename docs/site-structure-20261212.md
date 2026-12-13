@@ -50,3 +50,4 @@
 ## 済んだこと
 
 - 2026-12-12：X 部長をサイト構成部に作り替え、この文書を書いた
+- 2026-12-13：オーナー「広告をやめる」。AdSense を外し（`site.ads.adsenseClient` を空に。ads.txt も出さない。アプリの AdMob 用の app-ads.txt は `appAdsPublisher` で残す）、セキュリティ 1 の CSP を強めた：既定は自分だけ、スクリプトは自分と GA4、文字は Google Fonts、通信は自分と GA4、フレームは使わない。画像は出典の写真があるので https: を許す。インラインの script・style が多いので `unsafe-inline` は残す（次に減らす候補）

@@ -31,7 +31,9 @@ export default {
   // 楽天アフィリエイトID（例: '1a2b3c4d.5e6f7a8b.1a2b3c4d.5e6f7a8b'）。入れると商品カードに楽天のボタンが出る。
   affiliate: { amazonTag: 'yuiga2003-22', rakutenId: '5844aa3f.402b05a0.5844aa40.481ea3b1' },
   // Google AdSense のパブリッシャーID（例: 'ca-pub-0000000000000000'）。入れると全ページに AdSense のコードと ads.txt が出る。adsenseSlot も入れると記事の末尾に広告枠を出す。
-  ads: { adsenseClient: 'ca-pub-2111458982949833', adsenseSlot: '' },
+  // 2026-12-13 オーナー「広告をやめる」：空にした（AdSense のコード・ads.txt・プライバシーポリシーの広告の段落が消える）。戻すときは base.njk の CSP にも AdSense の読み込み元を足すこと。
+  // appAdsPublisher：アプリ（MOUTON・COUNT）の AdMob 用の app-ads.txt。サイトの広告とは別なので残す。
+  ads: { adsenseClient: '', adsenseSlot: '', appAdsPublisher: 'ca-pub-2111458982949833' },
   // メールマガジンの登録フォームの送信先。空なら登録欄を出さない。
   // 例（Buttondown）: action: 'https://buttondown.com/api/emails/embed-subscribe/ユーザー名', emailField: 'email'
   newsletter: {
