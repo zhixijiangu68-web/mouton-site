@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>あかり — ムートン</title>
+<meta name="description" content="障子の部屋に行灯を置いて、すべての間を照らすパズル。行灯どうしが照らし合うところには置けない。明るすぎると、互いが見えない。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=m1">
+<link rel="canonical" href="https://moutonarchive.com/akari/">
+<meta property="og:title" content="あかり — ムートン">
+<meta property="og:description" content="障子の部屋に行灯を置いて、すべての間を照らすパズル。行灯どうしが照らし合うところには置けない。明るすぎると、互いが見えない。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ムートン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://moutonarchive.com/akari/">
+<meta property="og:image" content="https://moutonarchive.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@moutonarchive">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLF0SMB36X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CLF0SMB36X');</script>
+<style>
+/* あかり（2026-12-15、オーナー「サイトのコンテンツを充実させたい」「あそびを増やす」→ 3つの案から「あかり」。棚は shelf-play.html）
+   夜の障子の部屋。間（升目）に行灯を置くと、縦と横に、柱に当たるまで光が伸びる。すべての間を照らせば完成。
+   行灯どうしが互いを照らす位置には置けない。数字の柱は、上下左右に接する行灯の数（問い「明るすぎると、互いが見えない。」）。
+   盤は毎回その場で作り、答えが一つに決まるものだけを出す。物差しはオーナー 12/13「大人がプレイして面白いと感じたら、それでいい」。
+   見た目は、みずみち・かげぼうしと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・灯り。 */
+:root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--red:#b0413e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif JP","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+a{color:inherit}
+.top{max-width:640px;margin:0 auto;padding:24px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{color:var(--ink)}
+.brand{font-family:"Noto Serif JP",serif;letter-spacing:.24em;color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px clamp(64px,12vh,120px)}
+header{text-align:center;margin-bottom:clamp(28px,5vh,48px)}
+h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;padding-left:.32em}
+.lead{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.08em;line-height:2}
+.bw{width:min(100%,max(300px,calc(100svh - 220px)));margin:0 auto}
+@media(min-width:700px){.bw{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 48px),max(300px,calc(100svh - 140px)),760px)}}
+.bw svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.status{margin:24px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.06em}
+.status b{color:var(--ink);font-weight:500;font-size:15px;letter-spacing:.12em}
+.status .sep{opacity:.5}
+.arrow{border:0;background:none;color:var(--soft);font:inherit;font-size:18px;min-width:44px;min-height:44px;cursor:pointer;padding:0}
+.arrow:hover{color:var(--ink)}
+.arrow:disabled{opacity:.25;cursor:default}
+.nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.nums span+span::before{content:"　·　";opacity:.5}
+.note{margin:12px auto 0;max-width:30em;text-align:center;font-size:14px;line-height:2;letter-spacing:.06em;text-wrap:balance}
+.note[hidden]{display:none}
+.tools{margin:18px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
+.tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.tools button:hover{text-decoration-color:var(--ink)}
+.tools button:disabled{color:var(--soft);opacity:.45;cursor:default;text-decoration:none}
+.tools button[aria-pressed="true"]{text-decoration-color:var(--ink);font-weight:500}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.win{margin:40px auto 0;max-width:30em;text-align:center}
+.win[hidden]{display:none}
+.win.rise{animation:rise 1.4s cubic-bezier(.2,.6,.3,1) 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.win .wl{display:block;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.win b{display:block;margin:14px 0 0;font-size:clamp(22px,3vw,26px);line-height:1.6;letter-spacing:.12em;text-wrap:balance}
+.win p{margin:14px 0 0;font-size:15px;line-height:2.1;text-wrap:balance}
+.win .ws{display:block;margin:16px 0 0;font-size:13px;color:var(--soft);letter-spacing:.06em}
+.win button{margin:20px 0 0;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.14em;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer;border-bottom:1px solid var(--ink)}
+.how{margin:56px auto 0;max-width:30em;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;line-height:2;color:var(--soft)}
+.how summary{cursor:pointer;list-style:none;text-align:center;letter-spacing:.2em;min-height:44px;display:flex;align-items:center;justify-content:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary:hover{color:var(--ink)}
+.how p{margin:8px 0 0}
+/* 盤の絵 */
+.c{cursor:pointer;outline:none}
+.c .p{fill:#efe9dc;transition:fill .5s ease-out;transition-delay:var(--d,0ms)}
+.c.lit .p{fill:#f9e7b8}
+.c:focus-visible .p{stroke:#1a1a1a;stroke-width:3}
+.c .mk{fill:#9a9080;opacity:0;transition:opacity .2s}
+.c.no .mk{opacity:1}
+.c.lock{cursor:default}
+.w .wb{fill:#2b2824}
+.w text{font-family:"Noto Serif JP",serif;font-size:46px;fill:#f3ecdf;text-anchor:middle;dominant-baseline:central;transition:opacity .4s,fill .4s}
+.w.ok text{opacity:.38}
+.w.over text{fill:#f08a7e}
+.lamp{pointer-events:none;transition:opacity .25s}
+.lamp .glow{fill:url(#lg);opacity:.9}
+.lamp .body{fill:#fbf4e2;stroke:#6b5a3a;stroke-width:2}
+.lamp .cap{fill:#3a332b}
+.lamp .fl{fill:#f4c35e}
+.bad .lamp .body{stroke:var(--red);stroke-width:3}
+.bad .lamp .fl{fill:var(--red)}
+.done .c .p{fill:#fbecc4}
+@media(prefers-reduced-motion:reduce){.win.rise{animation:none}.c .p{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="サイト">
+  <a class="brand" href="../index.html">MOUTON</a>
+  <a href="../shelf-play.html">あそび</a>
+</nav>
+<main>
+  <header>
+    <h1 class="serif">あかり</h1>
+    <p class="lead">行灯を置いて、障子の部屋を照らす。<br>明るすぎると、互いが見えない。</p>
+  </header>
+  <div class="bw">
+    <svg id="bd" role="group" aria-label="障子の部屋。間を押すと行灯を置く"></svg>
+  </div>
+  <div class="status">
+    <button class="arrow" id="prev" type="button" aria-label="前の部屋">‹</button>
+    <b id="lv" class="serif">部屋 1</b><span class="sep">·</span><span>照らした間 <span id="lc">0 / 0</span></span>
+    <button class="arrow" id="next" type="button" aria-label="次の部屋">›</button>
+  </div>
+  <p class="nums"><span id="sz">5 × 5</span><span>行灯 <span id="ln">0</span></span><span>手数 <span id="mv">0</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <p class="note" id="note" aria-live="polite" hidden></p>
+  <div class="win" id="win" hidden aria-live="polite">
+    <span class="wl" id="wt">部屋 1・灯がそろった</span>
+    <b id="rt" class="serif"></b>
+    <p id="rb"></p>
+    <span class="ws" id="ws"></span>
+    <button id="wn" type="button">次の部屋へ</button>
+  </div>
+  <div class="tools">
+    <button id="undo" type="button">元に戻す</button>
+    <button id="mark" type="button" aria-pressed="false">しるし</button>
+    <button id="hint" type="button">ヒント</button>
+    <button id="reset" type="button">最初から</button>
+    <button id="shuf" type="button">別の部屋</button>
+  </div>
+  <details class="how">
+    <summary>遊び方</summary>
+    <p>間（升目）を押すと、行灯を置きます。行灯の光は、縦と横に、柱に当たるまで伸びます。すべての間を照らせば完成です。</p>
+    <p>行灯どうしが互いを照らす位置には、置けません（照らし合うと、行灯の縁が朱になります）。</p>
+    <p>数字の書かれた柱は、その上下左右に接する行灯の数です。合うと数字が薄くなり、多すぎると朱になります。数字のない柱のまわりは、いくつでも構いません。</p>
+    <p>「しるし」をオンにして押すと、「ここには置かない」の点を付けられます。長押し・右クリック・Shift+クリックでも付けられます。答えは、どの部屋も一つに決まります。</p>
+    <p>ヒントは、行灯を一つ正しい間に置いて固定します。ヒントを使った部屋は、ベストに残りません。Z で一手戻せます。</p>
+  </details>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let seed=1;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sizeOf=L=>L<=1?5:L<=3?6:L<=6?7:L<=10?8:L<=15?9:10;
+const REFL=[
+['明るすぎると、互いが見えない。','行灯を並べすぎると、光がぶつかる。照らし合わない距離があって、はじめて一つずつの灯りが見える。'],
+['柱があるから、光は止まる。','遮るものがなければ、光はどこまでも行ってしまう。止まるところがあるから、部屋に形ができる。'],
+['置かない場所を、先に決める。','どこに置くかに迷ったら、どこに置けないかを見る。消していくうちに、残った場所が答えになる。'],
+['一つの灯りで、照らせる範囲は決まっている。','全部を一人で照らそうとしなくていい。照らせない間は、ほかの灯りの持ち分だ。'],
+['暗い隅にこそ、手がかりがある。','光が届きにくい間ほど、置ける場所が限られる。難しいところから、答えは決まっていく。'],
+['近すぎる二つは、どちらも消える。','互いを照らし合う距離では、どちらも置けない。少し離れているから、並んでいられる。'],
+['数字は、まわりのことしか言わない。','柱は、自分に接する灯りの数だけを知っている。遠くのことは、遠くの手がかりに任せる。'],
+['照らされていない間は、まだ答えを待っている。','暗い場所は欠けているのではない。そこに置かれるべき灯りが、まだ決まっていないだけだ。'],
+['ひとつ決まると、次が決まる。','一つの行灯が、縦と横の置き場所を消していく。正しい一手は、ほかの手を軽くする。'],
+['灯りは、置いた人を照らさない。','行灯は部屋を照らすが、行灯そのものは影になる。照らす側は、いつも少し暗い。'],
+['夜が深いほど、小さな灯りが効く。','明るい昼に、行灯はいらない。暗いところでこそ、ひとつの灯りが意味を持つ。'],
+['そろったら、灯りを見つめない。','部屋が照らされたら、もう行灯は見なくていい。見るのは、照らされた部屋のほうだ。']
+];
+
+/* 盤：0 = 間、1 = 柱（数字なし）、2〜6 = 数字の柱（数字 0〜4）。 */
+const WALL=1;
+const isWall=v=>v>=1;
+const numOf=v=>v>=2?v-2:-1;
+
+function vis(B,n){
+  /* 間ごとに、光が届く間（自分を除く）。柱で止まる */
+  const V=[];
+  for(let i=0;i<n*n;i++){
+    const a=[];
+    if(!isWall(B[i])){
+      const x=i%n,y=(i/n)|0;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Y=y+dy;while(X>=0&&Y>=0&&X<n&&Y<n&&!isWall(B[Y*n+X])){a.push(Y*n+X);X+=dx;Y+=dy}}
+    }
+    V.push(a);
+  }
+  return V;
+}
+function nbr(i,n){const x=i%n,y=(i/n)|0,a=[];if(x>0)a.push(i-1);if(x<n-1)a.push(i+1);if(y>0)a.push(i-n);if(y<n-1)a.push(i+n);return a}
+
+/* 答えの数を数える（2 まで。探す手数が多すぎたら -1）。行灯を置く間を、照らされていない間から一つずつ選んでいく */
+function solveCount(B,n,limit){
+  const N=n*n,V=vis(B,n),lamp=new Int8Array(N),ban=new Int8Array(N),lit=new Int16Array(N);
+  const walls=[];for(let i=0;i<N;i++)if(numOf(B[i])>=0)walls.push(i);
+  const NB=Array.from({length:N},(_,i)=>nbr(i,n));
+  let nodes=0,count=0,first=null;
+  const can=i=>!isWall(B[i])&&!lamp[i]&&!ban[i]&&!lit[i];
+  const wallOk=()=>{
+    for(const w of walls){
+      const k=numOf(B[w]);let on=0,free=0;
+      for(const j of NB[w]){if(lamp[j])on++;else if(can(j))free++}
+      if(on>k||on+free<k)return false;
+    }
+    return true;
+  };
+  const put=(i,d)=>{lamp[i]+=d;lit[i]+=d;for(const j of V[i])lit[j]+=d};
+  const rec=()=>{
+    if(++nodes>limit)return;
+    if(!wallOk())return;
+    let best=-1,bc=1e9,bcand=null;
+    for(let i=0;i<N;i++){
+      if(isWall(B[i])||lit[i])continue;
+      const cand=[];if(can(i))cand.push(i);for(const j of V[i])if(can(j))cand.push(j);
+      if(cand.length<bc){bc=cand.length;best=i;bcand=cand;if(bc<=1)break}
+    }
+    if(best<0){
+      for(const w of walls){let on=0;for(const j of NB[w])if(lamp[j])on++;if(on!==numOf(B[w]))return}
+      count++;if(!first)first=Array.from(lamp);return;
+    }
+    if(!bc)return;
+    const banned=[];
+    for(const k of bcand){
+      put(k,1);rec();put(k,-1);
+      if(count>=2||nodes>limit)break;
+      ban[k]=1;banned.push(k);
+      if(!wallOk())break;
+    }
+    for(const k of banned)ban[k]=0;
+  };
+  rec();
+  return{count:nodes>limit?-1:count,sol:first};
+}
+
+/* 部屋を作る：柱を点対称に置き、行灯で全部を照らし、柱に数字を付ける。答えが一つに決まる範囲で、数字を減らす */
+function gen(level,variant){
+  const n=sizeOf(level),N=n*n;
+  seed=((level*7919+variant*104729+71)%2147483646)+1;
+  for(let k=0;k<6;k++)rnd();
+  const dens=.17+Math.min(.06,level*.004);
+  const keepShare=Math.max(0,.45-level*.04);
+  for(let tries=0;tries<60;tries++){
+    const B=new Array(N).fill(0);
+    for(let i=0;i<N;i++){const j=N-1-i;if(j<i)break;if(rnd()<dens){B[i]=WALL;B[j]=WALL}}
+    if(B.filter(v=>v===0).length<N*.6)continue;
+    const V=vis(B,n),lamp=new Array(N).fill(0),lit=new Array(N).fill(0);
+    const order=[...Array(N).keys()].filter(i=>!B[i]);
+    for(let k=order.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
+    for(const i of order){if(lit[i])continue;lamp[i]=1;lit[i]=1;for(const j of V[i])lit[j]=1}
+    const C=B.slice();
+    for(let i=0;i<N;i++)if(B[i]===WALL){let k=0;for(const j of nbr(i,n))k+=lamp[j];C[i]=2+k}
+    if(solveCount(C,n,60000).count!==1)continue;
+    const ws=[...Array(N).keys()].filter(i=>C[i]>=2);
+    for(let k=ws.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ws[k],ws[j]]=[ws[j],ws[k]]}
+    for(const w of ws){
+      if(rnd()<keepShare)continue;
+      const v=C[w];C[w]=WALL;
+      if(solveCount(C,n,60000).count!==1)C[w]=v;
+    }
+    return{n,B:C,sol:lamp};
+  }
+  return null;
+}
+
+const bd=$('bd');
+let P=null,st=null,best={},lastLit=null,markMode=false;
+try{best=JSON.parse(localStorage.getItem('akari-best')||'{}')||{}}catch(e){best={}}
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+function build(){
+  const n=P.n,M=10,W=n*100+M*2;
+  bd.setAttribute('viewBox',`${-M} ${-M} ${W} ${W}`);
+  bd.innerHTML=`<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>`;
+  el('rect',{x:-M,y:-M,width:W,height:W,fill:'#3a332b',rx:4},bd);
+  const g=el('g',{},bd);
+  for(let i=0;i<n*n;i++){
+    const x=(i%n)*100,y=((i/n)|0)*100,v=P.B[i];
+    if(isWall(v)){
+      const w=el('g',{class:'w','data-i':i},g);
+      el('rect',{class:'wb',x:x+2,y:y+2,width:96,height:96},w);
+      if(numOf(v)>=0)el('text',{x:x+50,y:y+52},w).textContent=String(numOf(v));
+    }else{
+      const c=el('g',{class:'c','data-i':i,tabindex:0,role:'button'},g);
+      el('rect',{class:'p',x:x+2,y:y+2,width:96,height:96},c);
+      /* 障子の桟 */
+      el('path',{d:`M${x+2} ${y+50}H${x+98}M${x+50} ${y+2}V${y+98}`,stroke:'#d9cfba','stroke-width':1.2,fill:'none','pointer-events':'none'},c);
+      el('circle',{class:'mk',cx:x+50,cy:y+50,r:7},c);
+      const L=el('g',{class:'lamp',transform:`translate(${x+50} ${y+52})`,opacity:0},c);
+      el('circle',{class:'glow',r:46},L);
+      el('rect',{class:'body',x:-17,y:-22,width:34,height:44,rx:6},L);
+      el('ellipse',{class:'fl',cx:0,cy:2,rx:7,ry:10,opacity:.85},L);
+      el('rect',{class:'cap',x:-20,y:-28,width:40,height:7,rx:2},L);
+      el('rect',{class:'cap',x:-20,y:22,width:40,height:6,rx:2},L);
+    }
+  }
+  lastLit=null;
+}
+
+function litMap(){
+  const n=P.n,N=n*n,lit=new Int8Array(N),dist=new Int16Array(N).fill(99);
+  for(let i=0;i<N;i++)if(st.L[i]===1){lit[i]=1;dist[i]=0;const x=i%n,y=(i/n)|0;
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Y=y+dy,k=1;while(X>=0&&Y>=0&&X<n&&Y<n&&!isWall(P.B[Y*n+X])){const j=Y*n+X;lit[j]=1;dist[j]=Math.min(dist[j],k);X+=dx;Y+=dy;k++}}}
+  return{lit,dist};
+}
+
+function update(){
+  const n=P.n,N=n*n,{lit,dist}=litMap(),V=P.V;
+  let need=0,have=0,lamps=0;
+  const bad=new Set();
+  for(let i=0;i<N;i++){
+    if(isWall(P.B[i]))continue;
+    need++;if(lit[i])have++;
+    if(st.L[i]===1){lamps++;for(const j of V[i])if(st.L[j]===1)bad.add(i)}
+  }
+  let wallsOk=true;
+  bd.querySelectorAll('.w').forEach(w=>{
+    const i=+w.dataset.i,k=numOf(P.B[i]);if(k<0)return;
+    let on=0;for(const j of nbr(i,n))if(st.L[j]===1)on++;
+    w.classList.toggle('ok',on===k);w.classList.toggle('over',on>k);if(on!==k)wallsOk=false;
+  });
+  const anim=lastLit&&!calm.matches;
+  bd.querySelectorAll('.c').forEach(c=>{
+    const i=+c.dataset.i,on=!!lit[i];
+    c.style.setProperty('--d',anim&&on&&!lastLit[i]?Math.min(400,dist[i]*45)+'ms':'0ms');
+    c.classList.toggle('lit',on);
+    c.classList.toggle('no',st.L[i]===-1);
+    c.classList.toggle('lock',st.locked.includes(i));
+    c.classList.toggle('bad',bad.has(i));
+    c.querySelector('.lamp').setAttribute('opacity',st.L[i]===1?1:0);
+    c.setAttribute('aria-label',`間 ${i%n+1}列 ${((i/n)|0)+1}行、${st.L[i]===1?'行灯':st.L[i]===-1?'しるし':lit[i]?'照らされている':'暗い'}`+(st.locked.includes(i)?'（固定）':''));
+  });
+  lastLit=lit;
+  $('lc').textContent=`${have} / ${need}`;
+  $('lv').textContent=`部屋 ${st.level}`;
+  $('sz').textContent=`${n} × ${n}`;
+  $('ln').textContent=lamps;
+  $('mv').textContent=st.moves;
+  const b=best[st.level];$('bs').textContent=b?b+'手':'—';
+  $('prev').disabled=st.level<=1;
+  $('undo').disabled=!st.hist.length||st.won;
+  $('hint').disabled=st.won;
+  $('mark').setAttribute('aria-pressed',String(markMode));
+  const nt=$('note');
+  if(!st.won&&have===need&&bad.size){nt.hidden=false;nt.textContent='部屋は照らせた。けれど、照らし合っている行灯がある。'}
+  else if(!st.won&&have===need&&!wallsOk){nt.hidden=false;nt.textContent='部屋は照らせた。けれど、数字の合わない柱がある。'}
+  else if(st.level===1&&!st.moves&&!st.won){nt.hidden=false;nt.textContent='間を押すと、行灯を置く。光は、柱に当たるまで縦と横に伸びる。'}
+  else nt.hidden=true;
+  if(!st.won&&have===need&&!bad.size&&wallsOk){
+    st.won=true;
+    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('akari-best',JSON.stringify(best))}catch(e){}}
+    $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+    $('undo').disabled=true;$('hint').disabled=true;
+    if(st.started){bd.classList.add('done');$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2400)}
+  }
+  $('win').hidden=!st.won;
+  if(st.won){
+    const q=REFL[(st.level-1)%REFL.length];
+    $('wt').textContent=`部屋 ${st.level}・灯がそろった`;
+    $('rt').textContent=q[0];$('rb').textContent=q[1];
+    $('ws').textContent=`行灯 ${lamps}・${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
+  }
+  save();
+}
+
+function save(){try{localStorage.setItem('akari-state',JSON.stringify(st))}catch(e){}}
+
+function load(level,variant,saved){
+  P=gen(level,variant);
+  if(!P){P=gen(level,variant+1);variant++}
+  P.V=vis(P.B,P.n);
+  const N=P.n*P.n;
+  if(saved&&Array.isArray(saved.L)&&saved.L.length===N&&saved.level===level&&(saved.variant|0)===variant){
+    st={level,variant,L:saved.L.map(v=>v===1||v===-1?v:0),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+    for(let i=0;i<N;i++)if(isWall(P.B[i]))st.L[i]=0;
+  }else{
+    st={level,variant,L:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
+  }
+  bd.classList.remove('done');$('win').classList.remove('rise');
+  build();update();
+}
+
+/* 押すたび：空 → 行灯 → 空。しるしのときは：空 → しるし → 空 */
+function tap(i,asMark){
+  if(st.won||isWall(P.B[i]))return;
+  const t=bd.querySelector(`.c[data-i="${i}"]`);
+  if(st.locked.includes(i))return;
+  const prev=st.L[i];
+  const next=asMark?(prev===-1?0:-1):(prev===1?0:1);
+  st.L[i]=next;st.hist.push([i,prev]);st.moves++;st.started=true;
+  update();
+  if(t&&document.activeElement!==t&&matchMedia('(hover:hover)').matches)t.focus({preventScroll:true});
+}
+
+function hint(){
+  if(st.won)return;
+  const N=P.n*P.n,bad=[];
+  for(let i=0;i<N;i++)if(!st.locked.includes(i)&&!isWall(P.B[i])&&((P.sol[i]===1)!==(st.L[i]===1)))bad.push(i);
+  /* まず、置くべきところに行灯を。置いてはいけない行灯は、しるしに変える */
+  const missing=bad.filter(i=>P.sol[i]===1),wrong=bad.filter(i=>P.sol[i]!==1);
+  const pool=missing.length?missing:wrong;if(!pool.length)return;
+  const i=pool[Math.floor(Math.random()*pool.length)];
+  st.L[i]=P.sol[i]===1?1:-1;st.locked.push(i);st.hints++;st.started=true;
+  st.hist=st.hist.filter(h=>h[0]!==i);
+  update();
+}
+
+function undo(){if(st.won)return;const h=st.hist.pop();if(!h)return;st.L[h[0]]=h[1];st.moves=Math.max(0,st.moves-1);update()}
+
+/* 長押しで、しるし（スマホ）。Android の長押しの contextmenu と二重にしない */
+const lp={timer:0,done:false,x:0,y:0};
+const lpClear=()=>{clearTimeout(lp.timer);lp.timer=0};
+bd.addEventListener('pointerdown',e=>{
+  lp.done=false;lpClear();
+  if(e.pointerType==='mouse')return;
+  const t=e.target.closest('.c');if(!t)return;
+  lp.x=e.clientX;lp.y=e.clientY;
+  lp.timer=setTimeout(()=>{lp.timer=0;lp.done=true;tap(+t.dataset.i,true);if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}},450);
+});
+bd.addEventListener('pointermove',e=>{if(lp.timer&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>12)lpClear()});
+bd.addEventListener('pointerup',lpClear);bd.addEventListener('pointercancel',lpClear);
+bd.addEventListener('click',e=>{if(lp.done){lp.done=false;return}const t=e.target.closest('.c');if(t)tap(+t.dataset.i,markMode||e.shiftKey)});
+bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.c');if(!t)return;e.preventDefault();if(lp.done)return;if(lp.timer){lpClear();lp.done=true}tap(+t.dataset.i,true)});
+bd.addEventListener('keydown',e=>{
+  const t=e.target.closest('.c');if(!t)return;
+  const n=P.n,i=+t.dataset.i,x=i%n,y=(i/n)|0;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i,markMode||e.shiftKey);return}
+  const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(mv){e.preventDefault();let X=x,Y=y;for(let k=0;k<n;k++){X+=mv[0];Y+=mv[1];if(X<0||Y<0||X>=n||Y>=n)return;const c=bd.querySelector(`.c[data-i="${Y*n+X}"]`);if(c){c.focus();return}}}
+});
+document.addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();undo()}});
+$('undo').onclick=undo;
+$('mark').onclick=()=>{markMode=!markMode;update()};
+$('hint').onclick=hint;
+$('reset').onclick=()=>{st.L=st.L.map(()=>0);st.moves=0;st.hints=0;st.locked=[];st.hist=[];st.won=false;st.started=false;bd.classList.remove('done');$('win').classList.remove('rise');lastLit=null;update()};
+$('shuf').onclick=()=>load(st.level,st.variant+1);
+$('prev').onclick=()=>{if(st.level>1)load(st.level-1,0)};
+$('next').onclick=()=>load(st.level+1,0);
+$('wn').onclick=()=>{load(st.level+1,0);const top=bd.getBoundingClientRect().top+scrollY-24;if(Math.abs(scrollY-top)>40)scrollTo({top,behavior:calm.matches?'auto':'smooth'})};
+
+let d=null;
+try{d=JSON.parse(localStorage.getItem('akari-state')||'null')}catch(e){d=null}
+if(d&&d.level>0)load(d.level,d.variant|0,d);else load(1,0);
+}
+</script>
+</body>
+</html>
