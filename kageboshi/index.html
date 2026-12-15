@@ -28,6 +28,7 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-15（ゲーム部長）：ステージ10から 6×6 の部屋。見取り図の数字は、画面の上で 13px 未満にならないよう大きさを合わせる。
    2026-12-14（ゲーム部長）：ステージ3から、積み木の数を「いちばん少ない数」に決めた（全部を埋めれば解ける、をなくすため）。
    2026-12-11（ゲーム部長）：見取り図の縁に、壁ごとの影のお題の高さを数字で出した（どの列が合っていないかが分かるように）。
    見た目はみずみちと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・木。 */
@@ -60,6 +61,7 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .note{margin:12px auto 0;max-width:30em;text-align:center;font-size:14px;line-height:2;letter-spacing:.06em;text-wrap:balance}
 .note[hidden]{display:none}
 .plan{width:min(100%,340px);margin:26px auto 0}
+.plan.wide{width:min(100%,400px)}
 .plan-cap{margin:0 0 6px;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.2em}
 .tools{margin:18px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
 .tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
@@ -99,11 +101,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pc:hover .tile{fill:#e4dccb}
 .pc:focus-visible .tile{stroke:#1a1a1a;stroke-width:2}
 .pc.lock .tile{fill:#e0d6c4}
-.pc text{font-family:"Noto Serif JP",serif;font-size:17px;fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pc text.zero{fill:#a59c8c;font-size:13px}
+.pc text{font-family:"Noto Serif JP",serif;font-size:var(--cell,17px);fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pc text.zero{fill:#a59c8c;font-size:var(--zero,13px)}
 .sweep{pointer-events:none}
 /* 見取り図の縁の数字（2026-12-11）：その列が壁に落とす影の、お題の高さ。合うと薄く、高すぎると朱、足りないと墨 */
-.clue{font-family:"Noto Serif JP",serif;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1a1a1a;transition:fill .4s,opacity .4s}
+.clue{font-family:"Noto Serif JP",serif;font-size:var(--clue,14px);text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1a1a1a;transition:fill .4s,opacity .4s}
 .clue.ok{fill:#a59c8c;opacity:.7}
 .clue.over{fill:#b0413e}
 @media(prefers-reduced-motion:reduce){.win.rise{animation:none}.shadow,.target,.target-halo{transition:none}}
@@ -165,7 +167,7 @@ const iso=(x,y,z)=>[(x-y)*C,(x+y)*S-z*Z];
 const pts=a=>a.map(p=>{const[q,r]=iso(...p);return q.toFixed(1)+','+r.toFixed(1)}).join(' ');
 let seed=1;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const sizeOf=L=>L<=2?3:L<=5?4:5;
+const sizeOf=L=>L<=2?3:L<=5?4:L<=9?5:6; // 2026-12-15：ステージ10から 6×6（5×5 が続いて単調だったため）
 const hmaxOf=n=>n<=3?2:n===4?3:4;
 const REFL=[
 ['見えているのは、一面だけだ。','影は形の一部しか映さない。もう一つの壁を見て、はじめて輪郭がそろう。'],
@@ -327,6 +329,8 @@ const ppts=a=>a.map(([x,y])=>piso(x,y).map(v=>v.toFixed(1)).join(',')).join(' ')
 function buildPlan(){
   const n=P.n,M=6,CM=30;
   pl.setAttribute('viewBox',`${(-n*PC-M-CM).toFixed(1)} ${-M-CM*.6} ${(2*n*PC+2*M+2*CM).toFixed(1)} ${(n*PU+2*M+CM*.6).toFixed(1)}`);
+  pl.parentNode.classList.toggle('wide',n>=6);
+  planText();
   pl.innerHTML='';
   /* 左の壁（x=0 の縁）には y ごと、右の壁（y=0 の縁）には x ごとの、お題の高さ */
   for(let k=0;k<n;k++){
@@ -341,6 +345,15 @@ function buildPlan(){
     el('text',{x:cx.toFixed(1),y:cy.toFixed(1)},g);
   }
 }
+/* 見取り図の数字が、画面の上で 13px より小さくならないように（2026-12-15。6×6 の部屋を足したとき） */
+function planText(){
+  const vb=pl.viewBox.baseVal,w=pl.getBoundingClientRect().width;if(!vb||!w)return;
+  const k=vb.width/w;
+  pl.style.setProperty('--cell',Math.max(17,15*k).toFixed(1)+'px');
+  pl.style.setProperty('--clue',Math.max(14,13.5*k).toFixed(1)+'px');
+  pl.style.setProperty('--zero',Math.max(13,13*k).toFixed(1)+'px');
+}
+addEventListener('resize',()=>{if(P)planText()});
 function drawPlan(pr){
   const n=P.n;
   for(let k=0;k<n;k++)for(const[w,cur,goal]of[['L',pr.L[k],P.L[k]],['R',pr.R[k],P.R[k]]]){
