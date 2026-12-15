@@ -28,6 +28,7 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-16（ゲーム部長）：ステージ7から座布団（積めない升目）。いちばん少ない置き方の空いた升目から選ぶ。
    2026-12-15 夜（ゲーム部長）：積み木の数の決まりをステージ2から（最初の謎を小さな部屋に）。
    2026-12-15（ゲーム部長）：ステージ10から 6×6 の部屋。見取り図の数字は、画面の上で 13px 未満にならないよう大きさを合わせる。
    2026-12-14（ゲーム部長）：ステージ3から、積み木の数を「いちばん少ない数」に決めた（全部を埋めれば解ける、をなくすため）。
@@ -102,6 +103,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pc:hover .tile{fill:#e4dccb}
 .pc:focus-visible .tile{stroke:#1a1a1a;stroke-width:2}
 .pc.lock .tile{fill:#e0d6c4}
+.zabu{fill:#5b5f6b}.zabu-s{fill:#454955}.zabu-st{fill:none;stroke:#c9c3b6;stroke-width:.8;stroke-dasharray:3 3}
+.pc.ban{cursor:default}.pzabu{fill:#5b5f6b;pointer-events:none}.pc.ban .tile{fill:#d3c9b6}.pc.ban:hover .tile{fill:#d3c9b6}
+.pc.nope .tile{fill:#e9c3bd;transition:none}.pc .tile{transition:fill .5s}
 .pc text{font-family:"Noto Serif JP",serif;font-size:var(--cell,17px);fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pc text.zero{fill:#a59c8c;font-size:var(--zero,13px)}
 .sweep{pointer-events:none}
@@ -155,6 +159,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <p>見取り図の縁の数字は、その列が壁に落とす影の、お題の高さです。左上の縁が左の壁、右上の縁が右の壁。合うと薄くなり、高すぎると朱になります。</p>
     <p>左の壁には、手前から見た影。右の壁には、横から見た影が映ります。二つの壁の影が、どちらも点線とぴったり重なったら完成です。合った壁から、点線が消えます。</p>
     <p>ステージ2からは、使える積み木の数が決まっています（上の「積み木 5 / 7」の右の数）。影をそろえたうえで、その数ちょうどに収めると完成です。それは、両方の影をそろえられる、いちばん少ない数です。</p>
+    <p>ステージ7からは、座布団の置かれた升目があります。そこには積み木を積めません。座布団があっても、決められた数でそろえる置き方は必ずあります。</p>
     <p>片方の壁だけなら、合わせ方は何通りもあります。両方そろう置き方を探してください。ヒントは、升目を一つ正しい高さにして固定します。ヒントを使った面は、ベストに残りません。</p>
   </details>
 </main>
@@ -292,6 +297,13 @@ function drawCols(){
     const i=x*n+y,h=st.H[i];
     const c=el('g',{class:'col'+(st.locked.includes(i)?' lock':''),'data-i':i},g);
     el('polygon',{class:'hit',points:pts([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]])},c);
+    if(P.ban.includes(i)){
+      const a=.14,b=.86,t=.12;
+      el('polygon',{class:'zabu-s',points:pts([[x+a,y+b,0],[x+b,y+b,0],[x+b,y+b,t],[x+a,y+b,t]])},c);
+      el('polygon',{class:'zabu-s',points:pts([[x+b,y+a,0],[x+b,y+b,0],[x+b,y+b,t],[x+b,y+a,t]])},c);
+      el('polygon',{class:'zabu',points:pts([[x+a,y+a,t],[x+b,y+a,t],[x+b,y+b,t],[x+a,y+b,t]])},c);
+      el('polygon',{class:'zabu-st',points:pts([[x+a+.08,y+a+.08,t],[x+b-.08,y+a+.08,t],[x+b-.08,y+b-.08,t],[x+a+.08,y+b-.08,t]])},c);
+    }
     const h0=was?was[i]:h;
     for(let z=0;z<h;z++){
       const q=cube(c,x,y,z);
@@ -343,6 +355,7 @@ function buildPlan(){
     const i=x*n+y,[cx,cy]=piso(x+.5,y+.5);
     const g=el('g',{class:'pc','data-i':i,tabindex:0,role:'button'},pl);
     el('polygon',{class:'tile',points:ppts([[x,y],[x+1,y],[x+1,y+1],[x,y+1]])},g);
+    if(P.ban&&P.ban.includes(i))el('polygon',{class:'pzabu',points:ppts([[x+.22,y+.22],[x+.78,y+.22],[x+.78,y+.78],[x+.22,y+.78]])},g);
     el('text',{x:cx.toFixed(1),y:cy.toFixed(1)},g);
   }
 }
@@ -362,9 +375,10 @@ function drawPlan(pr){
   }
   pl.querySelectorAll('.pc').forEach(g=>{
     const i=+g.dataset.i,h=st.H[i],t=g.querySelector('text');
-    t.textContent=h?String(h):'・';t.setAttribute('class',h?'':'zero');
-    g.classList.toggle('lock',st.locked.includes(i));
-    g.setAttribute('aria-label',`升目 ${Math.floor(i/n)+1}・${i%n+1}、高さ ${h}`+(st.locked.includes(i)?'（固定）':''));
+    const ban=P.ban.includes(i);
+    t.textContent=ban?'':h?String(h):'・';t.setAttribute('class',h?'':'zero');
+    g.classList.toggle('lock',st.locked.includes(i));g.classList.toggle('ban',ban);
+    g.setAttribute('aria-label',`升目 ${Math.floor(i/n)+1}・${i%n+1}、`+(ban?'座布団（積めない）':`高さ ${h}`)+(st.locked.includes(i)?'（固定）':''));
   });
 }
 
@@ -378,6 +392,7 @@ function update(){
   $('bkw').hidden=!P.budget;$('bk').textContent=`${used} / ${P.budget}`;$('bk').classList.toggle('over',!!over);
   const nt=$('note');
   if(P.budget&&okL&&okR&&over){nt.hidden=false;nt.textContent=`影は、そろった。けれど、積み木が ${used-P.budget} 個多い。`}
+  else if(st.level===zabuFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent='この部屋から、座布団の置かれた升目がある。そこには、積み木を積めない。'}
   else if(st.level===budgetFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent=`この部屋から、積み木の数が決まっている。${P.budget} 個で、両方の影をそろえる。`}
   else nt.hidden=true;
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
@@ -426,12 +441,24 @@ function finishFx(){
 
 function save(){try{localStorage.setItem('kageboshi-state',JSON.stringify(st))}catch(e){}}
 
+/* 座布団（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+   ステージ7から、積み木を積めない升目を置く。いちばん少ない置き方の一つで空いている升目から選ぶので、決められた数で必ずそろう。
+   行か列の影が 0 の升目（もともと積めない所）は選ばない。乱数は gen のあとの続きを使う（同じ部屋は、いつも同じ所に座布団）。 */
+const zabuFrom=7;
+function banOf(level){
+  if(level<zabuFrom)return[];
+  const n=P.n,c=[];
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){const i=x*n+y;if(!P.min[i]&&P.R[x]>0&&P.L[y]>0)c.push(i)}
+  for(let k=c.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[c[k],c[j]]=[c[j],c[k]]}
+  return c.slice(0,Math.max(2,n-1));
+}
 const budgetFrom=2; // 2026-12-15：3 → 2。最初の謎を 3×3・6個の小さな部屋にして、兼ね合いのコツをつかんでから大きな部屋へ
 function load(level,variant,saved){
   P=gen(level,variant);P.min=fewest(P.L,P.R);P.budget=level>=budgetFrom?P.min.reduce((a,v)=>a+v,0):0;shownH=null;shownSh={L:null,R:null};
+  P.ban=banOf(level);
   const N=P.n*P.n;
   if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant){
-    st={level,variant,H:saved.H.map(v=>Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+    st={level,variant,H:saved.H.map((v,i)=>P.ban.includes(i)?0:Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
   }else{
     st={level,variant,H:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
   }
@@ -440,6 +467,7 @@ function load(level,variant,saved){
 
 function bump(i,d){
   if(st.won||st.locked.includes(i))return;
+  if(P.ban.includes(i)){const t=pl.querySelector(`.pc[data-i="${i}"]`);if(t){t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),500)}return}
   const hm=P.hm,prev=st.H[i];
   st.H[i]=((prev+d)%(hm+1)+hm+1)%(hm+1);
   st.hist.push([i,prev]);st.moves++;st.started=true;
