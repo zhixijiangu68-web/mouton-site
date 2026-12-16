@@ -51,3 +51,4 @@
 
 - 2026-12-12：X 部長をサイト構成部に作り替え、この文書を書いた
 - 2026-12-13：セキュリティ 2 の一部。新しいタブで開く外部へのリンク（出典など）に `noreferrer` を足し、`npm test` が `noopener noreferrer` を確かめるようにした（アフィリエイトの `sponsored` は計測を変えないため `noopener` のまま）。SRI は、外部の読み込みが GA4 と AdSense だけで中身が変わるため付けられない。CSP（候補 1）は AdSense を壊すおそれがあり、広告を続けるかどうかと合わせてオーナーの判断が要る
+- 2026-12-14：英語版 1。いまの記事の英訳の1本目（棚「考え」の iroke-pressure → `src/en/articles/iroke-pressure.html`）。大人版の枠（`renewal.njk`・`renewal-article.njk`）を lang が en のとき英語の言葉にした（メニュー・フッター・棚の名前・更新日・目次・戻る）。英語のページは noindex のまま、入口もまだ出さない（1 / 5）
