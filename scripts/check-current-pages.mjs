@@ -42,8 +42,9 @@ const BODY_RANGES = {
   evidence: { min: 10000, max: 20000, why: '食・身体・お金・生き方・哲学の記事は1万〜2万字（オーナー、2026-10-22「サイトは決定版だから重厚にして欲しい」。2026-11-13「テーマごとに変える」）' },
   hobby: { min: 2000, max: 3000, why: '暮らし・趣味の記事は2,000〜3,000字（オーナー、2026-11-13「テーマごとに変える」）' },
   thought: { min: 1000, max: 2000, why: '考えの記事は1本1,000〜2,000字（オーナー、2026-12-05「記事の内容も少しずつ開示したい」「未完成で、続きを知りたくなるような構成にしたい。1000〜2000文字でいい」）' },
+  essay: { min: 2000, max: 3000, why: '5分哲学の記事は1本2,000〜3,000字（オーナー、2026-12-15「哲学、生き方について5分程度で読める記事を作成する」「5分哲学というコーナーを作成して充実させる」）' },
 };
-const PILLAR_GROUP = { ctf: 'security', vuln: 'security', defense: 'security', food: 'evidence', body: 'evidence', money: 'evidence', life: 'evidence', philosophy: 'evidence', fashion: 'hobby', interior: 'hobby', scent: 'hobby', music: 'hobby', gourmet: 'hobby', outing: 'hobby', thought: 'thought' };
+const PILLAR_GROUP = { ctf: 'security', vuln: 'security', defense: 'security', food: 'evidence', body: 'evidence', money: 'evidence', life: 'evidence', philosophy: 'evidence', fashion: 'hobby', interior: 'hobby', scent: 'hobby', music: 'hobby', gourmet: 'hobby', outing: 'hobby', thought: 'thought', essay: 'essay' };
 const bodyLength = src => {
   let body = src.split('\n---\n').slice(1).join('\n---\n');
   const refs = body.indexOf('class="rn-refs"');

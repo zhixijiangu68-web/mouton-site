@@ -25,6 +25,13 @@ description: "ムートンの個人のノート。セキュリティ、食と身
     {%- set listPillars = ['thought'] %}
     {% include "partials/rn-list.njk" %}
   </section>
+  {#- 2026-12-15 オーナー「哲学、生き方について5分程度で読める記事を作成する」「5分哲学というコーナーを作成して充実させる」：棚「5分哲学」（pillar: essay、1本2,000〜3,000字）。 #}
+  <section class="rn-home-sec" aria-labelledby="home-essay">
+    <p class="rn-home-label" id="home-essay"><a href="five-minute-philosophy.html">5分哲学</a></p>
+    {%- set listPillars = ['essay'] %}
+    {%- set rnListScript = false %}
+    {% include "partials/rn-list.njk" %}
+  </section>
   <nav class="rn-home-sec rn-shelves" aria-labelledby="home-shelves">
     <p class="rn-home-label" id="home-shelves">ほかの棚</p>
     <ul>

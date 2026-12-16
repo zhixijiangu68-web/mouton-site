@@ -1,0 +1,15 @@
+---
+layout: renewal.njk
+permalink: five-minute-philosophy.html
+title: "5分哲学 — ムートン"
+description: "いまの悩みに、哲学者の考えを一つだけ当てて読む。どれも5分ほどで読める長さ。答えは置かず、考える材料と問いを一つ置いていく。"
+---
+{#- 2026-12-15 オーナー「哲学、生き方について5分程度で読める記事を作成する」「5分哲学というコーナーを作成して充実させる」。
+    記事は src/articles/ の pillar: essay（1本2,000〜3,000字。npm test が数える）。毎日 10:17 の定期の実行（記事部長）が1本ずつ書いて PR にする。 #}
+<section class="rn-wrap rn-home">
+  <h1 class="rn-page-title">5分哲学</h1>
+  <p class="rn-lead">いまの悩みに、哲学者の考えを一つだけ当てて読む。どれも5分ほどで。</p>
+  {%- set listPillars = ['essay'] %}
+  {% include "partials/rn-list.njk" %}
+  <p class="rn-archive-link"><a href="index.html">トップへ</a></p>
+</section>
