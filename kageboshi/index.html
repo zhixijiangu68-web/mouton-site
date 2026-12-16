@@ -28,6 +28,10 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-16（ゲーム部長）：ステージ7から座布団（積めない升目）。いちばん少ない置き方の空いた升目から選ぶ。
+   2026-12-15 夜（ゲーム部長）：積み木の数の決まりをステージ2から（最初の謎を小さな部屋に）。
+   2026-12-15（ゲーム部長）：ステージ10から 6×6 の部屋。見取り図の数字は、画面の上で 13px 未満にならないよう大きさを合わせる。
+   2026-12-14（ゲーム部長）：ステージ3から、積み木の数を「いちばん少ない数」に決めた（全部を埋めれば解ける、をなくすため）。
    2026-12-11（ゲーム部長）：見取り図の縁に、壁ごとの影のお題の高さを数字で出した（どの列が合っていないかが分かるように）。
    見た目はみずみちと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・木。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc}
@@ -54,7 +58,12 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .arrow:disabled{opacity:.25;cursor:default}
 .nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .nums span+span::before{content:"　·　";opacity:.5}
+.nums [hidden]{display:none}
+.nums .over{color:#b0413e}
+.note{margin:12px auto 0;max-width:30em;text-align:center;font-size:14px;line-height:2;letter-spacing:.06em;text-wrap:balance}
+.note[hidden]{display:none}
 .plan{width:min(100%,340px);margin:26px auto 0}
+.plan.wide{width:min(100%,400px)}
 .plan-cap{margin:0 0 6px;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.2em}
 .tools{margin:18px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
 .tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
@@ -94,11 +103,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .pc:hover .tile{fill:#e4dccb}
 .pc:focus-visible .tile{stroke:#1a1a1a;stroke-width:2}
 .pc.lock .tile{fill:#e0d6c4}
-.pc text{font-family:"Noto Serif JP",serif;font-size:17px;fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pc text.zero{fill:#a59c8c;font-size:13px}
+.zabu{fill:#5b5f6b}.zabu-s{fill:#454955}.zabu-st{fill:none;stroke:#c9c3b6;stroke-width:.8;stroke-dasharray:3 3}
+.pc.ban{cursor:default}.pzabu{fill:#5b5f6b;pointer-events:none}.pc.ban .tile{fill:#d3c9b6}.pc.ban:hover .tile{fill:#d3c9b6}
+.pc.nope .tile{fill:#e9c3bd;transition:none}.pc .tile{transition:fill .5s}
+.pc text{font-family:"Noto Serif JP",serif;font-size:var(--cell,17px);fill:#1a1a1a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pc text.zero{fill:#a59c8c;font-size:var(--zero,13px)}
 .sweep{pointer-events:none}
 /* 見取り図の縁の数字（2026-12-11）：その列が壁に落とす影の、お題の高さ。合うと薄く、高すぎると朱、足りないと墨 */
-.clue{font-family:"Noto Serif JP",serif;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1a1a1a;transition:fill .4s,opacity .4s}
+.clue{font-family:"Noto Serif JP",serif;font-size:var(--clue,14px);text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1a1a1a;transition:fill .4s,opacity .4s}
 .clue.ok{fill:#a59c8c;opacity:.7}
 .clue.over{fill:#b0413e}
 @media(prefers-reduced-motion:reduce){.win.rise{animation:none}.shadow,.target,.target-halo{transition:none}}
@@ -122,7 +134,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <b id="lv" class="serif">ステージ 1</b><span class="sep">·</span><span>そろった壁 <span id="wc">0 / 2</span></span>
     <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
   </div>
-  <p class="nums"><span id="sz">3 × 3</span><span>手数 <span id="mv">0</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <p class="nums"><span id="sz">3 × 3</span><span id="bkw" hidden>積み木 <span id="bk">0</span></span><span>手数 <span id="mv">0</span></span><span>ベスト <span id="bs">—</span></span></p>
+  <p class="note" id="note" aria-live="polite" hidden></p>
   <div class="win" id="win" hidden aria-live="polite">
     <span class="wl" id="wt">ステージ 1・影がそろった</span>
     <b id="rt" class="serif"></b>
@@ -145,6 +158,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <p>床の升目を押すと、積み木が一つ増えます。いちばん高くなったら、次に押すと空に戻ります。右クリックか Shift+クリックで一つ減ります。上の部屋の絵でも、下の見取り図でも置けます。</p>
     <p>見取り図の縁の数字は、その列が壁に落とす影の、お題の高さです。左上の縁が左の壁、右上の縁が右の壁。合うと薄くなり、高すぎると朱になります。</p>
     <p>左の壁には、手前から見た影。右の壁には、横から見た影が映ります。二つの壁の影が、どちらも点線とぴったり重なったら完成です。合った壁から、点線が消えます。</p>
+    <p>ステージ2からは、使える積み木の数が決まっています（上の「積み木 5 / 7」の右の数）。影をそろえたうえで、その数ちょうどに収めると完成です。それは、両方の影をそろえられる、いちばん少ない数です。</p>
+    <p>ステージ7からは、座布団の置かれた升目があります。そこには積み木を積めません。座布団があっても、決められた数でそろえる置き方は必ずあります。</p>
     <p>片方の壁だけなら、合わせ方は何通りもあります。両方そろう置き方を探してください。ヒントは、升目を一つ正しい高さにして固定します。ヒントを使った面は、ベストに残りません。</p>
   </details>
 </main>
@@ -158,7 +173,7 @@ const iso=(x,y,z)=>[(x-y)*C,(x+y)*S-z*Z];
 const pts=a=>a.map(p=>{const[q,r]=iso(...p);return q.toFixed(1)+','+r.toFixed(1)}).join(' ');
 let seed=1;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const sizeOf=L=>L<=2?3:L<=5?4:5;
+const sizeOf=L=>L<=2?3:L<=5?4:L<=9?5:6; // 2026-12-15：ステージ10から 6×6（5×5 が続いて単調だったため）
 const hmaxOf=n=>n<=3?2:n===4?3:4;
 const REFL=[
 ['見えているのは、一面だけだ。','影は形の一部しか映さない。もう一つの壁を見て、はじめて輪郭がそろう。'],
@@ -202,6 +217,25 @@ function gen(level,variant){
     if(vary(pr.L)&&vary(pr.R)&&pr.L.concat(pr.R).includes(hm)&&blocks>=n+1)break;
   }
   return{n,hm,sol:H,L:pr.L,R:pr.R};
+}
+/* いちばん少ない積み木で、両方の影がそろう置き方（2026-12-14 ゲーム部長）。
+   高さ h ごとに、影の高さが h の行と列を組にして、その交わりに h を一つずつ置く。余った行（列）は、影が h 以上の列（行）と組む。
+   この数 Σ h × max(h の行の数, h の列の数) より少なくはできない。 */
+function fewest(L,R){
+  const n=L.length,H=new Array(n*n).fill(0);
+  const hs=[...new Set(L.concat(R))].filter(h=>h>0).sort((a,b)=>b-a);
+  for(const h of hs){
+    const ys=[],xs=[];L.forEach((v,y)=>{if(v===h)ys.push(y)});R.forEach((v,x)=>{if(v===h)xs.push(x)});
+    const k=Math.max(ys.length,xs.length);
+    for(let j=0;j<k;j++){
+      let y=ys[j],x=xs[j];
+      if(y===undefined)y=L.findIndex((v,yy)=>v>=h&&H[x*n+yy]===0);
+      if(x===undefined)x=R.findIndex((v,xx)=>v>=h&&H[xx*n+y]===0);
+      if(x<0||y<0)continue;
+      H[x*n+y]=h;
+    }
+  }
+  return H;
 }
 
 /* 壁の影は、段々の多角形一つで描く（升目ごとの継ぎ目を出さない） */
@@ -263,6 +297,13 @@ function drawCols(){
     const i=x*n+y,h=st.H[i];
     const c=el('g',{class:'col'+(st.locked.includes(i)?' lock':''),'data-i':i},g);
     el('polygon',{class:'hit',points:pts([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]])},c);
+    if(P.ban.includes(i)){
+      const a=.14,b=.86,t=.12;
+      el('polygon',{class:'zabu-s',points:pts([[x+a,y+b,0],[x+b,y+b,0],[x+b,y+b,t],[x+a,y+b,t]])},c);
+      el('polygon',{class:'zabu-s',points:pts([[x+b,y+a,0],[x+b,y+b,0],[x+b,y+b,t],[x+b,y+a,t]])},c);
+      el('polygon',{class:'zabu',points:pts([[x+a,y+a,t],[x+b,y+a,t],[x+b,y+b,t],[x+a,y+b,t]])},c);
+      el('polygon',{class:'zabu-st',points:pts([[x+a+.08,y+a+.08,t],[x+b-.08,y+a+.08,t],[x+b-.08,y+b-.08,t],[x+a+.08,y+b-.08,t]])},c);
+    }
     const h0=was?was[i]:h;
     for(let z=0;z<h;z++){
       const q=cube(c,x,y,z);
@@ -301,6 +342,8 @@ const ppts=a=>a.map(([x,y])=>piso(x,y).map(v=>v.toFixed(1)).join(',')).join(' ')
 function buildPlan(){
   const n=P.n,M=6,CM=30;
   pl.setAttribute('viewBox',`${(-n*PC-M-CM).toFixed(1)} ${-M-CM*.6} ${(2*n*PC+2*M+2*CM).toFixed(1)} ${(n*PU+2*M+CM*.6).toFixed(1)}`);
+  pl.parentNode.classList.toggle('wide',n>=6);
+  planText();
   pl.innerHTML='';
   /* 左の壁（x=0 の縁）には y ごと、右の壁（y=0 の縁）には x ごとの、お題の高さ */
   for(let k=0;k<n;k++){
@@ -312,9 +355,19 @@ function buildPlan(){
     const i=x*n+y,[cx,cy]=piso(x+.5,y+.5);
     const g=el('g',{class:'pc','data-i':i,tabindex:0,role:'button'},pl);
     el('polygon',{class:'tile',points:ppts([[x,y],[x+1,y],[x+1,y+1],[x,y+1]])},g);
+    if(P.ban&&P.ban.includes(i))el('polygon',{class:'pzabu',points:ppts([[x+.22,y+.22],[x+.78,y+.22],[x+.78,y+.78],[x+.22,y+.78]])},g);
     el('text',{x:cx.toFixed(1),y:cy.toFixed(1)},g);
   }
 }
+/* 見取り図の数字が、画面の上で 13px より小さくならないように（2026-12-15。6×6 の部屋を足したとき） */
+function planText(){
+  const vb=pl.viewBox.baseVal,w=pl.getBoundingClientRect().width;if(!vb||!w)return;
+  const k=vb.width/w;
+  pl.style.setProperty('--cell',Math.max(17,15*k).toFixed(1)+'px');
+  pl.style.setProperty('--clue',Math.max(14,13.5*k).toFixed(1)+'px');
+  pl.style.setProperty('--zero',Math.max(13,13*k).toFixed(1)+'px');
+}
+addEventListener('resize',()=>{if(P)planText()});
 function drawPlan(pr){
   const n=P.n;
   for(let k=0;k<n;k++)for(const[w,cur,goal]of[['L',pr.L[k],P.L[k]],['R',pr.R[k],P.R[k]]]){
@@ -322,9 +375,10 @@ function drawPlan(pr){
   }
   pl.querySelectorAll('.pc').forEach(g=>{
     const i=+g.dataset.i,h=st.H[i],t=g.querySelector('text');
-    t.textContent=h?String(h):'・';t.setAttribute('class',h?'':'zero');
-    g.classList.toggle('lock',st.locked.includes(i));
-    g.setAttribute('aria-label',`升目 ${Math.floor(i/n)+1}・${i%n+1}、高さ ${h}`+(st.locked.includes(i)?'（固定）':''));
+    const ban=P.ban.includes(i);
+    t.textContent=ban?'':h?String(h):'・';t.setAttribute('class',h?'':'zero');
+    g.classList.toggle('lock',st.locked.includes(i));g.classList.toggle('ban',ban);
+    g.setAttribute('aria-label',`升目 ${Math.floor(i/n)+1}・${i%n+1}、`+(ban?'座布団（積めない）':`高さ ${h}`)+(st.locked.includes(i)?'（固定）':''));
   });
 }
 
@@ -332,6 +386,15 @@ function update(){
   const n=P.n,pr=profiles(st.H,n);
   setShadows(pr.L,pr.R);
   const okL=same(pr.L,P.L),okR=same(pr.R,P.R);
+  /* 積み木の数（2026-12-14 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+     影をそろえるだけなら、行と列の低いほうの高さで全部を埋めれば必ず解けてしまう。ステージ budgetFrom からは、いちばん少ない数でそろえる */
+  const used=st.H.reduce((a,v)=>a+v,0),over=P.budget&&used>P.budget;
+  $('bkw').hidden=!P.budget;$('bk').textContent=`${used} / ${P.budget}`;$('bk').classList.toggle('over',!!over);
+  const nt=$('note');
+  if(P.budget&&okL&&okR&&over){nt.hidden=false;nt.textContent=`影は、そろった。けれど、積み木が ${used-P.budget} 個多い。`}
+  else if(st.level===zabuFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent='この部屋から、座布団の置かれた升目がある。そこには、積み木を積めない。'}
+  else if(st.level===budgetFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent=`この部屋から、積み木の数が決まっている。${P.budget} 個で、両方の影をそろえる。`}
+  else nt.hidden=true;
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
   drawCols();drawPlan(pr);
   $('wc').textContent=`${(okL?1:0)+(okR?1:0)} / 2`;
@@ -342,7 +405,7 @@ function update(){
   $('prev').disabled=st.level<=1;
   $('undo').disabled=!st.hist.length||st.won;
   $('hint').disabled=st.won;
-  if(!st.won&&okL&&okR){
+  if(!st.won&&okL&&okR&&!over){
     st.won=true;
     if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('kageboshi-best',JSON.stringify(best))}catch(e){}}
     $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
@@ -354,7 +417,7 @@ function update(){
     const q=REFL[(st.level-1)%REFL.length];
     $('wt').textContent=`ステージ ${st.level}・影がそろった`;
     $('rt').textContent=q[0];$('rb').textContent=q[1];
-    $('ws').textContent=`${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
+    $('ws').textContent=(P.budget?`積み木 ${P.budget} 個・`:'')+`${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
   }
   save();
 }
@@ -378,11 +441,24 @@ function finishFx(){
 
 function save(){try{localStorage.setItem('kageboshi-state',JSON.stringify(st))}catch(e){}}
 
+/* 座布団（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+   ステージ7から、積み木を積めない升目を置く。いちばん少ない置き方の一つで空いている升目から選ぶので、決められた数で必ずそろう。
+   行か列の影が 0 の升目（もともと積めない所）は選ばない。乱数は gen のあとの続きを使う（同じ部屋は、いつも同じ所に座布団）。 */
+const zabuFrom=7;
+function banOf(level){
+  if(level<zabuFrom)return[];
+  const n=P.n,c=[];
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){const i=x*n+y;if(!P.min[i]&&P.R[x]>0&&P.L[y]>0)c.push(i)}
+  for(let k=c.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[c[k],c[j]]=[c[j],c[k]]}
+  return c.slice(0,Math.max(2,n-1));
+}
+const budgetFrom=2; // 2026-12-15：3 → 2。最初の謎を 3×3・6個の小さな部屋にして、兼ね合いのコツをつかんでから大きな部屋へ
 function load(level,variant,saved){
-  P=gen(level,variant);shownH=null;shownSh={L:null,R:null};
+  P=gen(level,variant);P.min=fewest(P.L,P.R);P.budget=level>=budgetFrom?P.min.reduce((a,v)=>a+v,0):0;shownH=null;shownSh={L:null,R:null};
+  P.ban=banOf(level);
   const N=P.n*P.n;
   if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant){
-    st={level,variant,H:saved.H.map(v=>Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+    st={level,variant,H:saved.H.map((v,i)=>P.ban.includes(i)?0:Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
   }else{
     st={level,variant,H:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
   }
@@ -391,6 +467,7 @@ function load(level,variant,saved){
 
 function bump(i,d){
   if(st.won||st.locked.includes(i))return;
+  if(P.ban.includes(i)){const t=pl.querySelector(`.pc[data-i="${i}"]`);if(t){t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),500)}return}
   const hm=P.hm,prev=st.H[i];
   st.H[i]=((prev+d)%(hm+1)+hm+1)%(hm+1);
   st.hist.push([i,prev]);st.moves++;st.started=true;
@@ -400,10 +477,10 @@ function bump(i,d){
 function hint(){
   if(st.won)return;
   const n=P.n,bad=[];
-  for(let i=0;i<n*n;i++)if(!st.locked.includes(i)&&st.H[i]!==P.sol[i])bad.push(i);
+  for(let i=0;i<n*n;i++)if(!st.locked.includes(i)&&st.H[i]!==P.min[i])bad.push(i);
   if(!bad.length)return;
   const i=bad[Math.floor(Math.random()*bad.length)];
-  st.H[i]=P.sol[i];st.locked.push(i);st.hints++;st.started=true;
+  st.H[i]=P.min[i];st.locked.push(i);st.hints++;st.started=true;
   st.hist=st.hist.filter(h=>h[0]!==i);
   update();
 }
