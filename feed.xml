@@ -7,6 +7,20 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>年を取ることが、少し怖い</title>
+    <link>https://moutonarchive.com/getting-older.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/getting-older.html</guid>
+    <pubDate>Wed, 16 Dec 2026 01:00:00 +0000</pubDate>
+    <description>体が思うように動かなくなる。楽しみが減る。いつか終わりが来る。年を取ることの怖さは、昔から同じ四つに分けられていた。二千年以上前に書かれた老年の対話を、いまの不安に当てて読む。</description>
+  </item>
+  <item>
+    <title>時間が足りないのは、人生が短いからなのか</title>
+    <link>https://moutonarchive.com/time-is-not-short.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/time-is-not-short.html</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+    <description>やりたいことに手が回らないまま、一年が終わっていく。時間が足りないのは、人生が短いからなのか。二千年前、ある哲学者は逆のことを書いた。短いのではなく、自分で短くしている。その言葉を、いまの忙しさに当てて読む。</description>
+  </item>
+  <item>
     <title>優しい人は、損をするのか</title>
     <link>https://moutonarchive.com/kindness-game-theory.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/kindness-game-theory.html</guid>
@@ -131,20 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/dns.html</guid>
     <pubDate>Sat, 07 Nov 2026 19:00:00 +0000</pubDate>
     <description>DNS は example.com のような名前を IP アドレスに変える。名前は木の形で委任され、リゾルバーがルートから順にたどり、答えを TTL の間だけ覚える。仕組み、主なレコード、逆引き、1.1.1.1 の事例を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>ファイアウォールは、通すものだけを書いて残りを止める。穴は、ルールの順番と範囲の書き違いから開く</title>
-    <link>https://moutonarchive.com/firewall.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/firewall.html</guid>
-    <pubDate>Sat, 07 Nov 2026 18:00:00 +0000</pubDate>
-    <description>ファイアウォールは、送り元と宛先のアドレス、ポート、プロトコルで通信を通すか止めるかを決める。状態を覚える方式、ルールの順番、既定で拒否、出ていく通信を見る理由、ログの残し方を、RFC と公式の文書で確かめた。</description>
-  </item>
-  <item>
-    <title>外から入れないのは、NAT が守っているからではない。変換の表と CGN とログの読み方</title>
-    <link>https://moutonarchive.com/nat.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/nat.html</guid>
-    <pubDate>Sat, 07 Nov 2026 17:00:00 +0000</pubDate>
-    <description>NAT は、境目の機器がアドレスとポート番号を書き換え、その対応を表に覚えて返事を戻す仕組み。外から入れないのは表に行がないことの副作用だ。タイムアウト、CGN と 100.64.0.0/10、ログに要るポート番号を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
