@@ -62,4 +62,5 @@ export default [
   'reaction-is-weather',
   // 棚「5分哲学」（pillar: essay）。2026-12-15 オーナー「哲学、生き方について5分程度で読める記事を作成する」「5分哲学というコーナーを作成して充実させる」：1本2,000〜3,000字。
   'time-is-not-short',
+  'getting-older',
 ];
