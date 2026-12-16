@@ -7,7 +7,7 @@
     listPillars（例 ['thought']）を先に set すると、その棚の記事だけを並べる（2026-12-08 オーナー「トップを一つに絞る」B）。
     2026-12-08 オーナー「見せる量を減らしたい」：検索・並び替え・読了時間を外し、新しい順の一覧だけにした（renewal.js は一覧に検索欄がなければ何もしない）。
     2026-12-09 オーナー「Craig Mod の一覧」（craigmod.com を見比べて）：題と日付だけの静かな一覧。要約と棚の名前は出さない。 #}
-{%- set pillarLabels = { ctf: '演習・CTF', vuln: '脆弱性・事件', defense: '守る', food: '食', body: '身体', money: 'お金', life: '生き方', philosophy: '哲学', fashion: '装い', interior: '部屋', scent: '香り', music: '音楽', gourmet: '食べ歩き', outing: 'おでかけ', thought: '考え' } %}
+{%- set pillarLabels = { ctf: '演習・CTF', vuln: '脆弱性・事件', defense: '守る', food: '食', body: '身体', money: 'お金', life: '生き方', philosophy: '哲学', fashion: '装い', interior: '部屋', scent: '香り', music: '音楽', gourmet: '食べ歩き', outing: 'おでかけ', thought: '考え', essay: '5分哲学' } %}
 {%- if not collections.current.length %}
 <p class="rn-none">最初の記事を準備している。これまでの記事は、<a href="archive.html">アーカイブ</a>で読める。</p>
 {%- endif %}
@@ -21,4 +21,7 @@
   {%- endif %}{% endfor %}
 </ul>
 
+{#- 同じページで2回使うとき（トップの「考え」と「5分哲学」）は、2回目に rnListScript を false にして、script を重ねない #}
+{%- if rnListScript != false %}
 <script src="renewal.js" defer></script>
+{%- endif %}
