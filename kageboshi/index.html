@@ -28,6 +28,7 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-17（ゲーム部長）：今日の部屋（日付ごとに同じ一部屋。続けてそろえた日数）。
    2026-12-16（ゲーム部長）：ステージ7から座布団（積めない升目）。いちばん少ない置き方の空いた升目から選ぶ。
    2026-12-15 夜（ゲーム部長）：積み木の数の決まりをステージ2から（最初の謎を小さな部屋に）。
    2026-12-15（ゲーム部長）：ステージ10から 6×6 の部屋。見取り図の数字は、画面の上で 13px 未満にならないよう大きさを合わせる。
@@ -58,8 +59,13 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .arrow:disabled{opacity:.25;cursor:default}
 .nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .nums span+span::before{content:"　·　";opacity:.5}
+.nums>span{display:inline-block;white-space:nowrap}
 .nums [hidden]{display:none}
 .nums .over{color:#b0413e}
+.daylink{margin:6px 0 0;text-align:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.daylink button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);padding:0;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;letter-spacing:inherit}
+.daylink button:hover{color:var(--ink)}
+.daylink [hidden]{display:none}
 .note{margin:12px auto 0;max-width:30em;text-align:center;font-size:14px;line-height:2;letter-spacing:.06em;text-wrap:balance}
 .note[hidden]{display:none}
 .plan{width:min(100%,340px);margin:26px auto 0}
@@ -153,6 +159,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <button id="reset" type="button">最初から</button>
     <button id="shuf" type="button">別の影</button>
   </div>
+  <p class="daylink"><button id="today" type="button">今日の部屋</button><button id="back" type="button" hidden>表の部屋へ戻る</button></p>
   <details class="how">
     <summary>遊び方</summary>
     <p>床の升目を押すと、積み木が一つ増えます。いちばん高くなったら、次に押すと空に戻ります。右クリックか Shift+クリックで一つ減ります。上の部屋の絵でも、下の見取り図でも置けます。</p>
@@ -160,6 +167,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
     <p>左の壁には、手前から見た影。右の壁には、横から見た影が映ります。二つの壁の影が、どちらも点線とぴったり重なったら完成です。合った壁から、点線が消えます。</p>
     <p>ステージ2からは、使える積み木の数が決まっています（上の「積み木 5 / 7」の右の数）。影をそろえたうえで、その数ちょうどに収めると完成です。それは、両方の影をそろえられる、いちばん少ない数です。</p>
     <p>ステージ7からは、座布団の置かれた升目があります。そこには積み木を積めません。座布団があっても、決められた数でそろえる置き方は必ずあります。</p>
+    <p>「今日の部屋」は、日付ごとに変わる一部屋です。同じ日に遊ぶ人は、みんな同じ部屋を解きます。続けてそろえた日数が出ます。</p>
     <p>片方の壁だけなら、合わせ方は何通りもあります。両方そろう置き方を探してください。ヒントは、升目を一つ正しい高さにして固定します。ヒントを使った面は、ベストに残りません。</p>
   </details>
 </main>
@@ -398,26 +406,34 @@ function update(){
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
   drawCols();drawPlan(pr);
   $('wc').textContent=`${(okL?1:0)+(okR?1:0)} / 2`;
-  $('lv').textContent=`ステージ ${st.level}`;
-  $('sz').textContent=`${n} × ${n}`;
+  $('lv').textContent=st.day?'今日の部屋':`ステージ ${st.level}`;
+  $('sz').textContent=st.day?dayLabel(st.day):`${n} × ${n}`;
   $('mv').textContent=st.moves;
-  const b=best[st.level];$('bs').textContent=b?b+'手':'—';
-  $('prev').disabled=st.level<=1;
+  const b=st.day?(dayLog[st.day]&&dayLog[st.day].m):best[st.level];$('bs').textContent=b?b+'手':'—';
+  $('prev').disabled=!!st.day||st.level<=1;$('next').disabled=!!st.day;$('shuf').disabled=!!st.day;
+  $('today').hidden=!!st.day;$('back').hidden=!st.day||!!st.won;
   $('undo').disabled=!st.hist.length||st.won;
   $('hint').disabled=st.won;
   if(!st.won&&okL&&okR&&!over){
     st.won=true;
-    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('kageboshi-best',JSON.stringify(best))}catch(e){}}
-    $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+    if(st.day){
+      if(st.started){const o=dayLog[st.day];if(!o||(!st.hints&&(o.h||st.moves<o.m))){dayLog[st.day]={m:st.moves,h:st.hints};try{localStorage.setItem('kageboshi-days',JSON.stringify(dayLog))}catch(e){}}}
+      $('bs').textContent=dayLog[st.day]?dayLog[st.day].m+'手':'—';
+    }else{
+      if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('kageboshi-best',JSON.stringify(best))}catch(e){}}
+      $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
+    }
     $('undo').disabled=true;$('hint').disabled=true;
     if(st.started){setTimeout(finishFx,200);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2600)}
   }
   $('win').hidden=!st.won;
   if(st.won){
-    const q=REFL[(st.level-1)%REFL.length];
-    $('wt').textContent=`ステージ ${st.level}・影がそろった`;
+    const q=st.day?REFL[(+st.day.replace(/-/g,''))%REFL.length]:REFL[(st.level-1)%REFL.length],k=st.day?dayStreak():0;
+    $('wt').textContent=st.day?`今日の部屋・${dayLabel(st.day)}・影がそろった`:`ステージ ${st.level}・影がそろった`;
     $('rt').textContent=q[0];$('rb').textContent=q[1];
-    $('ws').textContent=(P.budget?`積み木 ${P.budget} 個・`:'')+`${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
+    $('ws').textContent=(P.budget?`積み木 ${P.budget} 個・`:'')+`${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'')+(k>1?`・${k}日続けてそろえた`:'');
+    $('wn').textContent=st.day?'表の部屋へ戻る':'次の部屋へ';
+    $('back').hidden=true;
   }
   save();
 }
@@ -439,7 +455,7 @@ function finishFx(){
   for(const id of['sL','sR']){const s=$(id);s.animate([{opacity:.72},{opacity:.95,offset:.5},{opacity:.82}],{duration:2400,delay:300,easing:'ease-in-out'})}
 }
 
-function save(){try{localStorage.setItem('kageboshi-state',JSON.stringify(st))}catch(e){}}
+function save(){if(!st)return;try{localStorage.setItem(st.day?'kageboshi-day':'kageboshi-state',JSON.stringify(st));localStorage.setItem('kageboshi-mode',st.day?'day':'')}catch(e){}}
 
 /* 座布団（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
    ステージ7から、積み木を積めない升目を置く。いちばん少ない置き方の一つで空いている升目から選ぶので、決められた数で必ずそろう。
@@ -453,14 +469,35 @@ function banOf(level){
   return c.slice(0,Math.max(2,n-1));
 }
 const budgetFrom=2; // 2026-12-15：3 → 2。最初の謎を 3×3・6個の小さな部屋にして、兼ね合いのコツをつかんでから大きな部屋へ
-function load(level,variant,saved){
+/* 今日の部屋（2026-12-17 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+   日本時間の日付から作る一部屋。同じ日は、誰でも同じ部屋（5×5・積み木の数・座布団あり）。表の部屋の進み具合とは別に残す。
+   日ごとのいちばん少ない手数と、続けてそろえた日数を、この端末にだけ残す（kageboshi-days）。URL の末尾 #today で開く。 */
+const DAY_LEVEL=8;
+const dayKey=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const dayVariant=k=>1000+(+k.replace(/-/g,''))%8999;
+const dayLabel=k=>`${+k.slice(5,7)}月${+k.slice(8,10)}日`;
+let dayLog={};
+try{dayLog=JSON.parse(localStorage.getItem('kageboshi-days')||'{}')||{}}catch(e){dayLog={}}
+function dayStreak(){const d=new Date(Date.now()+9*36e5),k=()=>d.toISOString().slice(0,10);let n=0;if(!dayLog[k()])d.setUTCDate(d.getUTCDate()-1);while(dayLog[k()]){n++;d.setUTCDate(d.getUTCDate()-1)}return n}
+function enterDay(){
+  if(st&&!st.day)save();
+  const key=dayKey();let sv=null;
+  try{sv=JSON.parse(localStorage.getItem('kageboshi-day')||'null')}catch(e){sv=null}
+  load(DAY_LEVEL,dayVariant(key),sv&&sv.day===key?sv:null,key);
+}
+function backMain(){
+  let m=null;try{m=JSON.parse(localStorage.getItem('kageboshi-state')||'null')}catch(e){m=null}
+  if(location.hash==='#today')history.replaceState(null,'',location.pathname+location.search);
+  if(m&&m.level>0&&!m.day)load(m.level,m.variant|0,m);else load(1,0);
+}
+function load(level,variant,saved,day){
   P=gen(level,variant);P.min=fewest(P.L,P.R);P.budget=level>=budgetFrom?P.min.reduce((a,v)=>a+v,0):0;shownH=null;shownSh={L:null,R:null};
   P.ban=banOf(level);
   const N=P.n*P.n;
-  if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant){
-    st={level,variant,H:saved.H.map((v,i)=>P.ban.includes(i)?0:Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+  if(saved&&Array.isArray(saved.H)&&saved.H.length===N&&saved.level===level&&(saved.variant|0)===variant&&(saved.day||null)===(day||null)){
+    st={day:day||null,level,variant,H:saved.H.map((v,i)=>P.ban.includes(i)?0:Math.max(0,Math.min(P.hm,v|0))),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
   }else{
-    st={level,variant,H:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
+    st={day:day||null,level,variant,H:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
   }
   buildScene();buildPlan();update();
 }
@@ -499,14 +536,19 @@ pl.addEventListener('keydown',e=>{
 $('undo').onclick=()=>{const h=st.hist.pop();if(!h||st.won)return;st.H[h[0]]=h[1];st.moves=Math.max(0,st.moves-1);update()};
 $('hint').onclick=hint;
 $('reset').onclick=()=>{st.H=st.H.fill(0);st.moves=0;st.hints=0;st.locked=[];st.hist=[];st.won=false;st.started=false;$('win').classList.remove('rise');update()};
-$('shuf').onclick=()=>{$('win').classList.remove('rise');load(st.level,st.variant+1)};
-$('prev').onclick=()=>{if(st.level>1){$('win').classList.remove('rise');load(st.level-1,0)}};
-$('next').onclick=()=>{$('win').classList.remove('rise');load(st.level+1,0)};
-$('wn').onclick=()=>{$('win').classList.remove('rise');load(st.level+1,0)};
+$('shuf').onclick=()=>{if(st.day)return;$('win').classList.remove('rise');load(st.level,st.variant+1)};
+$('today').onclick=()=>{$('win').classList.remove('rise');enterDay()};
+$('back').onclick=()=>{$('win').classList.remove('rise');backMain()};
+addEventListener('hashchange',()=>{if(location.hash==='#today'&&st&&!st.day)enterDay()});
+$('prev').onclick=()=>{if(!st.day&&st.level>1){$('win').classList.remove('rise');load(st.level-1,0)}};
+$('next').onclick=()=>{if(st.day)return;$('win').classList.remove('rise');load(st.level+1,0)};
+$('wn').onclick=()=>{$('win').classList.remove('rise');if(st.day)backMain();else load(st.level+1,0)};
 
 let d=null;
 try{d=JSON.parse(localStorage.getItem('kageboshi-state')||'null')}catch(e){d=null}
+let mode='';try{mode=localStorage.getItem('kageboshi-mode')||''}catch(e){mode=''}
 if(d&&d.level>0)load(d.level,d.variant|0,d);else load(1,0);
+if(location.hash==='#today'||mode==='day')enterDay();
 }
 </script>
 </body>
