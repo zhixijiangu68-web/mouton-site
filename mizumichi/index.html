@@ -176,6 +176,9 @@ body.night .sh{stroke:#a3c6f4}body.night .gl{stroke:#f2f8ff}body.night .wet .gl{
 .lock .edge{stroke:#8f887a;stroke-dasharray:3 4}
 .lock{cursor:default}
 .fix{cursor:default}.fix .edge{stroke:#6f6552;stroke-width:2}
+/* 自分で固定した石（2026-12-13）：左上に墨の点。動きは付けない */
+.t .mk{fill:var(--ink);opacity:0}.mark .mk{opacity:.75}.mark{cursor:default}
+.tools button[aria-pressed="true"]{text-decoration-color:var(--ink)}
 .rope path{fill:none;stroke:#b49c63;stroke-width:3.2;stroke-linecap:round}.rope .z{stroke:#f4efe2;stroke-width:1.6}
 body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
 .nope .edge{stroke:var(--red);stroke-width:3;transition:none}
@@ -183,6 +186,8 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
 .rip{fill:none;stroke:#cfe0f3;stroke-width:1.5;animation:rip 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes rip{from{transform:scale(.3);opacity:.7}to{transform:scale(1);opacity:0}}
 .bud,.pe,.sta{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .7s}
+/* 水が泉から順に流れていく（2026-12-13 ゲーム部長。オーナー 12/11「滑らかな動きにしたい」）：新しく水の通る石に、泉からの近さで遅れ（--d）を付ける。引くときは遅らせない */
+.t .w,.t .wc,.t .sh,.t .gl,.t .bud,.t .pe,.t .sta{transition-delay:var(--d,0ms)}
 .pe,.sta{transform:scale(.2);opacity:0}
 .wet .pe,.wet .sta{transform:scale(1);opacity:1}
 .wet .bud{transform:scale(.3);opacity:0}
@@ -231,6 +236,7 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
   <div class="tools">
     <button id="undo" type="button">元に戻す</button>
     <button id="hint" type="button">ヒント</button>
+    <button id="mark" type="button" aria-pressed="false">固定 オフ</button>
     <button id="reset" type="button">最初から</button>
     <button id="shuf" type="button">別の配置</button>
     <button id="back" type="button" hidden>表の庭へ戻る</button>
@@ -245,11 +251,13 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
     <summary>遊び方</summary>
     <p>成績と、この端末の中のランキングは「記録」で見られます。ヒントを使わずに満開にすると、全国ランキングにも載せられます（名前は12文字まで。載せるのは名前と記録だけです）。</p>
     <p>石をタップすると右に90°回ります。長押し・右クリック・Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。Z で一手戻せます。</p>
+    <p>「固定」をオンにしてから石をタップすると、その石を固定できます（左上に点が付き、回らなくなります）。もう一度タップすると外れます。向きが合った石を押し間違えないための印で、記録には影響しません。キーボードでは F です。</p>
+    <p>表の庭では、石を回すと、静かな水の音が鳴ります。音は「音」で切れます（秘密の庭の音楽も一緒に切れます）。</p>
     <p>ステージ5から、注連縄を巻いた「動かない石」が出てきます。はじめから正しい向きで、回せません。ステージ9からは、泉がふたつになります。</p>
     <p>「今日の庭」は、日付ごとに変わる一面です。同じ日に遊ぶ人は、みんな同じ庭を解きます。満開にした日が続くと、続いた日数が出ます。</p>
     <p>「庭を選ぶ」から、満開にしたステージと、その次のステージへ戻れます。</p>
     <p>ヒントは、石を1枚だけ正しい向きにして固定します。ヒントを使った面は、ベストに残りません。</p>
-    <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭でだけ、音楽が流れます（「音」で切れます）。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
+    <p>ステージ2から先は、満開のあと、ときどき「秘密の庭」が開きます。月の出た夜の庭で、時間内にすべての花へ水を届けてください。入れるのは一度きりです。秘密の庭では、音楽が流れます。ヒントも使えますが、1回で残り時間が10秒減ります。</p>
     <p>秘密の庭を満開にすると、その夜の日付の「月の印」を一つ、月の帖に押します。言葉は十二。印は画像で保存できます。印のあとには、今夜の月の形から占う「今夜の月占い」が出ます。生年月日を入れると、生まれた夜の月と、あなたの字も占えます（生年月日は、この端末の中で計算に使うだけで、送りも保存もしません）。</p>
   </details>
 </main>
@@ -292,6 +300,7 @@ const REFL=[
 const MOON=window.MZ_MOON,REC=window.MZ_REC;
 const MOON_CHANCE=.25;
 let forceMoon=location.hash==='#secret';
+let marking=false;const marks=()=>st.mark||(st.mark=[]);
 let P=null,st=null,tiles=[],best={},fx=null,amb=null,prevWet=null,moonLog={clears:0};
 try{best=JSON.parse(localStorage.getItem('mizumichi-best')||'{}')||{}}catch(e){best={}}
 try{moonLog=JSON.parse(localStorage.getItem('mizumichi-moon')||'{"clears":0}')||{clears:0}}catch(e){moonLog={clears:0}}
@@ -402,7 +411,7 @@ function tileSVG(i){
   if(P.sps.includes(i))deco=`<circle r="28" fill="url(#rim)"/><circle r="20" fill="url(#deep)"/><circle class="rip" r="19"/>`+(nt?`<circle cx="-3" cy="-4" r="8" fill="#f6e7b0" opacity=".9"/><circle cx="1" cy="-7" r="7.5" fill="url(#deep)"/>`:`<circle cx="-6" cy="-7" r="3" fill="#fff" opacity=".35"/>`);
   else if(P.flowers.includes(i))deco=`<g class="bud"><circle r="8" fill="none"/><path d="M-5 3 Q0 -9 5 3 Z" fill="#7d8c4e"/><circle cy="-2" r="5.2" fill="#b9605a"/><circle cx="-1.6" cy="-3.6" r="1.6" fill="#e6a49d"/></g><g class="pe"><circle r="23" fill="none"/>${[0,72,144,216,288].map(a=>`<use href="#pt" transform="rotate(${a})"/>`).join('')}</g><g class="sta"><circle r="9" fill="none"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*6.5).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*6.5).toFixed(1)}" r="1.3" fill="#c8992c"/>`).join('')}<circle r="3.2" fill="var(--red)"/></g>`;
   const rope=fixd?`<g class="rope"><path d="M-36 -29 Q0 -21 36 -29"/><path class="z" d="M-14 -25 l2 9 l-4 0 l3 8"/><path class="z" d="M14 -25 l2 9 l-4 0 l3 8"/></g>`:'';
-  return `<g class="t${fixd?' fix':''}" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行${fixd?'（動かない石）':''}" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="${nt?'#000':'#5a4f3a'}" opacity="${nt?'.35':'.14'}"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="${nt?'#262b39':'#a39b8c'}"/>${g2}<circle r="10.5" fill="${nt?'#30364a':'#bab3a5'}"/>${w}<circle class="wc" r="6"/>${gl}</g>${rope}${deco}</g>`;
+  return `<g class="t${fixd?' fix':''}" data-i="${i}" tabindex="0" role="button" aria-label="石 ${i%n+1}列 ${((i/n)|0)+1}行${fixd?'（動かない石）':''}" transform="translate(${x} ${y})"><rect x="-41" y="-37" width="84" height="84" rx="11" fill="${nt?'#000':'#5a4f3a'}" opacity="${nt?'.35':'.14'}"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#sg)"/><rect x="-42" y="-42" width="84" height="84" rx="10" fill="url(#grain)"/><rect class="edge" x="-41" y="-41" width="82" height="82" rx="9"/>${moss(i)}<circle class="mk" cx="-30" cy="-30" r="4.5"/><g class="r"><rect x="-50" y="-50" width="100" height="100" fill="none"/>${g1}<circle r="13" fill="${nt?'#262b39':'#a39b8c'}"/>${g2}<circle r="10.5" fill="${nt?'#30364a':'#bab3a5'}"/>${w}<circle class="wc" r="6"/>${gl}</g>${rope}${deco}</g>`;
 }
 
 function build(){
@@ -414,6 +423,7 @@ function build(){
   bd.setAttribute('viewBox',`${-M} ${-M} ${W} ${W}`);
   bd.innerHTML=defs(nt)+`<clipPath id="cb"><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6"/></clipPath><rect x="${-M}" y="${-M}" width="${W}" height="${W}" rx="6" fill="${nt?'#1b2030':'#ece6d8'}"/><g clip-path="url(#cb)" fill="none" stroke="${nt?'#262d40':'#d9d0bc'}" stroke-width="1.6">${rings}</g><rect x="${-M+1}" y="${-M+1}" width="${W-2}" height="${W-2}" rx="5" fill="none" stroke="${nt?'#39415a':'#d2c9b5'}" stroke-width="2"/>`+Array.from({length:n*n},(_,i)=>tileSVG(i)).join('')+`<g id="amb" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
   tiles=[...bd.querySelectorAll('.t')];
+  marking=false;syncMark();
   fx=bd.querySelector('#fx');amb=bd.querySelector('#amb');prevWet=null;
   P.sx=sx;P.sy=sy;P.maxR=maxR;bd.classList.remove('done','dry');$('win').classList.remove('rise');$('stamp').classList.remove('rise-seal');$('ura').dataset.seed='';
   if(nt)fireflies();
@@ -542,7 +552,7 @@ function introFx(){
 /* 秘密の庭だけの音楽。音のファイルは使わず、Web Audio でその場で鳴らす。
    都節（D・E♭・G・A・B♭）の琴のような音を、ゆらぐ旋律で。下に D と A の持続音。残り15秒で速くなり、拍子木が刻む。 */
 const NOTES=[146.83,155.56,196,220,233.08,293.66,311.13,392,440,466.16,587.33,622.25,783.99];
-const AU={ctx:null,on:true,run:false,master:null,send:null,next:0,step:0,timer:null,hurry:false,nodes:[],phrase:[],noise:null};
+const AU={ctx:null,on:true,run:false,mode:'',drop:0,master:null,send:null,next:0,step:0,timer:null,hurry:false,nodes:[],phrase:[],noise:null};
 try{AU.on=localStorage.getItem('mizumichi-sound')!=='off'}catch(e){}
 AU.init=function(){
   if(this.ctx)return true;
@@ -591,7 +601,9 @@ AU.schedule=function(){
   }
 };
 AU.start=function(){
+  if(this.run&&this.mode==='day')this.stop(0);
   if(!this.on||this.run||!this.init())return;
+  this.mode='night';
   const c=this.ctx;if(c.state==='suspended')c.resume();
   this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.setValueAtTime(this.master.gain.value,c.currentTime);this.master.gain.linearRampToValueAtTime(.55,c.currentTime+1.5);
   [73.42,110].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+3);const l=c.createOscillator();l.frequency.value=.07+i*.05;const lg=c.createGain();lg.gain.value=.02;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(this.master);g.connect(this.send);o.start();l.start();this.nodes.push(o,l)});
@@ -601,7 +613,7 @@ AU.start=function(){
 AU.stop=function(fade){
   if(!this.run)return;
   const c=this.ctx,f=fade==null?1.5:fade;
-  clearInterval(this.timer);this.timer=null;this.run=false;
+  clearInterval(this.timer);this.timer=null;this.run=false;this.mode='';
   this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.setValueAtTime(this.master.gain.value,c.currentTime);this.master.gain.linearRampToValueAtTime(0,c.currentTime+f);
   const ns=this.nodes;this.nodes=[];setTimeout(()=>ns.forEach(o=>{try{o.stop()}catch(e){}}),f*1000+100);
 };
@@ -620,13 +632,53 @@ AU.lose=function(){
   [9,7,6,5,3].forEach((n,k)=>this.pluck(NOTES[n],t+k*.42,.28,2.4));
   setTimeout(()=>this.stop(2.5),2400);
 };
+/* 表の庭の音（2026-12-13、オーナー「通常のものにも音をつける」）。秘密の庭の音楽とは分けて、静かな水の音だけにする：
+   ときどき落ちる水琴窟のしずく、石を回す小さな音、水が流れていく音、花が咲く鈴、満開の短い調べ。「音」で切れる（秘密の庭と同じ設定）。 */
+AU.dayStart=function(){
+  if(!this.on||this.run||!this.init())return;
+  const c=this.ctx;if(c.state==='suspended')c.resume();
+  this.mode='day';
+  this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.setValueAtTime(this.master.gain.value,c.currentTime);this.master.gain.linearRampToValueAtTime(.5,c.currentTime+1.5);
+  const o=c.createOscillator();o.type='sine';o.frequency.value=73.42;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.022,c.currentTime+4);o.connect(g);g.connect(this.master);o.start();this.nodes.push(o);
+  this.drop=c.currentTime+1.2;
+  this.timer=setInterval(()=>{
+    if(this.ctx.currentTime<this.drop)return;
+    const t=this.drop,f=NOTES[7+Math.floor(Math.random()*6)];
+    this.bell(f,t,.05+Math.random()*.03,2.6);
+    if(Math.random()<.4)this.bell(f*1.5,t+.16,.025,1.8);
+    this.drop=t+3+Math.random()*4.5;
+  },200);
+  this.run=true;
+};
+AU.tap=function(){
+  if(!this.run||this.mode!=='day')return;
+  const c=this.ctx,t=c.currentTime+.01,s=c.createBufferSource();s.buffer=this.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=5;const g=c.createGain();g.gain.value=.22;
+  s.connect(bp);bp.connect(g);g.connect(this.master);s.start(t);
+};
+AU.stream=function(delays){
+  if(!this.run||this.mode!=='day'||!delays.length)return;
+  const t=this.ctx.currentTime+.03,ds=delays.slice().sort((a,b)=>a-b),k=Math.min(6,ds.length);
+  for(let j=0;j<k;j++){const d=ds[Math.floor(j*ds.length/k)];this.pluck(NOTES[Math.min(12,5+j)],t+d/1000,.08,1.2)}
+};
+AU.bloom=function(){
+  if(!this.run||this.mode!=='day')return;
+  this.bell(NOTES[10+Math.floor(Math.random()*3)],this.ctx.currentTime+.02,.06,3);
+};
+AU.dayWin=function(){
+  if(!this.run||this.mode!=='day')return;
+  clearInterval(this.timer);this.timer=null;
+  const t=this.ctx.currentTime+.4;
+  [5,7,8,10,12].forEach((n,k)=>this.pluck(NOTES[n],t+k*.12,.2,2.4));
+  [587.33,880].forEach((f,k)=>this.bell(f,t+.8+k*.05,.1,4));
+  setTimeout(()=>this.stop(3),4200);
+};
 AU.setOn=function(b){
   this.on=b;try{localStorage.setItem('mizumichi-sound',b?'on':'off')}catch(e){}
-  if(!b)this.stop(.4);else if(st&&st.moon&&!st.won&&!st.lost)this.start();
+  if(!b)this.stop(.4);else if(st&&!st.won&&!st.lost){if(st.moon)this.start();else this.dayStart()}
   $('snd').textContent=`音 ${b?'オン':'オフ'}`;
 };
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.run)AU.ctx.resume()});
-document.addEventListener('pointerdown',()=>{if(st&&st.moon&&!st.won&&!st.lost&&AU.on&&!AU.run)AU.start()});
+document.addEventListener('pointerdown',()=>{if(st&&!st.won&&!st.lost&&AU.on&&!AU.run){if(st.moon)AU.start();else AU.dayStart()}});
 
 function showTime(){
   const t=$('tm');
@@ -636,14 +688,36 @@ function showTime(){
 
 function scrollToWin(delay){setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},delay)}
 
+/* 泉からの近さ（水が何枚目の石で届くか） */
+function depth(rot){
+  const n=P.n,d=new Map(P.sps.map(s=>[s,0])),q=P.sps.slice();
+  while(q.length){
+    const i=q.shift(),m=rotm(P.base[i],rot[i]),x=i%n,y=(i/n)|0;
+    for(const[dx,dy,b]of DIRS){
+      if(!(m&b))continue;
+      const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=n||Y>=n)continue;
+      const j=Y*n+X;if(d.has(j))continue;
+      if(rotm(P.base[j],rot[j])&OPP[b]){d.set(j,d.get(i)+1);q.push(j)}
+    }
+  }
+  return d;
+}
+let spread=0;
 function update(){
   const wet=flow(st.rot),N=P.n*P.n;
+  const dp=prevWet&&!calm.matches?depth(st.rot):null,fresh=dp?[...wet].filter(i=>!prevWet.has(i)):[];
+  let lo=Infinity,hi=-Infinity;for(const i of fresh){lo=Math.min(lo,dp.get(i));hi=Math.max(hi,dp.get(i))}
+  const stepMs=fresh.length?Math.min(70,1100/Math.max(1,hi-lo)):0,delayOf=i=>dp&&fresh.includes(i)?Math.round((dp.get(i)-lo)*stepMs):0;
+  spread=fresh.length?Math.round((hi-lo)*stepMs):0;
   tiles.forEach((t,i)=>{
+    t.style.setProperty('--d',delayOf(i)+'ms');
     t.classList.toggle('wet',wet.has(i));
     t.classList.toggle('lock',st.locked.includes(i));
+    t.classList.toggle('mark',marks().includes(i));
     t.querySelector('.r').style.transform=`rotate(${st.rot[i]*90}deg)`;
   });
-  if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>bloomFx(i),120)});
+  if(fresh.length)AU.stream(fresh.map(delayOf));
+  if(prevWet&&!st.lost)P.flowers.forEach(i=>{if(wet.has(i)&&!prevWet.has(i))setTimeout(()=>{bloomFx(i);AU.bloom()},120+delayOf(i))});
   const was=prevWet;prevWet=wet;
   const f=P.flowers.filter(i=>wet.has(i)).length,F=P.flowers.length;
   $('fc').textContent=`${f} / ${F}`;
@@ -658,8 +732,8 @@ function update(){
   $('shuf').hidden=!!st.day;$('back').hidden=!st.day||!!st.won;$('today').hidden=!!(st.moon||st.day);$('list').hidden=!!(st.moon&&!st.won&&!st.lost);
   const nm=$('newm');nm.hidden=!!(st.moon||st.day)||(st.level!==5&&st.level!==9);if(!nm.hidden)nm.textContent=st.level===5?'この庭から、注連縄を巻いた石が出てくる。はじめから正しい向きで、回せない。':'この庭から、泉がふたつになる。どちらの水も、花へ届けてほしい。';
   $('undo').disabled=!st.hist.length||st.won||st.lost;
-  $('hint').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
-  $('snd').hidden=!st.moon;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
+  $('hint').disabled=st.won||st.lost;$('mark').disabled=st.won||st.lost;$('reset').disabled=!!st.lost;
+  $('snd').hidden=false;$('snd').textContent=`音 ${AU.on?'オン':'オフ'}`;
   if(!st.won&&!st.lost&&wet.size===N){
     st.won=true;
     $('undo').disabled=true;$('hint').disabled=true;
@@ -668,13 +742,13 @@ function update(){
       $('bs').textContent=`${moonLog.clears}回`;showTime();
       if(MOON){st.word=MOON.pick(st.seed);const r=MOON.stamp(st.word);st.stampNew=r.isNew;st.stampDate=r.date;st.stampCount=r.count}
       if(REC&&st.started)st.rank=REC.add({s:1,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints,r:Math.max(0,st.limit-st.time)});
-      if(st.started){setTimeout(()=>finishFx(true),250);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
+      if(st.started){setTimeout(()=>finishFx(true),250+spread);AU.win();$('win').classList.add('rise');$('stamp').classList.add('rise-seal');scrollToWin(3000)}
     }else if(st.day){
       if(was&&st.started){
         const o=dayLog[st.day];
         if(!o||(!st.hints&&(o.h||st.moves<o.m))){dayLog[st.day]={m:st.moves,t:st.time,h:st.hints};try{localStorage.setItem('mizumichi-days',JSON.stringify(dayLog))}catch(e){}}
         $('bs').textContent=dayLog[st.day].m+'手';
-        setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        setTimeout(()=>finishFx(false),250+spread);AU.dayWin();$('win').classList.add('rise');scrollToWin(2800);
         if(REC)st.rank=REC.add({s:0,dy:1,lv:0,n:P.n,m:st.moves,t:st.time,h:st.hints});
       }
     }else{
@@ -682,7 +756,7 @@ function update(){
       if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('mizumichi-best',JSON.stringify(best))}catch(e){}}
       $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
       if(was&&st.started){
-        setTimeout(()=>finishFx(false),250);$('win').classList.add('rise');scrollToWin(2800);
+        setTimeout(()=>finishFx(false),250+spread);AU.dayWin();$('win').classList.add('rise');scrollToWin(2800);
         if(REC)st.rank=REC.add({s:0,lv:st.level,n:P.n,m:st.moves,t:st.time,h:st.hints});
         st.offer=forceMoon||(st.level>=2&&Math.random()<MOON_CHANCE);forceMoon=false;
       }
@@ -815,8 +889,9 @@ function lose(){
 
 function turn(i,d){
   if(st.won||st.lost)return;
-  if(st.locked.includes(i)||P.fixed.includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
+  if(st.locked.includes(i)||P.fixed.includes(i)||marks().includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
   st.rot[i]+=d;st.hist.push([i,-d]);st.moves++;st.started=true;
+  AU.tap();
   update();
 }
 
@@ -829,7 +904,7 @@ function hint(){
   const near=bad.filter(i=>{const x=i%n,y=(i/n)|0;return DIRS.some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&Y>=0&&X<n&&Y<n&&wet.has(Y*n+X)})});
   const pool=near.length?near:bad,i=pool[Math.floor(Math.random()*pool.length)];
   let k=1;while(k<4&&rotm(P.base[i],st.rot[i]+k)!==P.base[i])k++;
-  st.rot[i]+=k;st.locked.push(i);st.hints++;st.started=true;
+  st.rot[i]+=k;st.locked.push(i);st.mark=marks().filter(j=>j!==i);st.hints++;st.started=true;
   if(st.moon)st.time+=10;
   st.hist=st.hist.filter(h=>h[0]!==i);
   update();
@@ -841,27 +916,36 @@ const lp={timer:0,done:false,x:0,y:0};
 const lpClear=()=>{clearTimeout(lp.timer);lp.timer=0};
 bd.addEventListener('pointerdown',e=>{
   lp.done=false;lpClear();
-  if(e.pointerType==='mouse')return;
+  if(e.pointerType==='mouse'||marking)return;
   const t=e.target.closest('.t');if(!t)return;
   lp.x=e.clientX;lp.y=e.clientY;
   lp.timer=setTimeout(()=>{lp.timer=0;lp.done=true;turn(+t.dataset.i,-1);if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}},450);
 });
 bd.addEventListener('pointermove',e=>{if(lp.timer&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>12)lpClear()});
 bd.addEventListener('pointerup',lpClear);bd.addEventListener('pointercancel',lpClear);
-bd.addEventListener('click',e=>{if(lp.done){lp.done=false;return}const t=e.target.closest('.t');if(t)turn(+t.dataset.i,e.shiftKey?-1:1)});
-bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.t');if(!t)return;e.preventDefault();if(lp.done)return;if(lp.timer){lpClear();lp.done=true}turn(+t.dataset.i,-1)});
+bd.addEventListener('click',e=>{if(lp.done){lp.done=false;return}const t=e.target.closest('.t');if(!t)return;if(marking)toggleMark(+t.dataset.i);else turn(+t.dataset.i,e.shiftKey?-1:1)});
+bd.addEventListener('contextmenu',e=>{const t=e.target.closest('.t');if(!t)return;e.preventDefault();if(lp.done||marking)return;if(lp.timer){lpClear();lp.done=true}turn(+t.dataset.i,-1)});
 bd.addEventListener('keydown',e=>{
   const t=e.target.closest('.t');if(!t)return;
   const i=+t.dataset.i,n=P.n,x=i%n,y=(i/n)|0;
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(i,e.shiftKey?-1:1);return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(marking)toggleMark(i);else turn(i,e.shiftKey?-1:1);return}
+  if((e.key==='f'||e.key==='F')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();toggleMark(i);return}
   const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(mv){e.preventDefault();const X=Math.max(0,Math.min(n-1,x+mv[0])),Y=Math.max(0,Math.min(n-1,y+mv[1]));tiles[Y*n+X].focus()}
 });
-function undo(){if(st.won||st.lost)return;const h=st.hist.pop();if(!h)return;st.rot[h[0]]+=h[1];st.moves=Math.max(0,st.moves-1);update()}
+function undo(){if(st.won||st.lost)return;const h=st.hist.pop();if(!h)return;st.rot[h[0]]+=h[1];st.mark=marks().filter(j=>j!==h[0]);st.moves=Math.max(0,st.moves-1);update()}
+/* 自分で石を固定する（2026-12-13、9×9 で押し間違えないため）。印は手数・時間・記録に入れない（全国ランキングの手の並びも変わらない） */
+function toggleMark(i){
+  if(st.won||st.lost)return;
+  if(st.locked.includes(i)||P.fixed.includes(i)){const t=tiles[i];t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),80);return}
+  const m=marks();st.mark=m.includes(i)?m.filter(j=>j!==i):m.concat(i);update();
+}
+function syncMark(){const b=$('mark');b.textContent=`固定 ${marking?'オン':'オフ'}`;b.setAttribute('aria-pressed',String(marking));bd.classList.toggle('marking',marking)}
+$('mark').onclick=()=>{marking=!marking;syncMark()};
 $('undo').onclick=undo;
 document.addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();undo()}});
 $('hint').onclick=hint;
-$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.moon?st.hints:0;st.locked=[];st.hist=[];if(!st.moon){st.time=0;st.started=false}st.won=false;update()};
+$('reset').onclick=()=>{if(st.lost)return;st.rot=st.init.slice();st.moves=0;st.hints=st.moon?st.hints:0;st.locked=[];st.mark=[];st.hist=[];if(!st.moon){st.time=0;st.started=false}st.won=false;update()};
 $('shuf').onclick=()=>{if(!st.moon&&!st.day)load(st.level,st.variant+1)};
 $('today').onclick=()=>{loadDay();toBoard()};
 $('back').onclick=()=>{backMain();toBoard()};
