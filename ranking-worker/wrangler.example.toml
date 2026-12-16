@@ -1,0 +1,11 @@
+# wrangler.toml にコピーして、D1 の ID を入れる。RANK_SALT は npx wrangler secret put RANK_SALT で登録する（ここに書かない）。
+name = "mouton-mizumichi-ranking"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+[vars]
+ALLOWED_ORIGINS = "https://moutonarchive.com"
+[[d1_databases]]
+binding = "SCORES"
+database_name = "mouton-mizumichi-ranking"
+database_id = "REPLACE_D1_ID"

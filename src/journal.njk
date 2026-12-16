@@ -1,12 +1,54 @@
 ---
 layout: renewal.njk
 permalink: journal.html
-title: "記事 — ムートン"
-description: "ムートンの記事の一覧。食・身体・お金・生き方で「よく言われていること」を、研究や公的な資料まで遡って確かめ、判定と出典をつけて書いている。"
+title: "すべての記事 — ムートン"
+description: "ムートンの記事をすべて、言葉・棚・時期で探せるページ。今の記事に加えて、これまでの記事（アーカイブ）も本文まで探せる。"
 ---
-{#- 2026-10-21 作り直し：今の記事（src/_data/currentArticles.js）だけを並べる。今までの記事は archive.html。 #}
+{#- 2026-10-21 作り直し：今の記事（src/_data/currentArticles.js）だけを並べる。今までの記事は archive.html。
+    2026-12-10 オーナー「トップページはいまのままでいいけど、すべての記事のページでは細かく過去の記事を検索できるようにしたい」：
+    言葉（題・副題・説明・判定表・本文まで）・棚・時期・並び順で、今の記事とこれまでの記事をまとめて探せるようにした。
+    索引は search.json（eleventy.config.js の searchIndex）。探しはじめたときに一度だけ読み込む（journal-search.js）。
+    何も指定していないときは、今までどおり今の記事の一覧。JS が無いときも、その一覧が読める。 #}
+{%- set months = [] %}{% for a in collections.articles %}{% set m = a.date | ym %}{% if not (m in months) %}{% set months = (months.push(m), months) %}{% endif %}{% endfor %}
 <section class="rn-wrap rn-home">
-  <h1 class="rn-page-title">記事</h1>
+  <h1 class="rn-page-title">すべての記事</h1>
+  <form class="rn-seek" role="search" aria-label="記事を探す" action="journal.html" method="get">
+    <input class="rn-seek-q" type="search" name="q" placeholder="言葉で探す（例：睡眠　習慣）" aria-label="探す言葉" autocomplete="off" enterkeyhint="search">
+    <div class="rn-seek-opts">
+      <label>棚
+        <select name="shelf">
+          <option value="">すべて</option>
+          <option value="thought">考え</option>
+          <option value="life">生き方・哲学</option>
+          <option value="body">身体・食</option>
+          <option value="money">お金・仕事</option>
+          <option value="hobby">暮らし・趣味</option>
+          <option value="security">セキュリティ</option>
+          <option value="books">本</option>
+        </select>
+      </label>
+      <label>時期
+        <select name="month">
+          <option value="">すべて</option>
+          {%- for m in months %}{% set p = m.split('-') %}
+          <option value="{{ m }}">{{ p[0] }}年{{ p[1] | int }}月</option>
+          {%- endfor %}
+        </select>
+      </label>
+      <label>並び
+        <select name="sort">
+          <option value="match">合う順</option>
+          <option value="new">新しい順</option>
+          <option value="old">古い順</option>
+        </select>
+      </label>
+      <label><input type="checkbox" name="arc" checked> これまでの記事も探す</label>
+    </div>
+    <p class="rn-seek-count" aria-live="polite"></p>
+  </form>
   {% include "partials/rn-list.njk" %}
+  <ul class="rn-list rn-results" hidden></ul>
+  <p class="rn-more-wrap" hidden><button class="rn-more" type="button">さらに表示</button></p>
   <p class="rn-archive-link"><a href="archive.html">これまでの記事（アーカイブ・{{ collections.archived.length }}本）</a></p>
 </section>
+<script src="journal-search.js" defer></script>
