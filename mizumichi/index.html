@@ -58,6 +58,8 @@ h1{margin:0;font-size:clamp(28px,4vw,34px);line-height:1.4;letter-spacing:.32em;
 .arrow:hover{color:var(--ink)}
 .arrow:disabled{opacity:.25;cursor:default}
 .nums{margin:4px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.par{margin:2px 0 0;text-align:center;font-size:13px;color:var(--soft);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.par[hidden]{display:none}
 .nums>span+span::before{content:"　·　";opacity:.5}
 .tools{margin:22px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 4px}
 .tools button{border:0;background:none;font:inherit;font-size:14px;letter-spacing:.1em;color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
@@ -193,6 +195,7 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
     <button class="arrow" id="next" type="button" aria-label="次のステージ">›</button>
   </div>
   <p class="nums"><span id="sz">4 × 4</span><span>手数 <span id="mv">0</span></span><span><span id="tl">時間</span> <span id="tm">0:00</span></span><span><span id="bl">ベスト</span> <span id="bs">—</span></span></p>
+  <p class="par" id="par" hidden></p>
   <p class="newm" id="newm" hidden></p>
   <div class="win" id="win" hidden aria-live="polite">
     <span class="wl" id="wt">ステージ 1・満開</span>
@@ -230,6 +233,7 @@ body.night .rope path{stroke:#8f7d52}body.night .rope .z{stroke:#d9d3c2}
   <details class="how">
     <summary>遊び方</summary>
     <p>成績と、この端末の中のランキングは「記録」で見られます。ヒントを使わずに満開にすると、全国ランキングにも載せられます（名前は12文字まで。載せるのは名前と記録だけです）。</p>
+    <p>盤の下の「目安」は、最初の盤から答えの向きまでの、いちばん近い回し方の手数です。答えは一つとは限らないので、目安より少ない手で咲くこともあります。</p>
     <p>石をタップすると右に90°回ります。長押し・右クリック・Shift+クリックで左回り。キーボードでは矢印で石を選び、Enter で回します。Z で一手戻せます。</p>
     <p>「固定」をオンにしてから石をタップすると、その石を固定できます（左上に点が付き、回らなくなります）。もう一度タップすると外れます。向きが合った石を押し間違えないための印で、記録には影響しません。キーボードでは F です。</p>
     <p>表の庭では、石を回すと、静かな水の音が鳴ります。音は「音」で切れます（秘密の庭の音楽も一緒に切れます）。</p>
@@ -364,6 +368,20 @@ function flow(rot){
   return wet;
 }
 
+/* 目安の手数（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+   最初の盤から、作った答えの向きまで、石ごとに右回り・左回りの近いほうで数えた手数の合計。動かない石は数えない。
+   答えは一つとは限らないので、これより少ない手で咲くこともある（「目安」と呼ぶ）。 */
+function parOf(){
+  if(!st||!st.init)return 0;
+  let t=0;
+  for(let i=0;i<P.n*P.n;i++){
+    if(P.fixed.includes(i))continue;
+    let b=4;for(let k=0;k<4;k++)if(rotm(P.base[i],st.init[i]+k)===P.base[i]){b=Math.min(b,k,4-k)}
+    t+=b;
+  }
+  return t;
+}
+const parText=()=>{const p=parOf(),d=st.moves-p;return!p?'':d===0?'・目安ちょうど':d<0?`・目安より${-d}手少ない`:`・目安より${d}手多い`};
 function scramble(){
   const N=P.n*P.n;let rot;
   do{rot=Array.from({length:N},()=>Math.floor(rnd()*4));for(const i of P.fixed)rot[i]=0}while(flow(rot).size===N);
@@ -704,6 +722,7 @@ function update(){
   $('lv').textContent=st.day?'今日の庭':st.moon?'秘密の庭':`ステージ ${st.level}`;
   $('sz').textContent=st.day?dayLabel(st.day):`${P.n} × ${P.n}`;
   $('mv').textContent=st.moves;
+  {const p=parOf();$('par').hidden=!p;$('par').textContent=`目安 ${p}手`}
   showTime();
   if(st.day){$('bl').textContent='ベスト';const b=dayLog[st.day];$('bs').textContent=b&&b.m?b.m+'手':'—'}
   else if(st.moon){$('bl').textContent='秘密の満開';$('bs').textContent=`${moonLog.clears|0}回`}
@@ -757,7 +776,7 @@ function update(){
       if(U){ub.hidden=false;if(ub.dataset.seed!==String(st.seed)){ub.dataset.seed=String(st.seed);U.render(ub)}}
       $('snote').textContent=st.stampNew===false?`この印は、もう帖にある。（${c} / ${all}）`:(c>=all&&st.stampNew?`最後の印を押した。帖が、満ちた。月の帖を、開いてみてほしい。（${c} / ${all}）`:`月の帖に、印を一つ押した。（${c} / ${all}）`);
     }
-    $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:'')+rankText(st.rank);
+    $('ws').textContent=`${st.moves}手・残り ${fmt(Math.max(0,st.limit-st.time))}`+(st.hints?`・ヒント${st.hints}回`:parText())+rankText(st.rank);
     $('wn').textContent='表の庭へ戻る';
   }else if(st.moon&&st.lost){
     $('wt').textContent='秘密の庭・時間切れ';$('rt').textContent='水が、引いていった。';$('rb').textContent='間に合わなかった夜も、庭は覚えている。また、月の出る夜に。';
@@ -765,12 +784,12 @@ function update(){
   }else if(st.won&&st.day){
     const q=REFL[((+st.day.replace(/-/g,''))%REFL.length)],k=dayStreak();
     $('wt').textContent=`今日の庭・${dayLabel(st.day)}・満開`;$('rt').textContent=q[0];$('rb').textContent=q[1];
-    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'')+(k>1?`・${k}日続けて満開`:'');
+    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:parText())+(k>1?`・${k}日続けて満開`:'');
     $('wn').textContent='表の庭へ戻る';
   }else if(st.won){
     const q=REFL[(st.level-1)%REFL.length];
     $('wt').textContent=`ステージ ${st.level}・満開`;$('rt').textContent=q[0];$('rb').textContent=q[1];
-    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:'')+rankText(st.rank);
+    $('ws').textContent=`${st.moves}手・${fmt(st.time)}`+(st.hints?`・ヒント${st.hints}回`:parText())+rankText(st.rank);
     if(st.offer){$('call').hidden=false;$('wn').textContent='秘密の庭へ';$('wn2').hidden=false}
     else $('wn').textContent='次の庭へ';
   }
