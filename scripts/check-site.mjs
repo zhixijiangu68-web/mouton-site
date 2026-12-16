@@ -2,7 +2,7 @@
 // broken internal links and anchors, duplicate ids, missing title or
 // description, and pages without exactly one <h1>. Also basic safety:
 // scripts only from known places, no http:// resources, new tabs opened
-// with rel="noopener", the security <meta> on every page, and well-formed
+// with rel="noopener noreferrer", the security <meta> on every page, and well-formed
 // quiz and pick data.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
@@ -32,8 +32,9 @@ for (const page of pages) {
   }
   if (!html.includes('<meta http-equiv="Content-Security-Policy"')) report(page, 'missing Content-Security-Policy meta');
   for (const [tag] of html.matchAll(/<(?:script|link|img|source|iframe)\b[^>]*\s(?:src|href|srcset)="http:\/\/[^"]*"[^>]*>/g)) report(page, `insecure resource ${tag.slice(0, 80)}`);
+  // 外部へのリンクは noopener と noreferrer の両方。アフィリエイト（sponsored）は計測を変えないため noopener だけでよい
   for (const [tag] of html.matchAll(/<(?:a|form)\b[^>]*\starget="_blank"[^>]*>/g)) {
-    if (!/\srel="[^"]*\bnoopener\b/.test(tag)) report(page, `target="_blank" without rel="noopener": ${tag.slice(0, 80)}`);
+    if (!/\srel="[^"]*\bnoopener\b/.test(tag) || (!/\srel="[^"]*\b(?:noreferrer|sponsored)\b/.test(tag))) report(page, `target="_blank" without rel="noopener noreferrer": ${tag.slice(0, 80)}`);
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   const idSet = new Set(ids);
