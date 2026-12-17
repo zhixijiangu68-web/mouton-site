@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>一人でいる時間が、少し怖い</title>
+    <link>https://moutonarchive.com/back-room.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/back-room.html</guid>
+    <pubDate>Thu, 17 Dec 2026 01:00:00 +0000</pubDate>
+    <description>予定のない休日、気づけば誰かの投稿を眺めている。一人でいる時間が、少し怖い。四百年以上前、ある随筆家は、人は自分だけの「店の奥の部屋」を持つべきだと書いた。その言葉を、いまのさびしさに当てて読む。</description>
+  </item>
+  <item>
     <title>年を取ることが、少し怖い</title>
     <link>https://moutonarchive.com/getting-older.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/getting-older.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/dns-security.html</guid>
     <pubDate>Sat, 07 Nov 2026 20:00:00 +0000</pubDate>
     <description>DNS は、条件の合う応答のうち最初に届いたものを受け取る。偽の応答を防ぐ ID と送り元ポートの乱数、署名で正しさを確かめる DNSSEC、通信路を暗号化する DoT・DoH の役目の違いと、ログでの見つけ方を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>経路が生きていても、名前が引けなければ通信は始まらない。DNS が example.com をアドレスに変える仕組み</title>
-    <link>https://moutonarchive.com/dns.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/dns.html</guid>
-    <pubDate>Sat, 07 Nov 2026 19:00:00 +0000</pubDate>
-    <description>DNS は example.com のような名前を IP アドレスに変える。名前は木の形で委任され、リゾルバーがルートから順にたどり、答えを TTL の間だけ覚える。仕組み、主なレコード、逆引き、1.1.1.1 の事例を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
