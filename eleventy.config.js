@@ -200,7 +200,7 @@ export default function (eleventyConfig) {
   // アーカイブに移した記事の上に出す注記。本文はそのまま残し、今の入口（トップ）を示す（2026-10-21 作り直し）。
   eleventyConfig.addFilter('archiveNote', (html, on) => on ? html.replace(/<article\b[^>]*>/, m => m
     + '<aside class="archive-note" aria-label="アーカイブ"><p class="archive-note-title">アーカイブ</p>'
-    + '<p>この記事は、サイトを作り直す前（2026年10月まで）のものです。<a href="index.html">今の記事へ</a></p></aside>') : html);
+    + '<p>2026年10月までの記事です。<a href="index.html">今の記事へ</a></p></aside>') : html);  // 2026-12-18 大人版「言葉を短くする」
   // Paid articles (front matter `paid`), in the order shown on the philosophy landing page.
   eleventyConfig.addFilter('paidCards', items =>
     items.filter(a => a.data.paid).sort((a, b) => a.data.paid.order - b.data.paid.order));
