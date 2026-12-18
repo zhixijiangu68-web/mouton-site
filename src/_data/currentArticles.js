@@ -65,4 +65,5 @@ export default [
   'time-is-not-short',
   'getting-older',
   'back-room',
+  'how-to-be-angry',
 ];
