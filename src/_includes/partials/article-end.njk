@@ -34,7 +34,7 @@
     <p class="author-label">この記事を書いた人</p>
     <p class="author-name" id="author-box-name">{{ site.author.name }}</p>
     <p class="author-bio">{{ site.author.bio }}</p>
-    <p class="author-links"><a href="operator.html">運営者情報</a><a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener noreferrer">X / @{{ site.author.x }} <span aria-hidden="true">↗</span></a></p>
+    <p class="author-links"><a href="operator.html">運営者情報</a>{% if site.author.x %}<a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener noreferrer">X / @{{ site.author.x }} <span aria-hidden="true">↗</span></a>{% endif %}</p>
     <p class="author-dates">公開 {{ page.date | dotDate }}{% if updated %}　更新 {{ updated | dotDate }}{% endif %}</p>
   </div>
 </aside>
