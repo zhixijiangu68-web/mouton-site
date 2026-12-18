@@ -12,7 +12,9 @@ heading: About the operator
   <div><dt>Operator</dt><dd>Mouton</dd></div>
   <div><dt>Location</dt><dd>Japan</dd></div>
   <div><dt>Contact</dt><dd>See the <a href="contact.html">contact page</a></dd></div>
-  <div><dt>Social</dt><dd><a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener noreferrer">X / @{{ site.author.x }}</a>{% if site.author.instagram %}<br><a href="https://www.instagram.com/{{ site.author.instagram }}/" target="_blank" rel="noopener noreferrer">Instagram / @{{ site.author.instagram }}</a>{% endif %}{% if site.author.note %}<br><a href="https://note.com/{{ site.author.note }}" target="_blank" rel="noopener noreferrer">note / {{ site.author.note }}</a>{% endif %}</dd></div>
+  {%- if site.author.x or site.author.instagram or site.author.note %}
+  <div><dt>Social</dt><dd>{% if site.author.x %}<a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener noreferrer">X / @{{ site.author.x }}</a>{% endif %}{% if site.author.instagram %}{% if site.author.x %}<br>{% endif %}<a href="https://www.instagram.com/{{ site.author.instagram }}/" target="_blank" rel="noopener noreferrer">Instagram / @{{ site.author.instagram }}</a>{% endif %}{% if site.author.note %}{% if site.author.x or site.author.instagram %}<br>{% endif %}<a href="https://note.com/{{ site.author.note }}" target="_blank" rel="noopener noreferrer">note / {{ site.author.note }}</a>{% endif %}</dd></div>
+  {%- endif %}
 </dl>
 
 <h2>About this site</h2>
