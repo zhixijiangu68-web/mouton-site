@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>人と比べて、苦しくなる</title>
+    <link>https://moutonarchive.com/comparing-yourself.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/comparing-yourself.html</guid>
+    <pubDate>Sat, 19 Dec 2026 01:00:00 +0000</pubDate>
+    <description>友人の近況を見て、自分の毎日が急に色あせる。比べても仕方がないと分かっているのに、やめられない。二百七十年ほど前のある論文は、比べる心がいつ生まれたのかを、木の下の歌と踊りの場面から考えていた。</description>
+  </item>
+  <item>
     <title>怒ってしまう自分も、怒れない自分も、嫌になる</title>
     <link>https://moutonarchive.com/how-to-be-angry.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/how-to-be-angry.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/http.html</guid>
     <pubDate>Sat, 07 Nov 2026 22:00:00 +0000</pubDate>
     <description>HTTP は要求と応答を一つずつやりとりし、前の要求を覚えていない。ログインの状態は Cookie でつなぐ。メソッド・ステータスコード・ヘッダー、Cookie の属性、HTTPS と HSTS、アクセスログの読み方を RFC で確かめた。</description>
-  </item>
-  <item>
-    <title>経路を乗っ取っても、本物の鍵がなければ本物にはなれない。TLS が守る三つのこと</title>
-    <link>https://moutonarchive.com/tls.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/tls.html</guid>
-    <pubDate>Sat, 07 Nov 2026 21:00:00 +0000</pubDate>
-    <description>TLS は、通信を暗号にし、書き換えに気づき、相手を証明書で確かめる。経路を乗っ取られても、この三つがあれば中身は読まれず、偽のサーバーと取り違えない。TLS 1.3 の流れ、証明書、CT、守り方を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>

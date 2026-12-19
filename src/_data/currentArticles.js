@@ -66,4 +66,5 @@ export default [
   'getting-older',
   'back-room',
   'how-to-be-angry',
+  'comparing-yourself',
 ];
