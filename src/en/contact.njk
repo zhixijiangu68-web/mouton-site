@@ -19,4 +19,7 @@ heading: Contact
   <a class="btn {{ 'btn-outline' if (site.contact.formUrl or site.contact.email) else 'btn-dark' }}" href="https://x.com/{{ site.contact.x }}" target="_blank" rel="noopener noreferrer">Message me on X (@{{ site.contact.x }}) <span aria-hidden="true">↗</span></a>
   {%- endif %}
 </div>
+{%- if not (site.contact.formUrl or site.contact.email or site.contact.x) %}
+<p class="doc-small">A way to contact me is being set up.</p>
+{%- endif %}
 <p class="doc-small">For how information you send is handled, see the <a href="privacy.html">privacy policy</a>.</p>

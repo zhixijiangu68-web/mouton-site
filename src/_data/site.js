@@ -14,7 +14,8 @@ export default {
   author: {
     name: 'ムートン',
     // X のユーザー名（@ なし）。2026-10-27 オーナー「このアカウントをサイトに紐づけしてほしい」で紐づけ、同日ユーザー名を moutonarchive に変えた（前は kodoku__alone → Ever7tt）
-    x: 'moutonarchive',
+    // 2026-12-18 オーナー「ムートンサイトのxアカウント表記を消してください」で空にした。空ならフッター・記事の末尾・運営者情報・twitter:site のどこにも出ない。戻すときは 'moutonarchive'
+    x: '',
     // Instagram のユーザー名（@ なし）。フッター・運営者情報・links.html に出る。
     // 休止中（2026-10-06〜）は空。再開するときは 'art.gagaga' に戻す。
     instagram: '',
@@ -68,7 +69,7 @@ export default {
     philosophy: { priceJPY: 2980, checkoutProvider: 'stripe', legalUrl: '', fulfillmentReady: false },
   },
   // お問い合わせ先。空でないものだけページに表示する。
-  contact: { formUrl: '', email: '', x: 'moutonarchive' },
+  contact: { formUrl: '', email: '', x: '' }, // x は 2026-12-18 に空にした（オーナー「xアカウント表記を消して」）
   // 運営者情報・プライバシーポリシーの制定日
   policyDate: '2026-10-05',
 };

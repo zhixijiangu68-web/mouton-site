@@ -3,5 +3,7 @@
   <a href="privacy.html">Privacy policy</a>
   <a href="contact.html">Contact</a>
   <a href="../index.html" hreflang="ja" lang="ja">日本語版</a>
+  {%- if site.author.x %}
   <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener noreferrer">X / @{{ site.author.x }} <span aria-hidden="true">↗</span></a>
+  {%- endif %}
 </nav>
