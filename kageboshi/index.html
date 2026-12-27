@@ -28,6 +28,8 @@
 /* かげぼうし（2026-12-10、オーナーが6つの案から選んだ「1. かげぼうし」。棚は shelf-play.html）
    夕方の部屋の隅。床に積み木を置くと、二つの壁に影が伸びる。左の壁と右の壁、両方の影をお題の線に重ねる。
    影は一面だけなら何通りでも合う。両方を合わせて、はじめて形が決まる（問い「見えているのは、一面だけだ。」）。
+   2026-12-28（ゲーム部長）：ステージ7から、置き方が一つに決まる部屋だけを出す。座布団を、ほかの置き方を消す所に置く（多くても n+1 枚）。
+   前は、いちばん少ない数でそろう置き方が、6×6 では数百〜数万通りあった（組み合わせ方に気づけば、あとは作業だった）。
    2026-12-17（ゲーム部長）：今日の部屋（日付ごとに同じ一部屋。続けてそろえた日数）。
    2026-12-16（ゲーム部長）：ステージ7から座布団（積めない升目）。いちばん少ない置き方の空いた升目から選ぶ。
    2026-12-15 夜（ゲーム部長）：積み木の数の決まりをステージ2から（最初の謎を小さな部屋に）。
@@ -216,15 +218,54 @@ function gen(level,variant){
   const n=sizeOf(level),hm=hmaxOf(n);
   seed=((level*7919+variant*104729+31)%2147483646)+1;
   for(let k=0;k<6;k++)rnd();
-  let H,pr;
-  for(let t=0;t<200;t++){
+  let H,pr,ban=[];
+  for(let t=0;t<400;t++){
     H=Array.from({length:n*n},()=>rnd()<.38?0:1+Math.floor(rnd()*hm));
     pr=profiles(H,n);
     const vary=a=>new Set(a).size>=2;
     const blocks=H.reduce((s,v)=>s+v,0);
-    if(vary(pr.L)&&vary(pr.R)&&pr.L.concat(pr.R).includes(hm)&&blocks>=n+1)break;
+    if(!(vary(pr.L)&&vary(pr.R)&&pr.L.concat(pr.R).includes(hm)&&blocks>=n+1))continue;
+    if(level<zabuFrom)break;
+    /* ステージ7から：座布団 n+1 枚までで、置き方が一つに決まる部屋だけ */
+    const b=zabu(n,pr.L,pr.R,fewest(pr.L,pr.R),n+1);
+    if(b){ban=b;break}
   }
-  return{n,hm,sol:H,L:pr.L,R:pr.R};
+  return{n,hm,sol:H,L:pr.L,R:pr.R,ban};
+}
+/* いちばん少ない数で、高さ h の影をそろえる置き方が何通りあるか（2026-12-28 ゲーム部長）。
+   いちばん少ない置き方では、積み木のある升目の高さは min(行の影, 列の影) で、高さごとに別々に決まる。
+   影が h の行と列を、高さ h の升目（座布団を除く）でちょうど max(行の数, 列の数) 個で覆う選び方を数える */
+function ways(n,L,R,ban,h){
+  const A=[],B=[];L.forEach((v,y)=>{if(v===h)A.push(y)});R.forEach((v,x)=>{if(v===h)B.push(x)});
+  const k=Math.max(A.length,B.length),goal=(k<<12)|(((1<<A.length)-1)<<6)|((1<<B.length)-1);
+  let dp=new Map([[0,1]]);
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+    const i=x*n+y;if(ban.includes(i)||Math.min(L[y],R[x])!==h)continue;
+    const a=A.indexOf(y),b=B.indexOf(x),rb=a<0?0:1<<a,cb=b<0?0:1<<b,nx=new Map(dp);
+    for(const[key,c]of dp){const u=key>>12;if(u===k)continue;const nk=((u+1)<<12)|((((key>>6)&63)|rb)<<6)|((key&63)|cb);nx.set(nk,(nx.get(nk)||0)+c)}
+    dp=nx;
+  }
+  return dp.get(goal)||0;
+}
+/* 座布団を選ぶ：いちばん少ない置き方 min で空いている升目から、置き方の数がいちばん減る所を一枚ずつ。
+   cap 枚までで一通りにならなければ null。一通りになったら、見た目の数（n-1 枚以上）まで空いた升目から足す */
+function zabu(n,L,R,min,cap){
+  const c=[];
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){const i=x*n+y;if(!min[i]&&R[x]>0&&L[y]>0)c.push(i)}
+  for(let k=c.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[c[k],c[j]]=[c[j],c[k]]}
+  const hOf=i=>Math.min(L[i%n],R[(i/n)|0]);
+  const ban=[],W=new Map();for(const h of new Set(L.concat(R)))if(h>0)W.set(h,ways(n,L,R,ban,h));
+  const total=()=>{let t=1;for(const v of W.values())t*=v;return t};
+  if(total()>200)return null; /* 置き方が多すぎる部屋は、座布団 cap 枚では一つにならないので、早めに次の部屋を試す */
+  while(ban.length<cap&&total()>1){
+    let bi=-1,bv=total();
+    for(const i of c){if(ban.includes(i))continue;const h=hOf(i);ban.push(i);const v=ways(n,L,R,ban,h);ban.pop();const t=total()/W.get(h)*v;if(t<bv){bv=t;bi=i}}
+    if(bi<0)break;
+    ban.push(bi);W.set(hOf(bi),ways(n,L,R,ban,hOf(bi)));
+  }
+  if(total()>1)return null;
+  for(const i of c){if(ban.length>=Math.max(2,n-1))break;if(!ban.includes(i))ban.push(i)}
+  return ban;
 }
 /* いちばん少ない積み木で、両方の影がそろう置き方（2026-12-14 ゲーム部長）。
    高さ h ごとに、影の高さが h の行と列を組にして、その交わりに h を一つずつ置く。余った行（列）は、影が h 以上の列（行）と組む。
@@ -400,7 +441,7 @@ function update(){
   $('bkw').hidden=!P.budget;$('bk').textContent=`${used} / ${P.budget}`;$('bk').classList.toggle('over',!!over);
   const nt=$('note');
   if(P.budget&&okL&&okR&&over){nt.hidden=false;nt.textContent=`影は、そろった。けれど、積み木が ${used-P.budget} 個多い。`}
-  else if(st.level===zabuFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent='この部屋から、座布団の置かれた升目がある。そこには、積み木を積めない。'}
+  else if(st.level===zabuFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent='この部屋から、座布団の置かれた升目がある。そこには、積み木を積めない。置き方は、一つに決まる。'}
   else if(st.level===budgetFrom&&!st.won&&!st.moves){nt.hidden=false;nt.textContent=`この部屋から、積み木の数が決まっている。${P.budget} 個で、両方の影をそろえる。`}
   else nt.hidden=true;
   $('wL').classList.toggle('ok',okL);$('wR').classList.toggle('ok',okR);
@@ -459,15 +500,9 @@ function save(){if(!st)return;try{localStorage.setItem(st.day?'kageboshi-day':'k
 
 /* 座布団（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
    ステージ7から、積み木を積めない升目を置く。いちばん少ない置き方の一つで空いている升目から選ぶので、決められた数で必ずそろう。
-   行か列の影が 0 の升目（もともと積めない所）は選ばない。乱数は gen のあとの続きを使う（同じ部屋は、いつも同じ所に座布団）。 */
+   行か列の影が 0 の升目（もともと積めない所）は選ばない。2026-12-28 から、選ぶのは gen の中（zabu）。置き方が一つに決まる所に置く。 */
 const zabuFrom=7;
-function banOf(level){
-  if(level<zabuFrom)return[];
-  const n=P.n,c=[];
-  for(let x=0;x<n;x++)for(let y=0;y<n;y++){const i=x*n+y;if(!P.min[i]&&P.R[x]>0&&P.L[y]>0)c.push(i)}
-  for(let k=c.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[c[k],c[j]]=[c[j],c[k]]}
-  return c.slice(0,Math.max(2,n-1));
-}
+const banOf=level=>level<zabuFrom?[]:(P.ban||[]);
 const budgetFrom=2; // 2026-12-15：3 → 2。最初の謎を 3×3・6個の小さな部屋にして、兼ね合いのコツをつかんでから大きな部屋へ
 /* 今日の部屋（2026-12-17 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
    日本時間の日付から作る一部屋。同じ日は、誰でも同じ部屋（5×5・積み木の数・座布団あり）。表の部屋の進み具合とは別に残す。
