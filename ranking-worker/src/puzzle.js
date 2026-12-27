@@ -8,7 +8,8 @@ export const sizeOf = L => Math.min(4 + Math.floor((L - 1) / 2), 9);
 export const moonSizeOf = L => Math.max(5, Math.min(sizeOf(L) + 1, 9));
 export const normalSeed = (level, variant) => level * 7919 + variant * 104729 + 13;
 // 2026-12-11：ステージ5から「動かない石」、ステージ9から「泉がふたつ」（ページの optOf と同じ）。秘密の庭は仕掛けなし
-export const optOf = L => ({ fixed: L >= 5, two: L >= 9 });
+// 2026-12-28：ステージ12から、動かない石を一面ごとに一つ減らす（ステージ19 からは 2 個。ページの optOf と同じ）
+export const optOf = L => ({ fixed: L >= 5, two: L >= 9, thin: Math.max(0, L - 11) });
 
 export function makeBoard(n, sd, opt = {}) {
   let seed = (sd % 2147483646) + 1;
@@ -35,7 +36,7 @@ export function makeBoard(n, sd, opt = {}) {
   for (let tries = 0; tries < 40; tries++) { P = grow1(); if (P.flowers.length >= Math.ceil(n * n / 4.5) && P.sps.every(s => pop(P.base[s]) > 0)) break; }
   const N = n * n, fixed = [];
   if (opt.fixed) {
-    const want = Math.floor(N / 8);
+    const want = Math.max(2, Math.floor(N / 8) - (opt.thin | 0));
     while (fixed.length < want) { const i = Math.floor(rnd() * N); if (!P.sps.includes(i) && !fixed.includes(i)) fixed.push(i); }
   }
   let rot;

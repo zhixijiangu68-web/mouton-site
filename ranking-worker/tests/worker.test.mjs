@@ -20,12 +20,12 @@ function solveHist(B) {
 }
 
 test('the server builds the same boards as the page', () => {
-  for (const [level, variant] of [[1, 0], [2, 0], [4, 2], [5, 3], [8, 0], [9, 0], [11, 1], [17, 0], [40, 7]]) {
+  for (const [level, variant] of [[1, 0], [2, 0], [4, 2], [5, 3], [8, 0], [9, 0], [11, 1], [12, 0], [15, 2], [17, 0], [19, 1], [40, 7]]) {
     const n = sizeOf(level), sd = normalSeed(level, variant), opt = optOf(level);
     const a = makeBoard(n, sd, opt), b = pageBoard(n, sd, opt);
     assert.deepEqual(a.base, b.base); assert.deepEqual(a.sps, b.sps); assert.deepEqual(a.fixed, b.fixed); assert.deepEqual(a.init, b.init);
     assert.equal(a.sps.length, level >= 9 ? 2 : 1, 'springs at ' + level);
-    assert.equal(a.fixed.length, level >= 5 ? Math.floor(n * n / 8) : 0, 'fixed at ' + level);
+    assert.equal(a.fixed.length, level >= 5 ? Math.max(2, Math.floor(n * n / 8) - Math.max(0, level - 11)) : 0, 'fixed at ' + level);
     for (const i of a.fixed) assert.equal(a.init[i], 0);
   }
   for (const sd of [1, 777, 123456789, 2147480000]) {

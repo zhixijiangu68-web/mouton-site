@@ -318,9 +318,11 @@ function defs(nt){return `<defs>
 /* 新しい仕掛け（2026-12-11 オーナー「機能を良くしたい」→「新しい仕掛け」）：
    ステージ5から「動かない石」（はじめから正しい向きで、回せない。注連縄の印）。ステージ9から「泉がふたつ」。
    ステージ1〜4と秘密の庭の盤は、これまでと同じ（乱数の使い方を変えていない）。
-   全国ランキングのサーバー（ranking-worker/src/puzzle.js）も同じ手順で盤を作る。ここを変えたら、あちらも変える。 */
-const MECH=2;
-const optOf=L=>({fixed:L>=5,two:L>=9});
+   全国ランキングのサーバー（ranking-worker/src/puzzle.js）も同じ手順で盤を作る。ここを変えたら、あちらも変える。
+   2026-12-28（ゲーム部長）：ステージ11から先は、ずっと 9×9 で同じ手応えが続いていた。ステージ12から、動かない石を一面ごとに一つ減らす
+   （ステージ11 の 10 個 → ステージ19 からは 2 個）。手がかりが減るぶん、泉からの読みで決める所が増える。ステージ11までの盤は変えていない。 */
+const MECH=3;
+const optOf=L=>({fixed:L>=5,two:L>=9,thin:Math.max(0,L-11)});
 function gen(n,sd,opt){
   opt=opt||{};
   seed=(sd%2147483646)+1;
@@ -329,7 +331,7 @@ function gen(n,sd,opt){
   for(let tries=0;tries<40;tries++){p=grow1(n,opt.two);if(p.flowers.length>=Math.ceil(n*n/4.5)&&p.sps.every(s=>pop(p.base[s])>0))break}
   p.fixed=[];
   if(opt.fixed){
-    const want=Math.floor(n*n/8);
+    const want=Math.max(2,Math.floor(n*n/8)-(opt.thin|0));
     while(p.fixed.length<want){const i=Math.floor(rnd()*n*n);if(!p.sps.includes(i)&&!p.fixed.includes(i))p.fixed.push(i)}
   }
   return p;
@@ -805,7 +807,7 @@ function load(level,variant,saved){
   document.body.classList.remove('night');AU.stop(.8);
   P=gen(sizeOf(level),level*7919+variant*104729+13,optOf(level));
   const N=P.n*P.n;
-  if(saved&&!saved.moon&&!saved.day&&(saved.v===MECH||level<5)&&Array.isArray(saved.rot)&&saved.rot.length===N){
+  if(saved&&!saved.moon&&!saved.day&&(saved.v===MECH||level<5||(saved.v===2&&level<=11))&&Array.isArray(saved.rot)&&saved.rot.length===N){
     st={level,variant,v:MECH,rot:saved.rot,init:saved.init||saved.rot.slice(),moves:saved.moves|0,time:saved.time|0,hints:saved.hints|0,locked:saved.locked||[],hist:saved.hist||[],won:false,started:!!saved.moves,offer:!!saved.offer};
   }else{
     const rot=scramble();
@@ -822,7 +824,7 @@ function loadDay(){
   P=gen(DAY_N,daySeed(key),{fixed:true});
   const N=P.n*P.n;let sv=null;
   try{sv=JSON.parse(localStorage.getItem('mizumichi-day')||'null')}catch(e){sv=null}
-  if(sv&&sv.day===key&&sv.v===MECH&&Array.isArray(sv.rot)&&sv.rot.length===N)
+  if(sv&&sv.day===key&&(sv.v===MECH||sv.v===2)&&Array.isArray(sv.rot)&&sv.rot.length===N)
     st={day:key,level:from.level,variant:from.variant,v:MECH,rot:sv.rot,init:sv.init||sv.rot.slice(),moves:sv.moves|0,time:sv.time|0,hints:sv.hints|0,locked:sv.locked||[],hist:sv.hist||[],won:false,started:!!sv.moves};
   else{const rot=scramble();st={day:key,level:from.level,variant:from.variant,v:MECH,rot,init:rot.slice(),moves:0,time:0,hints:0,locked:[],hist:[],won:false,started:false}}
   build();update();
