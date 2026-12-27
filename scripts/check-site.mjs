@@ -81,6 +81,18 @@ if (existsSync('picks.json')) {
   }
 }
 
+// 2026-12-28 /.well-known/security.txt（RFC 9116）：Contact と、30日より先の Expires があること
+{
+  const f = '.well-known/security.txt';
+  if (!existsSync(f)) report(f, 'missing');
+  else {
+    const txt = read(f);
+    if (!/^Contact: https:\/\//m.test(txt)) report(f, 'no https Contact');
+    const m = txt.match(/^Expires: (\S+)$/m);
+    if (!m || !(Date.parse(m[1]) > Date.now() + 30 * 86400000)) report(f, 'Expires is missing or within 30 days: move it a year ahead in src/security-txt.njk');
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} problem(s) in ${pages.length} pages.`);
