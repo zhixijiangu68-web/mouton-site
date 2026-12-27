@@ -30,6 +30,9 @@
    行灯どうしが互いを照らす位置には置けない。数字の柱は、上下左右に接する行灯の数（問い「明るすぎると、互いが見えない。」）。
    盤は毎回その場で作り、答えが一つに決まるものだけを出す。物差しはオーナー 12/13「大人がプレイして面白いと感じたら、それでいい」。
    2026-12-16（ゲーム部長）：灯がそろった瞬間に、行灯が順に強く灯り、光が間を満たしていく動きを足した。
+   2026-12-27（ゲーム部長）：難しさを部屋の番号で揃えた。人が解くときの「先読み」（ここに置くと行き詰まる、だから置けない）が何回要るかを数え、
+   部屋 1〜2 は先読みなし（数字と照らし残りだけで決まる）、3〜5 は 1〜4 回、6〜10 は 2〜9 回、11〜15 は 4 回以上、16 からは 6 回以上の盤だけを出す。
+   どの部屋も、当て推量なし（一手先読みの積み重ね）で解ける。以前は同じ部屋番号でも易しい盤と難しい盤がばらばらに出ていた。
    見た目は、みずみち・かげぼうしと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・灯り。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--red:#b0413e}
 *{box-sizing:border-box;min-width:0}
@@ -230,6 +233,44 @@ function solveCount(B,n,limit){
   return{count:nodes>limit?-1:count,sol:first};
 }
 
+/* 人の解き方で解いてみる。数字の柱（足りた・足りない）と「照らせる場所が一つしかない間」で決め、
+   決まらなくなったら、どこかに置いてみて行き詰まるかを一手だけ先読みして、置けない間を一つ減らす。
+   その先読みの回数を返す（0 = 先読みなし。当て推量が要るなら 99） */
+function depth(B,n,deep){
+  const N=n*n,V=vis(B,n),NB=Array.from({length:N},(_,i)=>nbr(i,n));
+  const lamp=new Int8Array(N),ban=new Int8Array(N),lit=new Int8Array(N);
+  const prop=(lamp,ban,lit)=>{
+    const can=i=>!isWall(B[i])&&!lamp[i]&&!ban[i]&&!lit[i];
+    const put=i=>{lamp[i]=1;lit[i]=1;for(const j of V[i])lit[j]=1};
+    let ch=true;
+    while(ch){ch=false;
+      for(let w=0;w<N;w++){const k=numOf(B[w]);if(k<0)continue;let on=0;const fr=[];for(const j of NB[w]){if(lamp[j])on++;else if(can(j))fr.push(j)}
+        if(on>k||on+fr.length<k)return false;
+        if(on===k&&fr.length){fr.forEach(j=>ban[j]=1);ch=true}
+        else if(on+fr.length===k&&fr.length){fr.forEach(put);ch=true}}
+      for(let i=0;i<N;i++){if(isWall(B[i])||lit[i])continue;const c=[];if(can(i))c.push(i);for(const j of V[i])if(can(j))c.push(j);if(!c.length)return false;if(c.length===1){put(c[0]);ch=true}}
+    }
+    return true;
+  };
+  let steps=0;
+  for(;;){
+    if(!prop(lamp,ban,lit))return 99;
+    let dark=0;for(let i=0;i<N;i++)if(!isWall(B[i])&&!lit[i])dark++;
+    if(!dark)return steps;
+    if(!deep)return 99;
+    let found=false;
+    for(let i=0;i<N&&!found;i++){
+      if(isWall(B[i])||lamp[i]||ban[i]||lit[i])continue;
+      const l2=lamp.slice(),b2=ban.slice(),t2=lit.slice();
+      l2[i]=1;t2[i]=1;for(const j of V[i])t2[j]=1;
+      if(!prop(l2,b2,t2)){ban[i]=1;steps++;found=true}
+    }
+    if(!found)return 99;
+  }
+}
+/* 部屋番号ごとの先読みの回数の幅 */
+const band=L=>L<=2?[0,0]:L<=5?[1,4]:L<=10?[2,9]:L<=15?[4,60]:[6,60];
+
 /* 部屋を作る：柱を点対称に置き、行灯で全部を照らし、柱に数字を付ける。答えが一つに決まる範囲で、数字を減らす */
 function gen(level,variant){
   const n=sizeOf(level),N=n*n;
@@ -237,6 +278,7 @@ function gen(level,variant){
   for(let k=0;k<6;k++)rnd();
   const dens=.17+Math.min(.06,level*.004);
   const keepShare=Math.max(0,.45-level*.04);
+  const[lo,hi]=band(level);let fb=null,off=1e9;
   for(let tries=0;tries<60;tries++){
     const B=new Array(N).fill(0);
     for(let i=0;i<N;i++){const j=N-1-i;if(j<i)break;if(rnd()<dens){B[i]=WALL;B[j]=WALL}}
@@ -253,16 +295,19 @@ function gen(level,variant){
     for(const w of ws){
       if(rnd()<keepShare)continue;
       const v=C[w];C[w]=WALL;
-      if(solveCount(C,n,60000).count!==1)C[w]=v;
+      if(solveCount(C,n,60000).count!==1||(hi===0&&depth(C,n,false)!==0))C[w]=v;
     }
-    return{n,B:C,sol:lamp};
+    const d=depth(C,n,true);
+    if(d>=lo&&d<=hi)return{n,B:C,sol:lamp};
+    const o=d===99?500:d<lo?lo-d:d-hi;if(o<off){off=o;fb={n,B:C,sol:lamp}}
   }
-  return null;
+  return fb;
 }
 
 const bd=$('bd');
+const GV=2;
 let P=null,st=null,best={},lastLit=null,markMode=false;
-try{best=JSON.parse(localStorage.getItem('akari-best')||'{}')||{}}catch(e){best={}}
+try{best=JSON.parse(localStorage.getItem('akari-best2')||'{}')||{}}catch(e){best={}}
 
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 
@@ -346,7 +391,7 @@ function update(){
   else nt.hidden=true;
   if(!st.won&&have===need&&!bad.size&&wallsOk){
     st.won=true;
-    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('akari-best',JSON.stringify(best))}catch(e){}}
+    if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('akari-best2',JSON.stringify(best))}catch(e){}}
     $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
     $('undo').disabled=true;$('hint').disabled=true;
     if(st.started){bd.classList.add('done');setTimeout(()=>finishFx(dist),200);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2400)}
@@ -389,11 +434,11 @@ function load(level,variant,saved){
   if(!P){P=gen(level,variant+1);variant++}
   P.V=vis(P.B,P.n);
   const N=P.n*P.n;
-  if(saved&&Array.isArray(saved.L)&&saved.L.length===N&&saved.level===level&&(saved.variant|0)===variant){
-    st={level,variant,L:saved.L.map(v=>v===1||v===-1?v:0),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
+  if(saved&&Array.isArray(saved.L)&&saved.L.length===N&&saved.level===level&&(saved.variant|0)===variant&&saved.gv===GV){
+    st={gv:GV,level,variant,L:saved.L.map(v=>v===1||v===-1?v:0),moves:saved.moves|0,hints:saved.hints|0,locked:Array.isArray(saved.locked)?saved.locked:[],hist:Array.isArray(saved.hist)?saved.hist:[],won:false,started:false};
     for(let i=0;i<N;i++)if(isWall(P.B[i]))st.L[i]=0;
   }else{
-    st={level,variant,L:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
+    st={gv:GV,level,variant,L:new Array(N).fill(0),moves:0,hints:0,locked:[],hist:[],won:false,started:false};
   }
   bd.classList.remove('done');$('win').classList.remove('rise');
   build();update();
