@@ -29,6 +29,7 @@
    夜の障子の部屋。間（升目）に行灯を置くと、縦と横に、柱に当たるまで光が伸びる。すべての間を照らせば完成。
    行灯どうしが互いを照らす位置には置けない。数字の柱は、上下左右に接する行灯の数（問い「明るすぎると、互いが見えない。」）。
    盤は毎回その場で作り、答えが一つに決まるものだけを出す。物差しはオーナー 12/13「大人がプレイして面白いと感じたら、それでいい」。
+   2026-12-16（ゲーム部長）：灯がそろった瞬間に、行灯が順に強く灯り、光が間を満たしていく動きを足した。
    見た目は、みずみち・かげぼうしと同じ「大人版」：一列、小さな文字、下線の文字のボタン、遊び方は畳む。色は紙・墨・灯り。 */
 :root{color-scheme:light;--bg:#faf8f3;--ink:#1a1a1a;--soft:#5e5a53;--rule:#dcd7cc;--red:#b0413e}
 *{box-sizing:border-box;min-width:0}
@@ -90,7 +91,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:1px solid var
 .w.ok text{opacity:.38}
 .w.over text{fill:#f08a7e}
 .lamp{pointer-events:none;transition:opacity .25s}
-.lamp .glow{fill:url(#lg);opacity:.9}
+.lamp .glow{fill:url(#lg);opacity:.9;transform-box:fill-box;transform-origin:center}
 .lamp .body{fill:#fbf4e2;stroke:#6b5a3a;stroke-width:2}
 .lamp .cap{fill:#3a332b}
 .lamp .fl{fill:#f4c35e}
@@ -348,7 +349,7 @@ function update(){
     if(!st.hints&&(!best[st.level]||st.moves<best[st.level])){best[st.level]=st.moves;try{localStorage.setItem('akari-best',JSON.stringify(best))}catch(e){}}
     $('bs').textContent=best[st.level]?best[st.level]+'手':'—';
     $('undo').disabled=true;$('hint').disabled=true;
-    if(st.started){bd.classList.add('done');$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2400)}
+    if(st.started){bd.classList.add('done');setTimeout(()=>finishFx(dist),200);$('win').classList.add('rise');setTimeout(()=>{const w=$('win');if(!w.hidden&&w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'})},2400)}
   }
   $('win').hidden=!st.won;
   if(st.won){
@@ -358,6 +359,27 @@ function update(){
     $('ws').textContent=`行灯 ${lamps}・${st.moves}手`+(st.hints?`・ヒント${st.hints}回`:'');
   }
   save();
+}
+
+/* 灯がそろったとき（2026-12-16 ゲーム部長。オーナー 12/13「大人がプレイして面白いと感じたら、それでいい」）：
+   行灯が左上から順に一つずつ強く灯り、その光が障子の間を、行灯に近い順に温かく満たしていく。2秒ほどで元に戻る。
+   動きを減らす設定では出さない。 */
+function finishFx(dist){
+  if(calm.matches||!Element.prototype.animate)return;
+  const n=P.n,lamps=[];
+  bd.querySelectorAll('.c').forEach(c=>{const i=+c.dataset.i;if(st.L[i]===1)lamps.push([i,c])});
+  lamps.sort((a,b)=>((a[0]%n)+((a[0]/n)|0))-((b[0]%n)+((b[0]/n)|0)));
+  const step=Math.min(110,900/Math.max(1,lamps.length));
+  lamps.forEach(([i,c],k)=>{
+    const g=c.querySelector('.glow'),f=c.querySelector('.fl');
+    g.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(1.45)',opacity:1,offset:.35},{transform:'scale(1)',opacity:.9}],{duration:1100,delay:k*step,easing:'cubic-bezier(.3,.6,.4,1)'});
+    f.animate([{fill:'#f4c35e'},{fill:'#fff4cf',offset:.35},{fill:'#f4c35e'}],{duration:1100,delay:k*step,easing:'ease-out'});
+  });
+  const base=lamps.length*step*.6;
+  bd.querySelectorAll('.c').forEach(c=>{
+    const i=+c.dataset.i,p=c.querySelector('.p');
+    p.animate([{fill:'#fbecc4'},{fill:'#fff6dc',offset:.4},{fill:'#fbecc4'}],{duration:1400,delay:base+Math.min(dist[i],8)*70,easing:'ease-in-out'});
+  });
 }
 
 function save(){try{localStorage.setItem('akari-state',JSON.stringify(st))}catch(e){}}
