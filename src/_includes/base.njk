@@ -49,7 +49,7 @@
 {%- else %}
 <meta name="twitter:card" content="summary">
 {%- endif %}
-<meta name="twitter:site" content="@{{ site.author.x }}">
+{% if site.author.x %}<meta name="twitter:site" content="@{{ site.author.x }}">{% endif %}
 <meta name="theme-color" content="{{ '#FAF8F3' if renewal else '#f8f5ee' }}">
 <script src="{{ root }}design-version.js"></script>
 {%- if site.searchConsole and page.url == "/" %}
