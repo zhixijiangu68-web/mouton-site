@@ -13,7 +13,8 @@ layout: renewal.njk
 <article class="rn-wrap rn-article">
   {%- if archived %}
   <aside class="archive-note" aria-label="アーカイブ"><p class="archive-note-title">アーカイブ</p>
-  <p>この記事は、サイトをセキュリティの個人研究サイトに変える前（2026年10月まで）のものです。<a href="index.html">今の記事へ</a>。一覧は<a href="archive.html">アーカイブ</a>。</p></aside>
+  {#- 2026-12-18 大人版「言葉を短くする」：注記を一文に。「セキュリティの個人研究サイトに変える前」は、いまのサイトに合わなくなったので外した #}
+  <p>2026年10月までの記事です。<a href="index.html">今の記事へ</a>・<a href="archive.html">アーカイブ</a></p></aside>
   {%- endif %}
   {%- if checking %}
   <p class="rn-checking" role="note">公開前の下書きです。数字と参考文献を、原典で確かめている途中です。</p>
