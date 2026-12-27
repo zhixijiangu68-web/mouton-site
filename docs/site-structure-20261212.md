@@ -54,3 +54,4 @@
 - 2026-12-14：英語版 1。いまの記事の英訳の1本目（棚「考え」の iroke-pressure → `src/en/articles/iroke-pressure.html`）。大人版の枠（`renewal.njk`・`renewal-article.njk`）を lang が en のとき英語の言葉にした（メニュー・フッター・棚の名前・更新日・目次・戻る）。英語のページは noindex のまま、入口もまだ出さない（1 / 5）
 - 2026-12-14：英語版 2本目。考えの azatosa-iroke（Is calculated charm a hair's breadth from allure?）を訳した。「あざとさ」は calculated charm、エルスターの言葉は原典の英語のまま（2 / 5）
 - 2026-12-17：英語版 3本目。考えの peace-is-boring（Peace is boring）を訳した。実験の数字と参考文献は日本語と同じ（3 / 5）
+- 2026-12-28：セキュリティ 3。`/.well-known/security.txt`（RFC 9116）を足した（`src/security-txt.njk`。連絡先は GitHub の Issue、Expires は 2027-12-01 の固定）。`npm test` が、ファイルがない・Contact がない・Expires が30日以内のときに止める。Referrer-Policy 相当の meta は前から `base.njk` にある

@@ -1,0 +1,15 @@
+---js
+{
+  // 2026-12-28 サイト構成部（セキュリティ 3）：/.well-known/security.txt（RFC 9116）。弱点を見つけた人への連絡先。
+  // 連絡先は、オーナーが決めるまで GitHub の Issue（docs/site-structure-20261212.md「セキュリティの進め方」）。
+  // Expires は1年以内の固定の日付（RFC 9116）。ビルドのたびに変えると毎回差分が出るので固定にした。
+  // 切れる30日前から npm test（scripts/check-site.mjs）が知らせるので、そのときに1年先へ書き換える。
+  permalink: ".well-known/security.txt",
+  eleventyExcludeFromCollections: true,
+  expires: "2027-12-01T00:00:00Z",
+}
+---
+Contact: https://github.com/zhixijiangu68-web/mouton-site/issues
+Expires: {{ expires }}
+Preferred-Languages: ja, en
+Canonical: {{ '.well-known/security.txt' | absoluteUrl(site.url) }}
