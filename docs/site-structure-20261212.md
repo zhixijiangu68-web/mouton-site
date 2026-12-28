@@ -54,3 +54,4 @@
 - 2026-12-14：英語版 1。いまの記事の英訳の1本目（棚「考え」の iroke-pressure → `src/en/articles/iroke-pressure.html`）。大人版の枠（`renewal.njk`・`renewal-article.njk`）を lang が en のとき英語の言葉にした（メニュー・フッター・棚の名前・更新日・目次・戻る）。英語のページは noindex のまま、入口もまだ出さない（1 / 5）
 - 2026-12-14：英語版 2本目。考えの azatosa-iroke（Is calculated charm a hair's breadth from allure?）を訳した。「あざとさ」は calculated charm、エルスターの言葉は原典の英語のまま（2 / 5）
 - 2026-12-17：英語版 3本目。考えの peace-is-boring（Peace is boring）を訳した。実験の数字と参考文献は日本語と同じ（3 / 5）
+- 2026-12-29：英語版 4本目。考えの boke-aesthetics（The aesthetics of boke）を訳した。「ボケ」「ツッコミ」は boke・tsukkomi のまま、最初に説明を一文（4 / 5）
