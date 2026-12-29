@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>決められないまま、時間だけが過ぎていく</title>
+    <link>https://moutonarchive.com/cant-decide.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/cant-decide.html</guid>
+    <pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
+    <description>転職するか、今の場所に残るか。考えても答えが出ず、決められないまま月日が過ぎる。四百年ほど前のある本は、森で道に迷った旅人のたとえで、迷いながら進む方法を書いていた。</description>
+  </item>
+  <item>
     <title>もっと欲しい、が止まらない</title>
     <link>https://moutonarchive.com/wanting-more.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/wanting-more.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/linux-log.html</guid>
     <pubDate>Fri, 13 Nov 2026 13:00:00 +0000</pubDate>
     <description>Linux のログは rsyslog と journald に残り、管理者なら消せる。syslog の形、sshd と sudo の行、wtmp、auditd、回転と転送、SOC での見方を公式文書で確かめた。</description>
-  </item>
-  <item>
-    <title>Windows のセキュリティのログには、監査ポリシーで決めたことしか残らない</title>
-    <link>https://moutonarchive.com/windows-event-log.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/windows-event-log.html</guid>
-    <pubDate>Fri, 13 Nov 2026 12:00:00 +0000</pubDate>
-    <description>Windows のセキュリティのログに何が残るかは、監査ポリシーで決まる。4624・4625 とログオンの種類、4688 のコマンドライン、Sysmon、ログの消去の見つけ方、SIEM への送り方を Microsoft の文書で確かめた。</description>
   </item>
 </channel>
 </rss>

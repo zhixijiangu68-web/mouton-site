@@ -68,4 +68,5 @@ export default [
   'how-to-be-angry',
   'comparing-yourself',
   'wanting-more',
+  'cant-decide',
 ];
