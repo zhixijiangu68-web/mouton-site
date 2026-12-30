@@ -7,6 +7,27 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>朝、布団から出たくない</title>
+    <link>https://moutonarchive.com/getting-up.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/getting-up.html</guid>
+    <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
+    <description>目覚ましが鳴っても、布団から出られない。今日も仕事かと思うと、体が重い。千九百年ほど前、ある人が自分のためだけに書いた覚え書きの中に、同じ朝の自分を説き伏せようとする一節があった。</description>
+  </item>
+  <item>
+    <title>決められないまま、時間だけが過ぎていく</title>
+    <link>https://moutonarchive.com/cant-decide.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/cant-decide.html</guid>
+    <pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
+    <description>転職するか、今の場所に残るか。考えても答えが出ず、決められないまま月日が過ぎる。四百年ほど前のある本は、森で道に迷った旅人のたとえで、迷いながら進む方法を書いていた。</description>
+  </item>
+  <item>
+    <title>もっと欲しい、が止まらない</title>
+    <link>https://moutonarchive.com/wanting-more.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/wanting-more.html</guid>
+    <pubDate>Mon, 28 Dec 2026 01:00:00 +0000</pubDate>
+    <description>欲しかったものを手に入れても、数日で次が欲しくなる。二千三百年ほど前の、ある哲学者の手紙は、欲しい気持ちを三つに分け、限りのある豊かさと、限りのない豊かさを区別していた。</description>
+  </item>
+  <item>
     <title>人と比べて、苦しくなる</title>
     <link>https://moutonarchive.com/comparing-yourself.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/comparing-yourself.html</guid>
@@ -124,27 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/mfa.html</guid>
     <pubDate>Fri, 13 Nov 2026 14:00:00 +0000</pubDate>
     <description>多要素認証は、知識・所持・生体のうち二つ以上で本人を確かめる。手で打ち込む確認コードは偽のサイトに中継されうる。NIST のパスワードの決まり、TOTP、MFA 疲れ、WebAuthn がフィッシングに強い理由、ログで見ることを確かめた。</description>
-  </item>
-  <item>
-    <title>Linux のログは、手元にあるかぎり消せる。だから外へも送っておく</title>
-    <link>https://moutonarchive.com/linux-log.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/linux-log.html</guid>
-    <pubDate>Fri, 13 Nov 2026 13:00:00 +0000</pubDate>
-    <description>Linux のログは rsyslog と journald に残り、管理者なら消せる。syslog の形、sshd と sudo の行、wtmp、auditd、回転と転送、SOC での見方を公式文書で確かめた。</description>
-  </item>
-  <item>
-    <title>Windows のセキュリティのログには、監査ポリシーで決めたことしか残らない</title>
-    <link>https://moutonarchive.com/windows-event-log.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/windows-event-log.html</guid>
-    <pubDate>Fri, 13 Nov 2026 12:00:00 +0000</pubDate>
-    <description>Windows のセキュリティのログに何が残るかは、監査ポリシーで決まる。4624・4625 とログオンの種類、4688 のコマンドライン、Sysmon、ログの消去の見つけ方、SIEM への送り方を Microsoft の文書で確かめた。</description>
-  </item>
-  <item>
-    <title>HTTP は、前の要求を覚えていない。だから、Cookie を見せた相手を本人として扱う</title>
-    <link>https://moutonarchive.com/http.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/http.html</guid>
-    <pubDate>Sat, 07 Nov 2026 22:00:00 +0000</pubDate>
-    <description>HTTP は要求と応答を一つずつやりとりし、前の要求を覚えていない。ログインの状態は Cookie でつなぐ。メソッド・ステータスコード・ヘッダー、Cookie の属性、HTTPS と HSTS、アクセスログの読み方を RFC で確かめた。</description>
   </item>
 </channel>
 </rss>
