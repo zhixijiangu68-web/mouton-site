@@ -69,4 +69,5 @@ export default [
   'comparing-yourself',
   'wanting-more',
   'cant-decide',
+  'getting-up',
 ];

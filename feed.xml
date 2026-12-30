@@ -7,6 +7,13 @@
   <description>ムートンの個人のノート。セキュリティ、食と身体と生き方、暮らしと趣味。学んだことと確かめたことを、出典つきで置いていく。</description>
   <language>ja</language>
   <item>
+    <title>朝、布団から出たくない</title>
+    <link>https://moutonarchive.com/getting-up.html</link>
+    <guid isPermaLink="true">https://moutonarchive.com/getting-up.html</guid>
+    <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
+    <description>目覚ましが鳴っても、布団から出られない。今日も仕事かと思うと、体が重い。千九百年ほど前、ある人が自分のためだけに書いた覚え書きの中に、同じ朝の自分を説き伏せようとする一節があった。</description>
+  </item>
+  <item>
     <title>決められないまま、時間だけが過ぎていく</title>
     <link>https://moutonarchive.com/cant-decide.html</link>
     <guid isPermaLink="true">https://moutonarchive.com/cant-decide.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://moutonarchive.com/mfa.html</guid>
     <pubDate>Fri, 13 Nov 2026 14:00:00 +0000</pubDate>
     <description>多要素認証は、知識・所持・生体のうち二つ以上で本人を確かめる。手で打ち込む確認コードは偽のサイトに中継されうる。NIST のパスワードの決まり、TOTP、MFA 疲れ、WebAuthn がフィッシングに強い理由、ログで見ることを確かめた。</description>
-  </item>
-  <item>
-    <title>Linux のログは、手元にあるかぎり消せる。だから外へも送っておく</title>
-    <link>https://moutonarchive.com/linux-log.html</link>
-    <guid isPermaLink="true">https://moutonarchive.com/linux-log.html</guid>
-    <pubDate>Fri, 13 Nov 2026 13:00:00 +0000</pubDate>
-    <description>Linux のログは rsyslog と journald に残り、管理者なら消せる。syslog の形、sshd と sudo の行、wtmp、auditd、回転と転送、SOC での見方を公式文書で確かめた。</description>
   </item>
 </channel>
 </rss>
